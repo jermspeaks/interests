@@ -1,0 +1,37 @@
+{
+  "https://arxiv.org/abs/1706.03762": {
+    "title": "Attention Is All You Need",
+    "description": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+    "image": "/og/32b9d4c781c8.webp",
+    "imageAlt": "arXiv logo",
+    "siteName": "arXiv.org",
+    "fetchedAt": "2026-12-08T00:28:55.423Z",
+    "status": "ok"
+  },
+  "https://paulgraham.com/makersschedule.html": {
+    "title": "Maker's Schedule, Manager's Schedule",
+    "image": null,
+    "fetchedAt": "2026-12-08T00:28:55.233Z",
+    "status": "ok"
+  },
+  "https://worrydream.com/LearnableProgramming/": {
+    "title": "Learnable Programming",
+    "image": null,
+    "fetchedAt": "2026-12-08T00:28:55.235Z",
+    "status": "ok"
+  },
+  "https://www.inkandswitch.com/essay/local-first/": {
+    "title": "Local-first software: You own your data, in spite of the cloud",
+    "description": "A new generation of collaborative software that allows users to retain ownership of their data.",
+    "image": "/og/02a0a884a77c.webp",
+    "fetchedAt": "2026-12-08T00:28:54.936Z",
+    "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=PUv66718DII": {
+    "title": "Bret Victor - Inventing on Principle",
+    "image": "/og/71efe41e32a3.webp",
+    "siteName": "YouTube",
+    "fetchedAt": "2026-12-08T00:28:55.234Z",
+    "status": "ok"
+  }
+}

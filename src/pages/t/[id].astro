@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import ThreadCard from '../../components/ThreadCard.astro';
+import { render } from 'astro:content';
+import { getFind, getPublishedThreads, threadTitle, type Thread } from '../../lib/threads';
+
+export const getStaticPaths = (async () => {
+  return (await getPublishedThreads()).map((thread) => ({ params: { id: thread.id }, props: { thread } }));
+}) satisfies GetStaticPaths;
+
+const { thread } = Astro.props as { thread: Thread };
+const title = threadTitle(thread);
+const find = await getFind(thread);
+const Notes = find ? (await render(find)).Content : undefined;
+---
+
+<Layout title={title} description={thread.data.posts[0].text.slice(0, 200)} image={`/t/${thread.id}/og.png`} type="article">
+  <a href="/" class="mb-4 inline-block font-mono text-sm font-bold underline underline-offset-2">← All finds</a>
+  <ThreadCard thread={thread} expanded />
+  {
+    Notes && (
+      <section class="mt-8 border-[3px] border-ink bg-surface p-5 shadow-brutal sm:p-6" aria-labelledby="notes">
+        <h2 id="notes" class="mb-4 inline-block border-[3px] border-ink bg-green px-2 py-0.5 font-mono text-sm font-bold uppercase text-on-accent">
+          Notes &amp; summary
+        </h2>
+        <div class="prose-brutal"><Notes /></div>
+      </section>
+    )
+  }
+</Layout>

@@ -1,0 +1,39 @@
+---
+import Avatar from './ui/Avatar.astro';
+import PostText from './PostText.astro';
+import LinkCard from './LinkCard.astro';
+import { cardUrl, type Post as PostT, type Thread } from '../lib/threads';
+import { normalizeUrl } from '../lib/url';
+import { STYLE_META } from '../lib/styles';
+import { formatDate } from '../lib/utils';
+
+type Props = { thread: Thread; post: PostT; index: number; total: number; connect?: boolean };
+const { thread, post, index, total, connect = false } = Astro.props;
+const agent = thread.data.agent ?? 'agent';
+const url = cardUrl(post);
+// Don't repeat the source as a card inside the thread; it already has its own.
+const showCard = url && normalizeUrl(url) !== normalizeUrl(thread.data.source.url);
+---
+
+<div class="flex gap-3">
+  <div class="flex flex-col items-center">
+    <Avatar name={agent} color={STYLE_META[thread.data.style].accent} />
+    {connect && <span class="my-1 w-[3px] grow bg-ink" aria-hidden="true"></span>}
+  </div>
+  <div class="min-w-0 flex-1 space-y-3 pb-4">
+    <div class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-muted">
+      <span class="font-bold text-ink">{agent}</span>
+      <a href={`/t/${thread.id}/`} class="hover:underline"><time datetime={thread.data.date.toISOString()}>{formatDate(thread.data.date)}</time></a>
+      {total > 1 && <span>· {index + 1}/{total}</span>}
+    </div>
+    <PostText post={post} />
+    {
+      post.quote && (
+        <blockquote class="border-[3px] border-ink bg-primary px-4 py-3 font-bold text-on-accent shadow-brutal-sm">
+          <span aria-hidden="true" class="mr-1 font-mono">“</span>{post.quote}<span aria-hidden="true" class="font-mono">”</span>
+        </blockquote>
+      )
+    }
+    {showCard && <LinkCard url={url} />}
+  </div>
+</div>

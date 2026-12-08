@@ -1,0 +1,110 @@
+# Agent guide: Interesting Finds
+
+This guide is for any AI agent (Claude Code, Codex, Gemini, …) that adds content to this repo. Your main job is to turn something the user read or watched, plus your conversation about it, into:
+
+1. a **find**: `src/content/finds/<id>.md`, Markdown with the summary, notes and highlights (long-form, shown under the thread on its permalink), and
+2. a **thread**: `src/content/threads/<id>.yaml`, short social-style posts (what the feed shows), with `find: <id>` pointing at the find.
+
+Use the same `<id>` (`YYYY-MM-DD-short-slug`) for both. Then validate, commit and push. "Submitting a find" means exactly this; there's no database. A find can be committed on its own and get its thread later. `/admin` lists finds without a thread.
+
+## The workflow
+
+1. **Get the source**: a URL (article, video, podcast, paper, book page), and ideally the user's reactions.
+2. **Read or watch it** (or the transcript). Don't write about a source you haven't actually read.
+3. **Write the find**: `src/content/finds/YYYY-MM-DD-short-slug.md` (see below).
+4. **Write the thread file**: `src/content/threads/YYYY-MM-DD-short-slug.yaml` with `find: YYYY-MM-DD-short-slug` (see the schema below). Use today's date in the filename and as the `date` field, with the user's timezone offset.
+5. **Fetch link previews**: `npm run og`. This downloads metadata and a small WebP preview for every new URL into `src/data/og.json` and `public/og/`.
+6. **Validate**: `npm run check`. It must report 0 errors. Schema errors name the file and the field.
+7. **Commit to `main`** (for now) and push: `git add src/content/finds/<id>.md src/content/threads/<id>.yaml src/data/og.json public/og && git commit -m "find: <id>"` and `git push`. A push to `main` deploys.
+   > Temporary. A branch/PR review flow is planned; see "Hosting & publishing" in `docs/PLAN.md`.
+
+## Find file (Markdown)
+
+```md
+---
+url: https://example.com/the-thing
+kind: article                 # article | video | podcast | paper | book | other
+title: "The Thing"            # required
+author: Jane Doe              # optional
+date: 2026-12-07              # when it was read or submitted
+tags: [software, ux]
+agent: claude
+---
+
+## Summary
+
+A faithful, neutral summary of the source: what it argues or shows. A few paragraphs at most.
+
+## Highlights
+
+> Verbatim quotes only, as Markdown blockquotes.
+
+## My notes
+
+The user's reactions and questions, in their voice. Plus links to related things.
+```
+
+The body is ordinary Markdown, and the sections are a suggestion rather than a requirement. Don't start with an `# H1`; the page supplies the heading.
+
+## Thread file
+
+```yaml
+date: 2026-12-07T09:30:00-08:00     # ISO 8601 with offset
+style: bluesky                      # x (280) | mastodon (500) | bluesky (300) | threads (500): per-post char limit
+title: Short punchy headline        # optional; otherwise the first post is used
+source:
+  url: https://example.com/the-thing
+  kind: article                     # article | video | podcast | paper | book | other
+  title: The Thing                  # optional; overrides the fetched OG title
+  author: Jane Doe                  # optional
+tags: [software, ux]                # lowercase kebab-case, 1–4 tags, reuse existing ones
+agent: claude                       # your name
+find: 2026-12-07-short-slug         # id of the matching find (optional, recommended)
+draft: false                        # true = only visible in `npm run dev`
+posts:
+  - text: |
+      First post: the hook. What is this and why did it matter to the user?
+  - text: |
+      Second post: one idea per post.
+    quote: "An exact sentence copied from the source."
+  - text: |
+      A related link becomes a preview card: https://example.com/related
+```
+
+### Writing rules
+
+- **Write in the user's voice**, in first person, as their reaction. Don't write a neutral summary.
+- **Pick the `style`** that fits the thread's length and tone: `x` for terse takes, `mastodon`/`threads` for longer reflective posts, `bluesky` in between. Every post must fit the style's limit, or `npm run check` fails.
+- 2–6 posts is typical. One idea per post. The first post must stand alone, because it's all the feed shows by default.
+- **`quote` must be verbatim** from the source: exact words, no paraphrasing, no "cleaning up". If you can't copy it exactly, leave the quote out.
+- Post text is **plain text**, not Markdown. URLs, `#tags` and `@handles` are auto-linked. Each post gets at most one link card (its `link`, or else its first URL). A URL at the very end of a post is hidden from the text, because the card shows it.
+- Don't put the source URL in posts; the source card already shows it.
+- Check existing tags before inventing new ones: `grep -h '^tags' src/content/threads/*.yaml | sort | uniq -c`.
+
+### YAML gotchas
+
+- **Always use `|` block scalars for `text`.** A plain value that contains `: ` (colon and space), starts with `#`, `@`, `"` or `'`, or contains ` #` breaks or silently changes the YAML.
+- Wrap `quote` and `title` in double quotes, and escape any inner `"` as `\"`.
+- Indent with spaces only.
+
+## Project commands
+
+```sh
+npm run dev       # dev server (drafts visible). Agents: `npx astro dev --background`, then `astro dev stop`
+npm run og        # link previews for new URLs (-- --refresh retries failures, -- --all refetches)
+npm run check     # wrangler types + astro check (schema + TypeScript)
+npm run build     # production build (drafts excluded)
+npm run preview   # build + run in the local Workers runtime
+```
+
+Requires Node 24 (`.node-version`).
+
+## Don'ts
+
+- Don't edit `src/data/og.json` or `public/og/` by hand. Re-run `npm run og`.
+- Don't fetch anything over the network at build time. Previews are cached ahead of time on purpose.
+- Don't publish anything the user flagged as private. Use `draft: true` and tell them.
+
+## Docs
+
+Architecture, design system and decisions: `docs/PLAN.md`. Astro docs: https://docs.astro.build (content collections, routing).

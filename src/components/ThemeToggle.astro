@@ -1,0 +1,48 @@
+---
+const options = [
+  { value: 'system', label: 'System', icon: '◐' },
+  { value: 'light', label: 'Light', icon: '☀' },
+  { value: 'dark', label: 'Dark', icon: '☾' },
+] as const;
+---
+
+<div role="group" aria-label="Color theme" class="inline-flex border-[3px] border-ink bg-surface shadow-brutal-sm" data-theme-toggle>
+  {
+    options.map((o, i) => (
+      <button
+        type="button"
+        data-theme-value={o.value}
+        aria-pressed="false"
+        title={o.label}
+        class:list={[
+          'flex h-8 items-center gap-1 px-2 font-mono text-xs font-bold aria-pressed:bg-primary aria-pressed:text-on-accent',
+          i > 0 && 'border-l-[3px] border-ink',
+        ]}
+      >
+        <span aria-hidden="true">{o.icon}</span>
+        <span class="sr-only sm:not-sr-only">{o.label}</span>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  function sync() {
+    const pref = document.documentElement.dataset.themePref ?? 'system';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-value]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.themeValue === pref));
+    });
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-value]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const v = b.dataset.themeValue!;
+      try {
+        if (v === 'system') localStorage.removeItem('theme');
+        else localStorage.setItem('theme', v);
+      } catch {}
+      (window as any).__applyTheme?.(v);
+      sync();
+    });
+  });
+  sync();
+</script>

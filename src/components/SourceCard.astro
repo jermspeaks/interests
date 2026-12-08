@@ -1,0 +1,8 @@
+---
+import LinkCard from './LinkCard.astro';
+import type { Thread } from '../lib/threads';
+type Props = { source: Thread['data']['source'] };
+const { source } = Astro.props;
+---
+
+<LinkCard url={source.url} label={`Source · ${source.kind}`} titleOverride={source.title} author={source.author} />

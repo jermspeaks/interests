@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import ThreadCard from '../components/ThreadCard.astro';
+import Pagination from '../components/ui/Pagination.astro';
+import { getPublishedThreads, PAGE_SIZE, type Thread } from '../lib/threads';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getPublishedThreads(), { pageSize: PAGE_SIZE });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: import('astro').Page<Thread> };
+---
+
+<Layout title={page.currentPage > 1 ? `Page ${page.currentPage}` : undefined}>
+  {
+    page.data.length === 0 ? (
+      <p class="border-[3px] border-dashed border-ink p-8 text-center font-mono">Nothing here yet. Go read something.</p>
+    ) : (
+      <ol class="space-y-6">
+        {page.data.map((thread) => (
+          <li><ThreadCard thread={thread} /></li>
+        ))}
+      </ol>
+    )
+  }
+  <div class="mt-8"><Pagination page={page} /></div>
+</Layout>

@@ -1,0 +1,22 @@
+---
+import { segmentPost, type Post } from '../lib/threads';
+type Props = { post: Post; class?: string };
+const { post, class: className } = Astro.props;
+const segments = segmentPost(post);
+---
+
+<p class:list={['whitespace-pre-line break-words text-[1.05rem] leading-relaxed', className]}>
+  {
+    segments.map((s) =>
+      s.type === 'url' ? (
+        <a href={s.href} rel="noopener" class="font-bold underline decoration-blue decoration-[3px] underline-offset-2 hover:bg-blue hover:text-on-accent">{s.value}</a>
+      ) : s.type === 'tag' ? (
+        <a href={`/tags/${s.tag}/`} class="font-bold text-ink underline decoration-pink decoration-[3px] underline-offset-2">{s.value}</a>
+      ) : s.type === 'handle' ? (
+        <span class="font-bold">{s.value}</span>
+      ) : (
+        s.value
+      ),
+    )
+  }
+</p>

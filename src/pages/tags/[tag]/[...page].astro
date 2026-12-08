@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../../layouts/Layout.astro';
+import ThreadCard from '../../../components/ThreadCard.astro';
+import Pagination from '../../../components/ui/Pagination.astro';
+import { allTags, getPublishedThreads, PAGE_SIZE, type Thread } from '../../../lib/threads';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const threads = await getPublishedThreads();
+  return allTags(threads).flatMap(({ tag }) =>
+    paginate(threads.filter((t) => t.data.tags.includes(tag)), { params: { tag }, pageSize: PAGE_SIZE }),
+  );
+}) satisfies GetStaticPaths;
+
+const { tag } = Astro.params;
+const { page } = Astro.props as { page: import('astro').Page<Thread> };
+---
+
+<Layout title={`#${tag}`}>
+  <h1 class="mb-6 inline-block border-[3px] border-ink bg-pink px-3 py-1 text-2xl font-bold text-on-accent shadow-brutal">#{tag}</h1>
+  <ol class="space-y-6">
+    {page.data.map((thread) => <li><ThreadCard thread={thread} /></li>)}
+  </ol>
+  <div class="mt-8"><Pagination page={page} /></div>
+</Layout>

@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import CardHeader from '../components/ui/CardHeader.astro';
+import CardContent from '../components/ui/CardContent.astro';
+import CardFooter from '../components/ui/CardFooter.astro';
+import Badge from '../components/ui/Badge.astro';
+import Avatar from '../components/ui/Avatar.astro';
+import Separator from '../components/ui/Separator.astro';
+import StyleBadge from '../components/StyleBadge.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { THREAD_STYLES } from '../lib/styles';
+
+const swatches = [
+  ['bg', 'bg-bg'], ['surface', 'bg-surface'], ['ink', 'bg-ink'], ['muted', 'bg-muted'],
+  ['primary', 'bg-primary'], ['pink', 'bg-pink'], ['blue', 'bg-blue'], ['green', 'bg-green'], ['orange', 'bg-orange'],
+] as const;
+---
+
+<Layout title="Styleguide" noindex>
+  <div class="space-y-10">
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold">Palette · Riso Pop</h2>
+      <div class="grid grid-cols-3 gap-3 sm:grid-cols-5">
+        {swatches.map(([name, cls]) => (
+          <div class="border-[3px] border-ink shadow-brutal-sm">
+            <div class={`h-14 ${cls}`}></div>
+            <div class="border-t-[3px] border-ink bg-surface px-2 py-1 font-mono text-xs">{name}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold">Buttons</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Button>Default</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="accent">Accent</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button size="sm">Small</Button>
+        <Button size="icon" aria-label="Icon">★</Button>
+        <Button disabled>Disabled</Button>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold">Badges</h2>
+      <div class="flex flex-wrap gap-2">
+        {THREAD_STYLES.map((s) => <StyleBadge style={s} />)}
+        <Badge>primary</Badge>
+        <Badge color="outline">outline</Badge>
+        <Badge color="outline" href="#">#linked-tag</Badge>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold">Card</h2>
+      <Card>
+        <CardHeader><Avatar name="claude" /> <span class="font-bold">Card header</span></CardHeader>
+        <CardContent>Card content. Borders are 3px ink; shadows are hard offsets.</CardContent>
+        <CardFooter><Badge color="green">footer</Badge></CardFooter>
+      </Card>
+      <Card interactive shadow="lg" class="p-4">Interactive card (hover / press me)</Card>
+    </section>
+
+    <Separator />
+
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold">Link cards</h2>
+      <LinkCard url="https://www.inkandswitch.com/essay/local-first/" label="Source · article" />
+      <LinkCard url="https://example.com/never-fetched" />
+    </section>
+  </div>
+</Layout>

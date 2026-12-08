@@ -1,0 +1,20 @@
+---
+import Badge from './ui/Badge.astro';
+type Props = { tags: string[]; counts?: Record<string, number> };
+const { tags, counts } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li>
+          <Badge color="outline" href={`/tags/${tag}/`}>
+            #{tag}
+            {counts?.[tag] && <span class="opacity-60">{counts[tag]}</span>}
+          </Badge>
+        </li>
+      ))}
+    </ul>
+  )
+}

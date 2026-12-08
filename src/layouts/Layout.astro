@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+type Props = {
+  title?: string;
+  description?: string;
+  /** Path (e.g. /t/foo/og.png) or absolute URL of the share image. */
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+};
+
+const SITE_NAME = 'Interesting Finds';
+const {
+  title,
+  description = 'An auto-generated feed of what I’m reading and watching, written up as threads.',
+  image = '/og.png',
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-theme-pref="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Theme: runs before paint to avoid a flash. localStorage.theme = "light" | "dark" | (unset = system). -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const mq = matchMedia('(prefers-color-scheme: dark)');
+        const read = () => {
+          try { return localStorage.getItem('theme'); } catch { return null; }
+        };
+        const apply = (pref) => {
+          const p = pref ?? read();
+          const resolved = p === 'light' || p === 'dark' ? p : mq.matches ? 'dark' : 'light';
+          root.dataset.theme = resolved;
+          root.dataset.themePref = p === 'light' || p === 'dark' ? p : 'system';
+        };
+        apply();
+        mq.addEventListener('change', () => apply());
+        window.__applyTheme = apply;
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
+    <link rel="canonical" href={canonical} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title ?? SITE_NAME} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fff4e0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body class="min-h-dvh">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:p-2 focus:text-on-accent">Skip to content</a>
+    <header class="sticky top-0 z-40 border-b-[3px] border-ink bg-bg">
+      <div class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+        <a href="/" class="border-[3px] border-ink bg-primary px-2 py-1 text-lg leading-none font-bold text-on-accent shadow-brutal-sm brutal-press sm:text-xl">
+          Interesting&nbsp;Finds
+        </a>
+        <nav class="flex items-center gap-2">
+          <a href="/rss.xml" class="hidden font-mono text-xs font-bold underline underline-offset-2 sm:inline">RSS</a>
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="mx-auto max-w-2xl px-4 py-6 sm:py-8">
+      <slot />
+    </main>
+    <footer class="mx-auto max-w-2xl px-4 pt-4 pb-10 font-mono text-xs text-muted">
+      Threads are written by AI agents from things I read and watch. Quotes are verbatim; everything else is a reaction.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/space-mono/latin-400.css";
+@import "@fontsource/space-mono/latin-700.css";
+
+/* `dark:` follows data-theme on <html>, which the inline theme script sets (system | light | dark). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ---- Riso Pop tokens ---- */
+:root {
+  --bg: #fff4e0;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #5b5347;
+  --primary: #ffd23f;
+  --pink: #ff6fb5;
+  --blue: #5aa9ff;
+  --green: #3ddc97;
+  --orange: #ff8a3d;
+  --on-accent: #111111; /* text on accent fills, both themes */
+  color-scheme: light;
+}
+
+/* No-JS fallback: follow the OS unless the page explicitly says light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16130f;
+    --surface: #24201a;
+    --ink: #fff4e0;
+    --muted: #b8ae9c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16130f;
+  --surface: #24201a;
+  --ink: #fff4e0;
+  --muted: #b8ae9c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-pink: var(--pink);
+  --color-blue: var(--blue);
+  --color-green: var(--green);
+  --color-orange: var(--orange);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --shadow-brutal-sm: 2px 2px 0 0 var(--ink);
+  --shadow-brutal: 4px 4px 0 0 var(--ink);
+  --shadow-brutal-lg: 6px 6px 0 0 var(--ink);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Long-form Markdown (find notes). Minimal, no typography plugin. */
+  .prose-brutal {
+    @apply space-y-4 leading-relaxed;
+    & h2 { @apply pt-2 text-xl font-bold; }
+    & h3 { @apply pt-1 text-lg font-bold; }
+    & ul { @apply list-disc space-y-1 pl-6; }
+    & ol { @apply list-decimal space-y-1 pl-6; }
+    & a { @apply font-bold underline decoration-blue decoration-[3px] underline-offset-2; }
+    & blockquote { @apply border-l-[6px] border-primary pl-4 font-bold; }
+    & code { @apply border-2 border-ink px-1 font-mono text-sm; }
+    & pre { @apply overflow-x-auto border-[3px] border-ink p-3; }
+    & hr { @apply h-[3px] border-0 bg-ink; }
+  }
+
+  /* Shared neo-brutalist surface. */
+  .brutal {
+    @apply border-[3px] border-ink shadow-brutal;
+  }
+  /* Hover lifts, press sinks into the shadow. */
+  .brutal-press {
+    @apply transition-[translate,box-shadow] duration-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-x-1 active:translate-y-1 active:shadow-none;
+  }
+}

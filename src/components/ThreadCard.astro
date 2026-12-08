@@ -1,0 +1,53 @@
+---
+import Card from './ui/Card.astro';
+import Badge from './ui/Badge.astro';
+import Post from './Post.astro';
+import SourceCard from './SourceCard.astro';
+import StyleBadge from './StyleBadge.astro';
+import TagList from './TagList.astro';
+import type { Thread } from '../lib/threads';
+
+type Props = { thread: Thread; expanded?: boolean };
+const { thread, expanded = false } = Astro.props;
+const { posts, style, source, tags, draft, title } = thread.data;
+const [first, ...rest] = posts;
+---
+
+<Card as="article" class="flex flex-col gap-4 p-4 sm:p-5">
+  <header class="flex flex-wrap items-center gap-2">
+    <StyleBadge style={style} />
+    {draft && <Badge color="outline">Draft</Badge>}
+    {title && <a href={`/t/${thread.id}/`} class="text-lg leading-tight font-bold hover:underline">{title}</a>}
+  </header>
+
+  <Post thread={thread} post={first} index={0} total={posts.length} connect={rest.length > 0 && expanded} />
+  <div class="-mt-2 sm:pl-13"><SourceCard source={source} /></div>
+
+  {
+    rest.length > 0 &&
+      (expanded ? (
+        <div>
+          {rest.map((p, i) => (
+            <Post thread={thread} post={p} index={i + 1} total={posts.length} connect={i < rest.length - 1} />
+          ))}
+        </div>
+      ) : (
+        <details class="group">
+          <summary class="inline-flex cursor-pointer list-none items-center gap-2 border-[3px] border-ink bg-surface px-3 py-1 font-mono text-sm font-bold shadow-brutal-sm select-none hover:bg-primary hover:text-on-accent [&::-webkit-details-marker]:hidden">
+            <span class="group-open:hidden">Show {rest.length} more {rest.length === 1 ? 'post' : 'posts'} ↓</span>
+            <span class="hidden group-open:inline">Hide thread ↑</span>
+          </summary>
+          <div class="mt-4">
+            {rest.map((p, i) => (
+              <Post thread={thread} post={p} index={i + 1} total={posts.length} connect={i < rest.length - 1} />
+            ))}
+          </div>
+        </details>
+      ))
+  }
+
+  <footer class="flex flex-wrap items-center justify-between gap-3">
+    <TagList tags={tags} />
+    {!expanded && <a href={`/t/${thread.id}/`} class="font-mono text-xs font-bold underline underline-offset-2">Permalink →</a>}
+  </footer>
+</Card>

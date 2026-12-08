@@ -1,0 +1,68 @@
+---
+// On-demand route, served by the Worker and protected by Cloudflare Access (+ JWT check below).
+export const prerender = false;
+
+import { env } from 'cloudflare:workers';
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/ui/Card.astro';
+import Badge from '../../components/ui/Badge.astro';
+import StyleBadge from '../../components/StyleBadge.astro';
+import { verifyAccess } from '../../lib/access';
+import { getAllThreads, getUnthreadedFinds, threadTitle } from '../../lib/threads';
+import { formatDate } from '../../lib/utils';
+
+const auth = await verifyAccess(Astro.request, env, import.meta.env.DEV);
+if (!auth.ok) {
+  return new Response(auth.reason, { status: 403 });
+}
+
+const threads = await getAllThreads();
+const drafts = threads.filter((t) => t.data.draft);
+const inbox = await getUnthreadedFinds();
+---
+
+<Layout title="Admin" noindex>
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="border-[3px] border-ink bg-primary px-3 py-1 text-2xl font-bold text-on-accent shadow-brutal">Admin</h1>
+    <span class="font-mono text-xs text-muted">{auth.service ? 'service token' : 'signed in as'} {auth.identity}</span>
+  </div>
+
+  <section class="mb-8 space-y-3">
+    <h2 class="text-xl font-bold">Finds without a thread <Badge color="outline">{inbox.length}</Badge></h2>
+    <p class="text-sm text-muted">Finds are submitted by agents as Markdown in <code class="font-mono">src/content/finds/</code> (see AGENTS.md). These don't have a thread yet.</p>
+    {inbox.length === 0 && <p class="font-mono text-sm text-muted">All caught up.</p>}
+    <ul class="space-y-3">
+      {
+        inbox.map((f) => (
+          <li>
+            <Card shadow="sm" class="flex flex-wrap items-center gap-3 p-3">
+              <Badge color="outline">{f.data.kind}</Badge>
+              <a href={f.data.url} rel="noopener" class="min-w-0 flex-1 truncate font-bold hover:underline">{f.data.title}</a>
+              <span class="font-mono text-xs text-muted">{formatDate(f.data.date)}</span>
+              <code class="font-mono text-xs">{f.id}</code>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="text-xl font-bold">Drafts <Badge color="outline">{drafts.length}</Badge></h2>
+    {drafts.length === 0 && <p class="font-mono text-sm text-muted">No drafts.</p>}
+    <ul class="space-y-3">
+      {
+        drafts.map((t) => (
+          <li>
+            <Card shadow="sm" class="flex flex-wrap items-center gap-3 p-3">
+              <StyleBadge style={t.data.style} />
+              <span class="min-w-0 flex-1 truncate font-bold">{threadTitle(t)}</span>
+              <span class="font-mono text-xs text-muted">{formatDate(t.data.date)}</span>
+              <code class="font-mono text-xs">{t.id}</code>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>

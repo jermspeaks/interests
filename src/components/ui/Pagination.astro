@@ -1,0 +1,28 @@
+---
+import type { Page } from 'astro';
+import Button from './Button.astro';
+
+type Props = { page: Page<unknown> };
+const { page } = Astro.props;
+const { prev, next } = page.url;
+---
+
+{
+  page.lastPage > 1 && (
+    <nav aria-label="Pagination" class="flex items-center justify-between gap-3">
+      {prev ? (
+        <Button href={prev} variant="outline" size="sm" rel="prev">← Newer</Button>
+      ) : (
+        <Button variant="outline" size="sm" disabled>← Newer</Button>
+      )}
+      <span class="font-mono text-sm">
+        {page.currentPage} / {page.lastPage}
+      </span>
+      {next ? (
+        <Button href={next} variant="outline" size="sm" rel="next">Older →</Button>
+      ) : (
+        <Button variant="outline" size="sm" disabled>Older →</Button>
+      )}
+    </nav>
+  )
+}

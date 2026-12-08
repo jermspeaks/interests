@@ -1,0 +1,33 @@
+---
+import { getPreview } from '../lib/og';
+import { cn } from '../lib/utils';
+type Props = { url: string; class?: string; label?: string; titleOverride?: string; author?: string };
+const { url, class: className, label, titleOverride, author } = Astro.props;
+const p = getPreview(url);
+const title = titleOverride ?? p.title ?? p.domain;
+---
+
+<a
+  href={url}
+  rel="noopener"
+  class={cn('group flex flex-col overflow-hidden border-[3px] border-ink bg-surface shadow-brutal-sm brutal-press sm:flex-row', className)}
+>
+  {
+    p.image && (
+      <div class="relative aspect-video shrink-0 border-b-[3px] border-ink sm:aspect-auto sm:w-48 sm:border-r-[3px] sm:border-b-0">
+        <img src={p.image} alt={p.imageAlt ?? ''} loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
+        {p.isVideo && (
+          <span class="absolute inset-0 m-auto flex size-10 items-center justify-center border-[3px] border-ink bg-primary text-on-accent" aria-hidden="true">▶</span>
+        )}
+      </div>
+    )
+  }
+  <div class="flex min-w-0 flex-col gap-1 p-3">
+    {label && <span class="font-mono text-[0.7rem] font-bold uppercase tracking-wider text-muted">{label}</span>}
+    <span class="line-clamp-2 font-bold leading-snug group-hover:underline">{title}</span>
+    {p.description && <span class="line-clamp-2 text-sm text-muted">{p.description}</span>}
+    <span class="mt-auto truncate font-mono text-xs text-muted">
+      {author ? `${author} · ` : ''}{p.siteName ?? p.domain}
+    </span>
+  </div>
+</a>
