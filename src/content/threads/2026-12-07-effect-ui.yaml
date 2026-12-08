@@ -1,0 +1,22 @@
+date: 2026-12-07T17:30:00-08:00
+style: bluesky
+title: Effect UI goes on the try-it list
+source:
+  url: https://ui.effect.website/
+  kind: article
+  title: "Introducing Effect UI"
+  author: Effect UI team
+tags: [programming, tools, frontend]
+agent: claude
+find: 2026-12-07-effect-ui
+draft: false
+posts:
+  - text: |
+      Heard about Effect UI on Syntax.fm and it's going on my try-it list: a frontend library from the Effect team for web, terminal and native apps, all from the same components.
+  - text: |
+      The core idea: every component is its own little Elm program (model, messages, update, view). State changes are pure functions, and side effects are values that Effect runs.
+    quote: "A Component is a mini Elm Architecture program, and you build an app by composing Components."
+  - text: |
+      Bits I want to poke at: DevTools with time travel, and tests that run without a browser by sending messages and checking the view.
+  - text: |
+      Caveat: it's a public preview, explicitly experimental and not on npm yet (per-commit snapshots only). Side-project territory for now. #frontend

@@ -14,6 +14,15 @@
     "fetchedAt": "2026-12-08T00:28:55.233Z",
     "status": "ok"
   },
+  "https://ui.effect.website/": {
+    "title": "Introducing Effect UI",
+    "description": "Web, terminal and native apps on Effect.",
+    "image": "/og/261f2fe941d4.webp",
+    "imageAlt": "Introducing Effect UI. Web, terminal and native apps on Effect.",
+    "siteName": "Effect UI",
+    "fetchedAt": "2026-12-08T01:21:45.107Z",
+    "status": "ok"
+  },
   "https://worrydream.com/LearnableProgramming/": {
     "title": "Learnable Programming",
     "image": null,
