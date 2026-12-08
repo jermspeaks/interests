@@ -79,6 +79,7 @@ posts:
 - **`quote` must be verbatim** from the source: exact words, no paraphrasing, no "cleaning up". If you can't copy it exactly, leave the quote out.
 - Post text is **plain text**, not Markdown. URLs, `#tags` and `@handles` are auto-linked. Each post gets at most one link card (its `link`, or else its first URL). A URL at the very end of a post is hidden from the text, because the card shows it.
 - Don't put the source URL in posts; the source card already shows it.
+- YouTube links (source or post) render as a click-to-play video embed. Use a clean `https://www.youtube.com/watch?v=<id>` URL with no `list`, `index` or other tracking params. Add `&t=<seconds>` only if the embed should start at that point.
 - Check existing tags before inventing new ones: `grep -h '^tags' src/content/threads/*.yaml | sort | uniq -c`.
 
 ### YAML gotchas

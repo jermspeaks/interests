@@ -2,8 +2,9 @@
 import Avatar from './ui/Avatar.astro';
 import PostText from './PostText.astro';
 import LinkCard from './LinkCard.astro';
+import VideoEmbed from './VideoEmbed.astro';
 import { cardUrl, type Post as PostT, type Thread } from '../lib/threads';
-import { normalizeUrl } from '../lib/url';
+import { normalizeUrl, youtubeEmbedUrl } from '../lib/url';
 import { STYLE_META } from '../lib/styles';
 import { formatDate } from '../lib/utils';
 
@@ -34,6 +35,6 @@ const showCard = url && normalizeUrl(url) !== normalizeUrl(thread.data.source.ur
         </blockquote>
       )
     }
-    {showCard && <LinkCard url={url} />}
+    {showCard && (youtubeEmbedUrl(url) ? <VideoEmbed url={url} /> : <LinkCard url={url} />)}
   </div>
 </div>

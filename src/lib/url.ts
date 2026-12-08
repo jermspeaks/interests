@@ -49,3 +49,30 @@ export function youtubeId(raw: string): string | null {
   } catch {}
   return null;
 }
+
+/** Start offset in seconds from a YouTube `t`/`start` param ("905", "905s", "1h2m3s"). */
+export function youtubeStart(raw: string): number | null {
+  try {
+    const u = new URL(raw);
+    const t = u.searchParams.get('t') ?? u.searchParams.get('start');
+    if (!t) return null;
+    if (/^\d+$/.test(t)) return Number(t) || null;
+    const m = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+    if (!m) return null;
+    const secs = Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0);
+    return secs || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Privacy-enhanced embed URL for a YouTube link, or null if it isn't one. */
+export function youtubeEmbedUrl(raw: string, { autoplay = false } = {}): string | null {
+  const id = youtubeId(raw);
+  if (!id || !/^[\w-]{6,}$/.test(id)) return null;
+  const params = new URLSearchParams({ rel: '0' });
+  if (autoplay) params.set('autoplay', '1');
+  const start = youtubeStart(raw);
+  if (start) params.set('start', String(start));
+  return `https://www.youtube-nocookie.com/embed/${id}?${params}`;
+}

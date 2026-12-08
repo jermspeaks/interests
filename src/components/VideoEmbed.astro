@@ -1,0 +1,51 @@
+---
+// Click-to-play YouTube embed. Renders the cached thumbnail as a link (works without JS
+// and makes no requests to YouTube); a click swaps in a youtube-nocookie iframe.
+import { getPreview } from '../lib/og';
+import { youtubeEmbedUrl } from '../lib/url';
+import { cn } from '../lib/utils';
+
+type Props = { url: string; class?: string; label?: string; titleOverride?: string; author?: string };
+const { url, class: className, label, titleOverride, author } = Astro.props;
+const p = getPreview(url);
+const title = titleOverride ?? p.title ?? 'YouTube video';
+const src = youtubeEmbedUrl(url, { autoplay: true });
+---
+
+<figure class={cn('overflow-hidden border-[3px] border-ink bg-surface shadow-brutal-sm', className)}>
+  <div class="relative aspect-video border-b-[3px] border-ink bg-ink" data-video-embed data-src={src} data-title={title}>
+    <a href={url} rel="noopener" class="group absolute inset-0 block" aria-label={`Play video: ${title}`}>
+      {p.image && <img src={p.image} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />}
+      <span
+        class="absolute inset-0 m-auto flex size-16 items-center justify-center border-[3px] border-ink bg-primary text-2xl text-on-accent shadow-brutal-sm transition-transform group-hover:-translate-y-0.5 group-hover:bg-pink group-focus-visible:bg-pink"
+        aria-hidden="true">▶</span
+      >
+    </a>
+  </div>
+  <figcaption class="flex min-w-0 flex-col gap-1 p-3">
+    {label && <span class="font-mono text-[0.7rem] font-bold uppercase tracking-wider text-muted">{label}</span>}
+    <a href={url} rel="noopener" class="line-clamp-2 font-bold leading-snug hover:underline">{title}</a>
+    <span class="truncate font-mono text-xs text-muted">
+      {author ? `${author} · ` : ''}{p.siteName ?? p.domain}
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('[data-video-embed] > a');
+    const box = link?.parentElement;
+    if (!link || !box?.dataset.src) return;
+    e.preventDefault();
+    const iframe = document.createElement('iframe');
+    iframe.src = box.dataset.src;
+    iframe.title = box.dataset.title ?? 'Video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.className = 'absolute inset-0 size-full';
+    link.replaceWith(iframe);
+    iframe.focus();
+  });
+</script>

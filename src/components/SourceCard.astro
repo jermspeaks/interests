@@ -1,8 +1,11 @@
 ---
 import LinkCard from './LinkCard.astro';
+import VideoEmbed from './VideoEmbed.astro';
+import { youtubeEmbedUrl } from '../lib/url';
 import type { Thread } from '../lib/threads';
 type Props = { source: Thread['data']['source'] };
 const { source } = Astro.props;
+const Card = youtubeEmbedUrl(source.url) ? VideoEmbed : LinkCard;
 ---
 
-<LinkCard url={source.url} label={`Source · ${source.kind}`} titleOverride={source.title} author={source.author} />
+<Card url={source.url} label={`Source · ${source.kind}`} titleOverride={source.title} author={source.author} />
