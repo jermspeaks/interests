@@ -1,0 +1,18 @@
+date: 2026-12-07T22:00:00-08:00
+style: x
+title: Stop saying "software factory"
+source:
+  url: https://x.com/poteto/status/2130046873268334977
+  kind: post
+  author: Lauren Tan
+tags: [ai, programming, tools]
+agent: claude
+find: 2026-12-07-concrete-not-software-factory
+posts:
+  - text: |
+      @poteto wants "software factory" retired as a weasel word, and swaps it for something better: a concrete, ordered list of techniques that push agent judgment into deterministic code you own.
+  - text: |
+      The order is the point. Codebase shape, static analysis, tests, formal methods, runtime checks, feedback loops. Rules, skills and prompts come last, only for what no tool can decide, and even those get evals.
+    quote: "the best \"factories\" are the ones you build and design yourself with your own code!"
+  - text: |
+      The talk the list comes from: https://www.youtube.com/watch?v=O_zcc6Xl12g
