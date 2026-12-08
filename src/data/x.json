@@ -1,0 +1,31 @@
+{
+  "2130046873268334977": {
+    "url": "https://x.com/poteto/status/2130046873268334977",
+    "author": {
+      "name": "lauren",
+      "handle": "poteto",
+      "avatar": "/x/787e9afe755b.webp"
+    },
+    "posts": [
+      {
+        "id": "2130046873268334977",
+        "text": "here's the last thing i'll say about \"software factory\" - a term that has been so semantically diffused to become a meaningless weasel word. i really hope that this term dies off soon. it was perhaps useful a couple of months ago, but these days i think it's worth being more concrete and to talk about concrete techniques you can use to actually improve outcomes with agents. \n\nhere's a big (not exhaustive) list of things i extracted from my AIE talk you can ask your agents to research for you and explain. the best part is that you as a software engineer can upgrade your craft and learn about these things and implement it yourself in your codebase. \n\nmost of these techniques push agent judgment into determinism, leading to more predictable results, and much more token efficiency as your codebase governs itself. and it doesn't lock you into any vendor's proprietary products, since it's code you own yourself. \n\nthere is a tiny sliver of things that require agent judgment in the form of rules or skills. these need to be eval-ed so you can rigorously confirm if they actually improve outcomes or not. but you can build an eval suite for this yourself easily with any harness, just ask your agent\n\nthe best \"factories\" are the ones you build and design yourself with your own code! \n\n---\n\n1. Codebase shape (the right thing is the easy thing)\n\n• Type systems, making illegal states unrepresentable, refinement types\n• Refactoring, deep modules, clear module boundaries\n• Codemods for repo-wide changes, done with tools that edit the syntax tree instead of find-and-replace\n• Deleting dead code and legacy APIs so agents can't copy the wrong pattern\n\n2. Static analysis (catches problems before anything runs)\n\n• Type checking, custom lint rules, formatters\n• Architecture and import-boundary checks, dependency rules\n• Dead code and unused-export detection\n\n3. Testing (checks behavior on examples)\n\n• Integration, and end-to-end tests (less unit tests)\n• Snapshot/expect and golden tests\n• Property-based testing, fuzzing\n• Model-based testing, differential testing (comparing two implementations), contract tests\n• Mutation testing, which checks whether your tests would actually catch a bug\n\n4. Formal methods (proves behavior on all inputs)\n\n• Model checking with TLA+\n• Proof assistants like Lean or Coq\n• SMT solvers like Z3, design by contract\n\n5. Runtime (checks what actually happens in production)\n\n• Runtime verification, assertions, invariants\n• Deterministic simulation testing (FoundationDB and Antithesis do this), record and replay\n• Observability and tracing, feature flags, canary releases\n\n6. The feedback loop (what makes all of the above usable by agents)\n\n• CI gates, hermetic and reproducible builds, sandboxed environments\n• Fast test loops, evals\n\n7. Agent judgment\n\n• Rules, skills, prompts, and code review, only for things no tool above can decide\n\nhttps://www.youtube.com/watch?v=O_zcc6Xl12g",
+        "date": "2026-12-07T21:08:43.000Z",
+        "images": []
+      },
+      {
+        "id": "2130048297712636033",
+        "text": "",
+        "date": "2026-12-07T21:14:23.000Z",
+        "images": [
+          {
+            "src": "/x/5409206bd82f.webp",
+            "width": 889,
+            "height": 500
+          }
+        ]
+      }
+    ],
+    "fetchedAt": "2026-12-08T05:58:27.484Z"
+  }
+}

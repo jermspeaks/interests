@@ -9,4 +9,5 @@ export const STYLE_META: Record<ThreadStyle, { label: string; limit: number; acc
   threads: { label: 'Threads', limit: 500, accent: 'orange', hex: '#ff8a3d' },
 };
 
-export const SOURCE_KINDS = ['article', 'video', 'podcast', 'paper', 'book', 'other'] as const;
+// `post` = a social post or thread (X, Bluesky, Mastodon…).
+export const SOURCE_KINDS = ['article', 'video', 'podcast', 'paper', 'book', 'post', 'other'] as const;

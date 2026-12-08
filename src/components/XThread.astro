@@ -1,0 +1,47 @@
+---
+// An X post or thread rendered from the local cache (src/data/x.json) as the author's own
+// posts. `compact` (feed) shows the first post clamped, with the full thread behind <details>.
+import XPostView from './XPostView.astro';
+import type { XThread } from '../lib/x';
+import { xStatusId } from '../lib/url';
+import { cn } from '../lib/utils';
+
+type Props = { thread: XThread; url: string; label?: string; compact?: boolean; class?: string };
+const { thread, url, label, compact = false, class: className } = Astro.props;
+const { author, posts } = thread;
+// A link into the middle of a thread starts there.
+const shown = posts.slice(Math.max(0, posts.findIndex((p) => p.id === xStatusId(url))));
+const first = shown[0];
+---
+
+{
+  first && (
+    <figure class={cn('overflow-hidden border-[3px] border-ink bg-surface shadow-brutal-sm', className)}>
+      <figcaption class="flex items-center justify-between gap-2 border-b-[3px] border-ink px-3 py-1.5 font-mono text-[0.7rem] font-bold tracking-wider text-muted uppercase">
+        <span>
+          {label ?? 'Post on X'}
+          {shown.length > 1 && ` · ${shown.length}-post thread`}
+        </span>
+        <a href={url} rel="noopener" class="shrink-0 hover:text-ink hover:underline">View on X ↗</a>
+      </figcaption>
+      <div class="px-3 pt-3 sm:px-4 sm:pt-4">
+        {compact ? (
+          <details class="group">
+            <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <div class="group-open:hidden">
+                <XPostView post={first} author={author} clamp />
+              </div>
+              <span class="mb-4 inline-block border-[3px] border-ink bg-surface px-3 py-1 font-mono text-sm font-bold shadow-brutal-sm select-none hover:bg-primary hover:text-on-accent">
+                <span class="group-open:hidden">Read the original{shown.length > 1 ? ` (${shown.length} posts)` : ''} ↓</span>
+                <span class="hidden group-open:inline">Collapse ↑</span>
+              </span>
+            </summary>
+            {shown.map((p, i) => <XPostView post={p} author={author} connect={i < shown.length - 1} />)}
+          </details>
+        ) : (
+          shown.map((p, i) => <XPostView post={p} author={author} connect={i < shown.length - 1} />)
+        )}
+      </div>
+    </figure>
+  )
+}

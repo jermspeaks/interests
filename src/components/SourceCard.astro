@@ -1,11 +1,22 @@
 ---
 import LinkCard from './LinkCard.astro';
 import VideoEmbed from './VideoEmbed.astro';
+import XThread from './XThread.astro';
 import { youtubeEmbedUrl } from '../lib/url';
+import { getXThread } from '../lib/x';
 import type { Thread } from '../lib/threads';
-type Props = { source: Thread['data']['source'] };
-const { source } = Astro.props;
-const Card = youtubeEmbedUrl(source.url) ? VideoEmbed : LinkCard;
+type Props = { source: Thread['data']['source']; expanded?: boolean };
+const { source, expanded = false } = Astro.props;
+const label = `Source · ${source.kind}`;
+const x = getXThread(source.url);
 ---
 
-<Card url={source.url} label={`Source · ${source.kind}`} titleOverride={source.title} author={source.author} />
+{
+  x ? (
+    <XThread thread={x} url={source.url} label={label} compact={!expanded} />
+  ) : youtubeEmbedUrl(source.url) ? (
+    <VideoEmbed url={source.url} label={label} titleOverride={source.title} author={source.author} />
+  ) : (
+    <LinkCard url={source.url} label={label} titleOverride={source.title} author={source.author} />
+  )
+}

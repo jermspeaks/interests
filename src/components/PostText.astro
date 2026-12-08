@@ -1,8 +1,12 @@
 ---
-import { segmentPost, type Post } from '../lib/threads';
-type Props = { post: Post; class?: string };
-const { post, class: className } = Astro.props;
-const segments = segmentPost(post);
+import { segmentPost, segmentText, type Post } from '../lib/threads';
+// `post` renders one of our posts (drops a trailing card URL); `text` renders raw text,
+// e.g. an X post, where `platform="x"` points tags and handles at x.com.
+type Props = { post?: Post; text?: string; platform?: 'x'; class?: string };
+const { post, text = '', platform, class: className } = Astro.props;
+const segments = post ? segmentPost(post) : segmentText(text);
+const tagHref = (tag: string) => (platform === 'x' ? `https://x.com/hashtag/${encodeURIComponent(tag)}` : `/tags/${tag}/`);
+const handleHref = (h: string) => (platform === 'x' ? `https://x.com/${h.slice(1)}` : undefined);
 ---
 
 <p class:list={['whitespace-pre-line break-words text-[1.05rem] leading-relaxed', className]}>
@@ -11,9 +15,13 @@ const segments = segmentPost(post);
       s.type === 'url' ? (
         <a href={s.href} rel="noopener" class="font-bold underline decoration-blue decoration-[3px] underline-offset-2 hover:bg-blue hover:text-on-accent">{s.value}</a>
       ) : s.type === 'tag' ? (
-        <a href={`/tags/${s.tag}/`} class="font-bold text-ink underline decoration-pink decoration-[3px] underline-offset-2">{s.value}</a>
+        <a href={tagHref(s.tag)} rel={platform ? 'noopener' : undefined} class="font-bold text-ink underline decoration-pink decoration-[3px] underline-offset-2">{s.value}</a>
       ) : s.type === 'handle' ? (
-        <span class="font-bold">{s.value}</span>
+        handleHref(s.value) ? (
+          <a href={handleHref(s.value)} rel="noopener" class="font-bold hover:underline">{s.value}</a>
+        ) : (
+          <span class="font-bold">{s.value}</span>
+        )
       ) : (
         s.value
       ),

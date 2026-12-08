@@ -72,6 +72,11 @@ export function segmentPost(post: Post): Segment[] {
     }
   }
 
+  return segmentText(text);
+}
+
+/** Tokenize plain text into text/url/tag/handle segments. */
+export function segmentText(text: string): Segment[] {
   const out: Segment[] = [];
   let last = 0;
   for (const m of text.matchAll(TOKEN_RE)) {

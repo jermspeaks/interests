@@ -1,5 +1,7 @@
 // Pure helpers shared by the site and scripts/fetch-og.ts (keep free of Astro imports).
 
+const X_HOSTS = new Set(['x.com', 'twitter.com']);
+
 const TRACKING_PARAMS = /^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$|ref$|ref_src$)/;
 
 /** Canonical cache key for a URL: drops fragment and tracking params, lowercases host. */
@@ -8,8 +10,9 @@ export function normalizeUrl(raw: string): string {
     const u = new URL(raw);
     u.hash = '';
     u.hostname = u.hostname.toLowerCase();
+    const isX = X_HOSTS.has(u.hostname.replace(/^(www|mobile)\./, ''));
     for (const key of [...u.searchParams.keys()]) {
-      if (TRACKING_PARAMS.test(key)) u.searchParams.delete(key);
+      if (TRACKING_PARAMS.test(key) || (isX && (key === 's' || key === 't'))) u.searchParams.delete(key);
     }
     return u.toString();
   } catch {
@@ -75,4 +78,15 @@ export function youtubeEmbedUrl(raw: string, { autoplay = false } = {}): string 
   const start = youtubeStart(raw);
   if (start) params.set('start', String(start));
   return `https://www.youtube-nocookie.com/embed/${id}?${params}`;
+}
+
+/** Status id of an X/Twitter post URL (`x.com/<user>/status/<id>`), or null. */
+export function xStatusId(raw: string): string | null {
+  try {
+    const u = new URL(raw);
+    if (!X_HOSTS.has(u.hostname.replace(/^(www|mobile)\./, ''))) return null;
+    return u.pathname.match(/^\/(?:[\w]+|i\/web)\/status(?:es)?\/(\d+)/)?.[1] ?? null;
+  } catch {
+    return null;
+  }
 }

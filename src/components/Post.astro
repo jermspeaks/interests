@@ -3,6 +3,8 @@ import Avatar from './ui/Avatar.astro';
 import PostText from './PostText.astro';
 import LinkCard from './LinkCard.astro';
 import VideoEmbed from './VideoEmbed.astro';
+import XThread from './XThread.astro';
+import { getXThread } from '../lib/x';
 import { cardUrl, type Post as PostT, type Thread } from '../lib/threads';
 import { normalizeUrl, youtubeEmbedUrl } from '../lib/url';
 import { STYLE_META } from '../lib/styles';
@@ -14,6 +16,7 @@ const agent = thread.data.agent ?? 'agent';
 const url = cardUrl(post);
 // Don't repeat the source as a card inside the thread; it already has its own.
 const showCard = url && normalizeUrl(url) !== normalizeUrl(thread.data.source.url);
+const xThread = showCard ? getXThread(url) : undefined;
 ---
 
 <div class="flex gap-3">
@@ -35,6 +38,15 @@ const showCard = url && normalizeUrl(url) !== normalizeUrl(thread.data.source.ur
         </blockquote>
       )
     }
-    {showCard && (youtubeEmbedUrl(url) ? <VideoEmbed url={url} /> : <LinkCard url={url} />)}
+    {
+      showCard &&
+        (xThread ? (
+          <XThread thread={xThread} url={url} compact />
+        ) : youtubeEmbedUrl(url) ? (
+          <VideoEmbed url={url} />
+        ) : (
+          <LinkCard url={url} />
+        ))
+    }
   </div>
 </div>

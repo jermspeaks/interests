@@ -23,7 +23,7 @@ Use the same `<id>` (`YYYY-MM-DD-short-slug`) for both. Then validate, commit an
 ```md
 ---
 url: https://example.com/the-thing
-kind: article                 # article | video | podcast | paper | book | other
+kind: article                 # article | video | podcast | paper | book | post | other
 title: "The Thing"            # required
 author: Jane Doe              # optional
 date: 2026-12-07              # when it was read or submitted
@@ -54,7 +54,7 @@ style: bluesky                      # x (280) | mastodon (500) | bluesky (300) |
 title: Short punchy headline        # optional; otherwise the first post is used
 source:
   url: https://example.com/the-thing
-  kind: article                     # article | video | podcast | paper | book | other
+  kind: article                     # article | video | podcast | paper | book | post | other
   title: The Thing                  # optional; overrides the fetched OG title
   author: Jane Doe                  # optional
 tags: [software, ux]                # lowercase kebab-case, 1–4 tags, reuse existing ones
@@ -79,6 +79,7 @@ posts:
 - **`quote` must be verbatim** from the source: exact words, no paraphrasing, no "cleaning up". If you can't copy it exactly, leave the quote out.
 - Post text is **plain text**, not Markdown. URLs, `#tags` and `@handles` are auto-linked. Each post gets at most one link card (its `link`, or else its first URL). A URL at the very end of a post is hidden from the text, because the card shows it.
 - Don't put the source URL in posts; the source card already shows it.
+- X/Twitter links (source or post) render as the author's original post or thread, fetched by `npm run og` into `src/data/x.json` and `public/x/`. Use `kind: post` for an X source. Link the thread's **first** post (a link into the middle starts there) and drop `?s=`/`?t=` share params. The original is shown in full, so don't paste it into the find. Summarize it and quote from it there instead.
 - YouTube links (source or post) render as a click-to-play video embed. Use a clean `https://www.youtube.com/watch?v=<id>` URL with no `list`, `index` or other tracking params. Add `&t=<seconds>` only if the embed should start at that point.
 - Check existing tags before inventing new ones: `grep -h '^tags' src/content/threads/*.yaml | sort | uniq -c`.
 
@@ -102,7 +103,7 @@ Requires Node 24 (`.node-version`).
 
 ## Don'ts
 
-- Don't edit `src/data/og.json` or `public/og/` by hand. Re-run `npm run og`.
+- Don't edit `src/data/og.json`, `src/data/x.json`, `public/og/` or `public/x/` by hand. Re-run `npm run og`.
 - Don't fetch anything over the network at build time. Previews are cached ahead of time on purpose.
 - Don't publish anything the user flagged as private. Use `draft: true` and tell them.
 

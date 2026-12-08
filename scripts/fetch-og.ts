@@ -1,5 +1,7 @@
 // Fetch Open Graph metadata for every URL referenced by a thread, download + shrink preview
 // images to WebP in public/og/, and record results in src/data/og.json.
+// X/Twitter status URLs also get the author's own thread (text, avatar, images) via the
+// public fxtwitter API, cached in src/data/x.json with images in public/x/.
 //
 //   npm run og               fetch URLs not yet in the cache
 //   npm run og -- --refresh  also retry failed entries and refresh entries older than 30 days
@@ -11,13 +13,16 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { parse } from 'yaml';
-import { extractUrls, normalizeUrl, youtubeId } from '../src/lib/url.ts';
+import { extractUrls, normalizeUrl, xStatusId, youtubeId } from '../src/lib/url.ts';
+import type { XPost, XThread } from '../src/lib/x-types.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const THREADS_DIR = join(ROOT, 'src/content/threads');
 const FINDS_DIR = join(ROOT, 'src/content/finds');
 const CACHE_FILE = join(ROOT, 'src/data/og.json');
 const IMG_DIR = join(ROOT, 'public/og');
+const X_FILE = join(ROOT, 'src/data/x.json');
+const X_IMG_DIR = join(ROOT, 'public/x');
 const IMG_WIDTH = 480;
 const IMG_HEIGHT = 270; // 16:9
 const STALE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -121,7 +126,86 @@ async function saveImage(imageUrl: string, key: string): Promise<string | null> 
   }
 }
 
+const hash = (s: string) => createHash('sha1').update(s).digest('hex').slice(0, 12);
+
+/** Download an X image into public/x/ as WebP, fitting inside `max` px. */
+async function saveXImage(src: string, max: number, square = false): Promise<string | null> {
+  try {
+    const res = await fetchWithTimeout(src);
+    if (!res.ok) return null;
+    const name = `${hash(src)}.webp`;
+    await sharp(Buffer.from(await res.arrayBuffer()))
+      .resize(max, max, { fit: square ? 'cover' : 'inside', withoutEnlargement: true })
+      .webp({ quality: 75, effort: 5 })
+      .toFile(join(X_IMG_DIR, name));
+    return `/x/${name}`;
+  } catch {
+    return null;
+  }
+}
+
+/** The author's own thread containing a status, oldest first (fxtwitter v2 API). */
+async function fetchXThread(id: string, url: string): Promise<XThread> {
+  const res = await fetch(`https://api.fxtwitter.com/2/thread/${id}`, {
+    headers: { 'user-agent': UA, accept: 'application/json' },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) throw new Error(`fxtwitter HTTP ${res.status}`);
+  const data = (await res.json()) as { status?: any; thread?: any[] };
+  const status = data.status;
+  if (!status) throw new Error('fxtwitter: no status in response');
+  const author = status.author;
+  const raw = ((data.thread ?? [status]) as any[])
+    .filter((p) => p.author?.id === author.id)
+    .sort((a, b) => a.created_timestamp - b.created_timestamp);
+
+  const posts: XPost[] = [];
+  for (const p of raw) {
+    const images: XPost['images'] = [];
+    for (const m of p.media?.all ?? []) {
+      const isVideo = m.type === 'video' || m.type === 'gif';
+      const src = isVideo ? m.thumbnail_url : m.url;
+      if (!src) continue;
+      const saved = await saveXImage(src, 1000);
+      if (saved) images.push({ src: saved, width: m.width, height: m.height, alt: m.altText ?? undefined, video: isVideo || undefined });
+    }
+    posts.push({ id: String(p.id), text: String(p.text ?? ''), date: new Date(p.created_timestamp * 1000).toISOString(), images });
+  }
+  return {
+    url,
+    author: {
+      name: author.name,
+      handle: author.screen_name,
+      avatar: author.avatar_url ? await saveXImage(author.avatar_url.replace(/_normal\./, '_200x200.'), 96, true) : null,
+    },
+    posts,
+    fetchedAt: new Date().toISOString(),
+  };
+}
+
+const xCache: Record<string, XThread> = JSON.parse(await readFile(X_FILE, 'utf8').catch(() => '{}'));
+
 async function fetchEntry(url: string): Promise<Entry> {
+  const xid = xStatusId(url);
+  if (xid) {
+    const fetchedAt = new Date().toISOString();
+    try {
+      const t = await fetchXThread(xid, url);
+      xCache[xid] = t;
+      const first = t.posts.find((p) => p.id === xid) ?? t.posts[0];
+      return {
+        title: `${t.author.name} (@${t.author.handle})`,
+        description: first?.text.slice(0, 300),
+        image: first?.images[0]?.src ?? null,
+        siteName: 'X',
+        fetchedAt,
+        status: 'ok',
+      };
+    } catch (err) {
+      return { fetchedAt, status: 'error', error: err instanceof Error ? err.message : String(err), image: null };
+    }
+  }
+
   const fetchedAt = new Date().toISOString();
   try {
     const res = await fetchWithTimeout(url);
@@ -154,12 +238,15 @@ async function fetchEntry(url: string): Promise<Entry> {
 
 async function main() {
   await mkdir(IMG_DIR, { recursive: true });
+  await mkdir(X_IMG_DIR, { recursive: true });
   const cache: Record<string, Entry> = JSON.parse(await readFile(CACHE_FILE, 'utf8').catch(() => '{}'));
   const urls = await collectUrls();
 
   const todo = [...urls].filter((u) => {
     const e = cache[u];
     if (!e || refreshAll) return true;
+    const xid = xStatusId(u);
+    if (xid && e.status === 'ok' && !xCache[xid]) return true;
     if (!refresh) return false;
     return e.status === 'error' || Date.now() - Date.parse(e.fetchedAt) > STALE_MS;
   });
@@ -179,6 +266,8 @@ async function main() {
 
   const sorted = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => a.localeCompare(b)));
   await writeFile(CACHE_FILE, `${JSON.stringify(sorted, null, 2)}\n`);
+  const xSorted = Object.fromEntries(Object.entries(xCache).sort(([a], [b]) => a.localeCompare(b)));
+  await writeFile(X_FILE, `${JSON.stringify(xSorted, null, 2)}\n`);
 }
 
 await main();

@@ -1,0 +1,46 @@
+---
+// One post by an X author, styled like our own Post: avatar, name/handle/date, text, images.
+import PostText from './PostText.astro';
+import type { XPost, XThread } from '../lib/x';
+import { formatDate } from '../lib/utils';
+
+type Props = { post: XPost; author: XThread['author']; connect?: boolean; clamp?: boolean };
+const { post, author, connect = false, clamp = false } = Astro.props;
+const href = `https://x.com/${author.handle}/status/${post.id}`;
+const initials = author.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+
+<div class="flex gap-3">
+  <div class="flex flex-col items-center">
+    {
+      author.avatar ? (
+        <img src={author.avatar} alt="" width="40" height="40" loading="lazy" decoding="async" class="size-10 shrink-0 border-[3px] border-ink object-cover" />
+      ) : (
+        <span class="inline-flex size-10 shrink-0 items-center justify-center border-[3px] border-ink bg-pink font-mono text-sm font-bold text-on-accent" aria-hidden="true">{initials}</span>
+      )
+    }
+    {connect && <span class="my-1 w-[3px] grow bg-ink" aria-hidden="true" />}
+  </div>
+  <div class="min-w-0 flex-1 space-y-3 pb-4">
+    <div class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-muted">
+      <span class="font-bold text-ink">{author.name}</span>
+      <a href={`https://x.com/${author.handle}`} rel="noopener" class="hover:underline">@{author.handle}</a>
+      <a href={href} rel="noopener" class="hover:underline"><time datetime={post.date}>{formatDate(new Date(post.date))}</time></a>
+    </div>
+    {post.text && <PostText text={post.text} platform="x" class={clamp ? 'line-clamp-8' : undefined} />}
+    {
+      post.images.length > 0 && (
+        <div class:list={['grid gap-2', post.images.length > 1 && 'grid-cols-2']}>
+          {post.images.map((img) => (
+            <a href={href} rel="noopener" class="relative block border-[3px] border-ink bg-ink">
+              <img src={img.src} alt={img.alt ?? ''} width={img.width} height={img.height} loading="lazy" decoding="async" class="h-auto max-h-[32rem] w-full object-contain" />
+              {img.video && (
+                <span class="absolute inset-0 m-auto flex size-12 items-center justify-center border-[3px] border-ink bg-primary text-xl text-on-accent" aria-hidden="true">▶</span>
+              )}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</div>
