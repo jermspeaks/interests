@@ -15,7 +15,7 @@ Use the same `<id>` (`YYYY-MM-DD-short-slug`) for both. Then validate, commit an
 4. **Write the thread file**: `src/content/threads/YYYY-MM-DD-short-slug.yaml` with `find: YYYY-MM-DD-short-slug` (see the schema below). Use today's date in the filename and as the `date` field, with the user's timezone offset.
 5. **Fetch link previews**: `npm run og`. This downloads metadata and a small WebP preview for every new URL into `src/data/og.json` and `public/og/`.
 6. **Validate**: `npm run check`. It must report 0 errors. Schema errors name the file and the field.
-7. **Commit to `main`** (for now) and push: `git add src/content/finds/<id>.md src/content/threads/<id>.yaml src/data/og.json public/og && git commit -m "find: <id>"` and `git push`. A push to `main` deploys.
+7. **Commit to `main`** (for now) and push: `git add src/content/finds/<id>.md src/content/threads/<id>.yaml src/data/og.json public/og && git commit -m "find: <id>"` and `git push`. A push to `main` deploys through GitHub Actions, which runs `npm run check` first; check the run with `gh run watch`.
    > Temporary. A branch/PR review flow is planned; see "Hosting & publishing" in `docs/PLAN.md`.
 
 ## Find file (Markdown)

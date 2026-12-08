@@ -16,6 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Admin**: `src/pages/admin/*` sets `prerender = false` and runs in workerd. Cloudflare Access protects `/admin*`, and `src/lib/access.ts` also verifies the `Cf-Access-Jwt-Assertion` JWT using `ACCESS_TEAM_DOMAIN`/`ACCESS_AUD` from `wrangler.jsonc` vars. It accepts user emails and service tokens (`common_name`), and fails closed if they're unset and is bypassed in dev. Sessions are disabled (`session: false`).
 - **UI**: Tailwind v4. Tokens are in `src/styles/global.css` (`@theme inline` maps CSS variables to `bg-bg`, `text-ink`, `bg-primary`, `shadow-brutal`, …). Use the tokens, never raw hex values. shadcn-style primitives live in `src/components/ui/` (cva + `cn()` from `src/lib/utils.ts`). Reading the site needs no JS. `<details>` expands threads.
 - **Theme**: the inline script in `src/layouts/Layout.astro` sets `data-theme` and `data-theme-pref` on `<html>` from `localStorage.theme` (unset = system). `ThemeToggle.astro` calls `window.__applyTheme`. Dark tokens also apply without JS through a `prefers-color-scheme` fallback.
+- **Deploy**: `.github/workflows/deploy.yml` runs check, build and `wrangler deploy` on every push to `main`. `npm run deploy` is the manual fallback.
 - **Build output**: `dist/client` (assets) and `dist/server` (Worker). The adapter writes the real deploy config to `dist/server/wrangler.json`; `wrangler.jsonc` at the root is the source.
 
 ## Verifying UI changes

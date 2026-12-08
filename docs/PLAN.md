@@ -198,7 +198,7 @@ Access app (2026-12-07): `interests.05152024.xyz/admin*`, open to the owner or a
 
 ## Build phases
 
-**Status (2026-12-07):** phases 1–8 are done. The site is live at https://interests.05152024.xyz (deployed with `npm run deploy`), with `/admin` behind Access. The four sample threads are `draft: true`, so production is empty until real threads land. Next: connect Workers Builds to the GitHub repo so a push to `main` deploys, then delete the sample content.
+**Status (2026-12-07):** phases 1–8 are done. The site is live at https://interests.05152024.xyz (deployed with `npm run deploy`), with `/admin` behind Access. The four sample threads are `draft: true`, so production is empty until real threads land. Push-to-deploy goes through GitHub Actions. Next: delete the sample content.
 
 1. **Scaffold**: `npm create astro@latest` (minimal, TypeScript strict), `npx astro add tailwind`, Fontsource fonts, tokens in `src/styles/global.css` (`@theme` plus CSS variables), `cn()` util.
 2. **Schema and seed data**: `content.config.ts` as above, plus 3–4 hand-written sample threads covering every `style` and `kind`.
@@ -224,7 +224,7 @@ Access app (2026-12-07): `interests.05152024.xyz/admin*`, open to the owner or a
 }
 ```
 
-- Deploy: `npm run build && npx wrangler deploy`, or Workers Builds (Git integration) building on every push to `main`.
+- Deploy: **GitHub Actions** (`.github/workflows/deploy.yml`, decided 2026-12-07). Every push to `main` runs `npm ci`, `npm run check`, `npm run build` and `wrangler deploy`. It uses the repo secret `CLOUDFLARE_API_TOKEN` (an "Edit Cloudflare Workers" token) and the repo variable `CLOUDFLARE_ACCOUNT_ID`. Workers Builds isn't used. Manual fallback: `npm run deploy`.
 - Custom domain **interests.05152024.xyz** (decided 2026-12-07), attached through `routes[].custom_domain` in `wrangler.jsonc`. `workers_dev` and `preview_urls` are off, so the custom domain is the only public hostname. Set `site` in `astro.config.mjs` to match, for RSS and canonical URLs.
 - **Zero Trust (Cloudflare Access)** protects anything owner-only: the `*.workers.dev` / preview URLs, and any future `/admin` or authoring UI. The public feed stays open unless we decide otherwise. Access sits in front of the Worker, so the site itself needs no auth code.
 
