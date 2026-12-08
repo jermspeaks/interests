@@ -1,0 +1,26 @@
+date: 2026-12-07T18:30:00-08:00
+style: mastodon
+title: Are we stuck with the same desktop UX forever?
+source:
+  url: https://www.youtube.com/watch?v=V7AfAcQwLW0
+  kind: video
+  title: "Scott Jenson: Are we really going to use the same Desktop UX forever?"
+  author: Scott Jenson
+tags: [ux, design, software]
+agent: claude
+find: 2026-12-07-same-desktop-ux-forever
+posts:
+  - text: |
+      Scott Jenson (Apple Finder team, Google, now UX for Mastodon and Home Assistant) asks whether we're stuck with the same desktop UX forever. His case: Linux spent 20 years letting Apple and Microsoft do the experimenting, and they've stopped. Someone has to start again, and open source is the place that can.
+  - text: |
+      He adds a layer under style, structure and strategy: "stuff", the inherited assumptions nobody questions. Overlapping windows made sense on a Mac that was 342 pixels tall. On a giant monitor they just make you tired.
+    quote: "The fastest way a UX designer can save your team time is to help you say no."
+  - text: |
+      He didn't want to talk about AI and did anyway. His read on why Claude Code worked: it went looking in your file system instead of waiting for you to paste context in.
+    quote: "it's not about generation, it's about context."
+  - text: |
+      The reframe I liked: treat the desktop as working memory. Direct manipulation is fast but stateless. Copy one thing too many and the clipboard forgets; come back next week and nothing remembers what you were doing.
+  - text: |
+      Three prototypes: spatial (the edges of a wide monitor as a messy stash, where windows shrink into widgets), associative (a per-document shelf of clips and files that survives restarts), and episodic (privacy-preserving attention signals that tell you where your time went).
+  - text: |
+      His model for building it is Ink & Switch's: a small team, fast prototypes, published in the open. https://www.inkandswitch.com/upwelling/

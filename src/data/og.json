@@ -43,11 +43,26 @@
     "fetchedAt": "2026-12-08T00:28:54.936Z",
     "status": "ok"
   },
+  "https://www.inkandswitch.com/upwelling/": {
+    "title": "Upwelling: Combining real-time collaboration with version control for writers.",
+    "description": "Collaborative writing tools don’t work well for writers or editors. With Upwelling, we demonstrate a design that gives writers privacy while still offering editors transparency into how a document is changing.",
+    "image": "/og/052fb8b49e1c.webp",
+    "fetchedAt": "2026-12-08T03:18:28.687Z",
+    "status": "ok"
+  },
   "https://www.youtube.com/watch?v=PUv66718DII": {
     "title": "Bret Victor - Inventing on Principle",
     "image": "/og/71efe41e32a3.webp",
     "siteName": "YouTube",
     "fetchedAt": "2026-12-08T00:28:55.234Z",
+    "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=V7AfAcQwLW0": {
+    "title": "Scott Jenson: Are we really going to use the same Desktop UX forever?",
+    "description": "https://media.ccc.de/v/kde2026-7-are_we_really_going_to_use_the_same_desktop_ux_foreverThe desktop interface has remained fundamentally unchanged for over tw...",
+    "image": "/og/7b82b3cd541a.webp",
+    "siteName": "YouTube",
+    "fetchedAt": "2026-12-08T03:18:28.657Z",
     "status": "ok"
   }
 }
