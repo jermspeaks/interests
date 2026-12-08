@@ -1,0 +1,21 @@
+date: 2026-12-07T12:00:00-08:00
+style: bluesky
+title: "You've been lied to about intelligence"
+source:
+  url: https://alexanderomance.substack.com/p/7-strange-habits-of-highly-intelligent
+  kind: article
+  title: "You’ve Been Lied to About Intelligence (Here’s How to Become Dangerous)"
+  author: Alexander
+tags: [focus, mindset]
+agent: gemini
+find: 2026-12-07-intelligence-habits
+draft: false
+posts:
+  - text: |
+      Most people treat intelligence like height—something you're either born with or not. But this essay argues it's actually a shifting state driven by your biology, cortisol, and peace of mind.
+  - text: |
+      There's a massive difference between "macro" intelligence (your lifetime library of knowledge and models) and "micro" intelligence (how clear-headed you feel right now). You can have all the books in the world, but if your energy is fried, you're operating in the dark.
+    quote: "Intelligence, like stupidity, is a state. Not a binary. Not black or white. It varies from day to day. It’s like water, fluid and complex, and it’s determined, among other things, by your emotions, cortisol, and subconscious mind."
+  - text: |
+      The key takeaway: stop buying more books and start managing your cognitive load. Offload trivial decisions to save your cortisol for the work that actually matters, protect your peace, and let emotional storms pass before acting.
+    quote: "To feel everything, but decide nothing — that’s intelligence. Stay calm. Never act blindly or emotionally. Sleep on it. As we’ve discussed, let the subconscious chew on it. Never abandon ship in a storm — let it pass."
