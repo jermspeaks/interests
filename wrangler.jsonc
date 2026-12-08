@@ -15,7 +15,7 @@
 	// Cloudflare Access (Zero Trust) app protecting interests.05152024.xyz/admin*. Not secrets.
 	// Empty values make /admin fail closed (403).
 	"vars": {
-		"ACCESS_TEAM_DOMAIN": "", // https://<team>.cloudflareaccess.com
+		"ACCESS_TEAM_DOMAIN": "https://muddy-shadow-8cbf.cloudflareaccess.com",
 		"ACCESS_AUD": "2e582833bb5aebaa59b7fcf5be76f4f448a985794b1c9ea19c68975995ad8b93"
 	},
 	"observability": {

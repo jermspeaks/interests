@@ -190,7 +190,7 @@ Setup steps (one-time, in the Cloudflare dashboard):
 
 **Decided (2026-12-07): submitting a find is git-only.** An agent writes a Markdown entry to the `finds` collection (`src/content/finds/<id>.md`, frontmatter plus summary and notes in the body), plus the thread that references it, then commits and pushes. There's no D1 or KV until one is actually needed. `/admin` lists finds that don't have a thread yet.
 
-Access app (2026-12-07): `interests.05152024.xyz/admin*`, open to the owner or an Access **service token**. `src/lib/access.ts` accepts both: email for users, `common_name` for service tokens.
+Access app (2026-12-07): `interests.05152024.xyz/admin*`, open to the owner or an Access **service token**. Team domain: `https://muddy-shadow-8cbf.cloudflareaccess.com`. `src/lib/access.ts` accepts both: email for users, `common_name` for service tokens.
 
 **Later:**
 - **Private posts**: add `visibility: public | private` to the schema. Private threads are excluded from public routes and listed only in `/admin`. Because content is bundled into the Worker at build time, private content is never served statically.
@@ -198,7 +198,7 @@ Access app (2026-12-07): `interests.05152024.xyz/admin*`, open to the owner or a
 
 ## Build phases
 
-**Status (2026-12-07):** phases 1–7b are scaffolded and building, with four sample `draft: true` threads (visible in dev only). Next steps: set the real domain, set up Access, deploy (phase 8), then delete or replace the sample threads.
+**Status (2026-12-07):** phases 1–8 are done. The site is live at https://interests.05152024.xyz (deployed with `npm run deploy`), with `/admin` behind Access. The four sample threads are `draft: true`, so production is empty until real threads land. Next: connect Workers Builds to the GitHub repo so a push to `main` deploys, then delete the sample content.
 
 1. **Scaffold**: `npm create astro@latest` (minimal, TypeScript strict), `npx astro add tailwind`, Fontsource fonts, tokens in `src/styles/global.css` (`@theme` plus CSS variables), `cn()` util.
 2. **Schema and seed data**: `content.config.ts` as above, plus 3–4 hand-written sample threads covering every `style` and `kind`.
