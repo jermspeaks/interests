@@ -7,7 +7,7 @@ import XThread from './XThread.astro';
 import { getXThread } from '../lib/x';
 import { cardUrl, type Post as PostT, type Thread } from '../lib/threads';
 import { normalizeUrl, youtubeEmbedUrl } from '../lib/url';
-import { STYLE_META } from '../lib/styles';
+import { sourceMeta } from '../lib/styles';
 import { formatDate } from '../lib/utils';
 
 type Props = { thread: Thread; post: PostT; index: number; total: number; connect?: boolean };
@@ -21,7 +21,7 @@ const xThread = showCard ? getXThread(url) : undefined;
 
 <div class="flex gap-3">
   <div class="flex flex-col items-center">
-    <Avatar name={agent} color={STYLE_META[thread.data.style].accent} />
+    <Avatar name={agent} color={sourceMeta(thread.data.source).accent} />
     {connect && <span class="my-1 w-[3px] grow bg-ink" aria-hidden="true"></span>}
   </div>
   <div class="min-w-0 flex-1 space-y-3 pb-4">

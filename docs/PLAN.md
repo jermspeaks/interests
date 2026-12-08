@@ -4,7 +4,7 @@
 
 - A reverse-chronological feed of **threads**, 20 per page.
 - Each thread comes from one **source** (an article, video, podcast or paper) and is written by an agent from our conversation about it.
-- Each thread is styled after a social platform (X, Mastodon, Bluesky or Threads). The style sets the per-post character limit and adds a small badge. It does **not** copy any platform's branding.
+- Each thread is styled after a social platform (X, Mastodon, Bluesky or Threads). The style only sets the per-post character limit and isn't shown. The visible badge classifies the **source**, derived by `sourceMeta()` in `src/lib/styles.ts`: X or YouTube when the URL says so, otherwise the `kind` (Article, Video, Podcast, Paper, Book, Post, Link). It does **not** copy any platform's branding.
 - Every link is shown as a preview card filled from Open Graph metadata.
 - The site is static and needs no JavaScript to read. Interactivity is added only where it pays off.
 
@@ -128,11 +128,11 @@ Warm paper background, near-black ink, and saturated flat accents. Each accent i
 | `--surface`  | `#FFFFFF` | `#24201A` | cards |
 | `--ink`      | `#111111` | `#FFF4E0` | text, borders, shadows |
 | `--muted`    | `#5B5347` | `#B8AE9C` | meta text |
-| `--primary`  | `#FFD23F` | `#FFD23F` | buttons, active page, highlights (sunflower) |
-| `--pink`     | `#FF6FB5` | `#FF6FB5` | tags, `x` style badge |
-| `--blue`     | `#5AA9FF` | `#5AA9FF` | links, `bluesky` badge |
-| `--green`    | `#3DDC97` | `#3DDC97` | `mastodon` badge, success |
-| `--orange`   | `#FF8A3D` | `#FF8A3D` | `threads` badge, video kind |
+| `--primary`  | `#FFD23F` | `#FFD23F` | buttons, active page, highlights, X/Post badges (sunflower) |
+| `--pink`     | `#FF6FB5` | `#FF6FB5` | tags, YouTube/Video badge |
+| `--blue`     | `#5AA9FF` | `#5AA9FF` | links, Article badge |
+| `--green`    | `#3DDC97` | `#3DDC97` | Podcast/Book badges, success |
+| `--orange`   | `#FF8A3D` | `#FF8A3D` | Paper/Link badges |
 
 Accent fills keep `#111111` text in both themes. In dark mode, borders and shadows switch to paper color.
 
@@ -161,7 +161,7 @@ These are `.astro` components with variants defined through `class-variance-auth
 - `Separator`
 - `Pagination`: built from Astro's `page.url.{first,prev,next,last}`
 
-Feature components (`src/components/`): `ThreadCard` (feed item: first post plus "Show N more" via `<details>`, no JS), `Post`, `LinkCard`, `SourceCard`, `StyleBadge`, `TagList`.
+Feature components (`src/components/`): `ThreadCard` (feed item: first post plus "Show N more" via `<details>`, no JS), `Post`, `LinkCard`, `SourceCard`, `SourceBadge`, `TagList`.
 
 ## Routes
 
@@ -178,7 +178,7 @@ Feature components (`src/components/`): `ThreadCard` (feed item: first post plus
 
 Each thread gets its own **1200×630 PNG**, generated at build time with **Satori**, rasterized with `sharp`, and emitted by a prerendered endpoint `src/pages/t/[id]/og.png.ts`. They're referenced through `og:image` and `twitter:image` on the permalink.
 
-- Layout: paper background, 6px ink border, hard shadow. The first post is shown large in Space Grotesk, with a style badge, the source domain, the date and "Interesting Finds" in Space Mono. The badge color comes from the thread's style.
+- Layout: paper background, 6px ink border, hard shadow. The first post is shown large in Space Grotesk, with the source badge, the source domain, the date and "Interesting Finds" in Space Mono. The badge color comes from the source (`sourceMeta`).
 - Satori takes element objects (no JSX needed in a `.ts` endpoint). Fonts are passed as Buffers: load the Fontsource `.woff` (or TTF) files for 400 and 700, one file per weight, because variable fonts render only their default instance.
 - The text is truncated to fit (about 180 characters). Share images aren't generated for drafts.
 

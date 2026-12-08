@@ -8,9 +8,9 @@ import CardFooter from '../components/ui/CardFooter.astro';
 import Badge from '../components/ui/Badge.astro';
 import Avatar from '../components/ui/Avatar.astro';
 import Separator from '../components/ui/Separator.astro';
-import StyleBadge from '../components/StyleBadge.astro';
+import SourceBadge from '../components/SourceBadge.astro';
 import LinkCard from '../components/LinkCard.astro';
-import { THREAD_STYLES } from '../lib/styles';
+import { SOURCE_KINDS } from '../lib/styles';
 
 const swatches = [
   ['bg', 'bg-bg'], ['surface', 'bg-surface'], ['ink', 'bg-ink'], ['muted', 'bg-muted'],
@@ -48,7 +48,9 @@ const swatches = [
     <section class="space-y-3">
       <h2 class="text-2xl font-bold">Badges</h2>
       <div class="flex flex-wrap gap-2">
-        {THREAD_STYLES.map((s) => <StyleBadge style={s} />)}
+        <SourceBadge source={{ url: 'https://x.com/a/status/1', kind: 'post' }} />
+        <SourceBadge source={{ url: 'https://www.youtube.com/watch?v=abcdefghijk', kind: 'video' }} />
+        {SOURCE_KINDS.map((kind) => <SourceBadge source={{ url: 'https://example.com/', kind }} />)}
         <Badge>primary</Badge>
         <Badge color="outline">outline</Badge>
         <Badge color="outline" href="#">#linked-tag</Badge>

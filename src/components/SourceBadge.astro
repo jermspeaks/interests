@@ -1,0 +1,10 @@
+---
+import Badge from './ui/Badge.astro';
+import { sourceMeta, STYLE_META, type SourceKind, type ThreadStyle } from '../lib/styles';
+type Props = { source: { url: string; kind: SourceKind }; style?: ThreadStyle; class?: string };
+const { source, style, class: className } = Astro.props;
+const meta = sourceMeta(source);
+const title = style ? `Source: ${meta.label}. Written ${STYLE_META[style].label}-style (${STYLE_META[style].limit} chars/post).` : `Source: ${meta.label}`;
+---
+
+<Badge color={meta.accent} class={className} title={title}>{meta.label}</Badge>

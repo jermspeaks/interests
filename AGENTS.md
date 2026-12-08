@@ -74,7 +74,7 @@ posts:
 ### Writing rules
 
 - **Write in the user's voice**, in first person, as their reaction. Don't write a neutral summary.
-- **Pick the `style`** that fits the thread's length and tone: `x` for terse takes, `mastodon`/`threads` for longer reflective posts, `bluesky` in between. Every post must fit the style's limit, or `npm run check` fails.
+- **Pick the `style`** that fits the thread's length and tone. It only sets the per-post limit; the badge readers see is derived from the source (X, YouTube, Article…), so set `source.kind` accurately: `x` for terse takes, `mastodon`/`threads` for longer reflective posts, `bluesky` in between. Every post must fit the style's limit, or `npm run check` fails.
 - 2–6 posts is typical. One idea per post. The first post must stand alone, because it's all the feed shows by default.
 - **`quote` must be verbatim** from the source: exact words, no paraphrasing, no "cleaning up". If you can't copy it exactly, leave the quote out.
 - Post text is **plain text**, not Markdown. URLs, `#tags` and `@handles` are auto-linked. Each post gets at most one link card (its `link`, or else its first URL). A URL at the very end of a post is hidden from the text, because the card shows it.

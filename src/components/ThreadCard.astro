@@ -3,7 +3,7 @@ import Card from './ui/Card.astro';
 import Badge from './ui/Badge.astro';
 import Post from './Post.astro';
 import SourceCard from './SourceCard.astro';
-import StyleBadge from './StyleBadge.astro';
+import SourceBadge from './SourceBadge.astro';
 import TagList from './TagList.astro';
 import type { Thread } from '../lib/threads';
 
@@ -15,7 +15,7 @@ const [first, ...rest] = posts;
 
 <Card as="article" class="flex flex-col gap-4 p-4 sm:p-5">
   <header class="flex flex-wrap items-center gap-2">
-    <StyleBadge style={style} />
+    <SourceBadge source={source} style={style} />
     {draft && <Badge color="outline">Draft</Badge>}
     {title && <a href={`/t/${thread.id}/`} class="text-lg leading-tight font-bold hover:underline">{title}</a>}
   </header>

@@ -1,7 +1,7 @@
 import type { APIContext, GetStaticPaths } from 'astro';
 import { renderShareImage } from '../../../lib/share-image';
 import { getPublishedThreads, type Thread } from '../../../lib/threads';
-import { STYLE_META } from '../../../lib/styles';
+import { sourceMeta } from '../../../lib/styles';
 import { domainOf, URL_RE } from '../../../lib/url';
 import { formatDate } from '../../../lib/utils';
 
@@ -11,7 +11,7 @@ export const getStaticPaths = (async () => {
 
 export async function GET({ props }: APIContext<{ thread: Thread }>) {
   const { data } = props.thread;
-  const meta = STYLE_META[data.style];
+  const meta = sourceMeta(data.source);
   const png = await renderShareImage({
     text: data.title ?? data.posts[0].text.replace(URL_RE, '').trim(),
     badge: { label: meta.label, color: meta.hex },

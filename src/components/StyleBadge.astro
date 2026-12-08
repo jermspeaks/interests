@@ -1,9 +1,0 @@
----
-import Badge from './ui/Badge.astro';
-import { STYLE_META, type ThreadStyle } from '../lib/styles';
-type Props = { style: ThreadStyle; class?: string };
-const { style, class: className } = Astro.props;
-const meta = STYLE_META[style];
----
-
-<Badge color={meta.accent} class={className} title={`Written ${meta.label}-style (${meta.limit} chars/post)`}>{meta.label}</Badge>
