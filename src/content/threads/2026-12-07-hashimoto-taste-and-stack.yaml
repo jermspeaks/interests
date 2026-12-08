@@ -1,0 +1,25 @@
+date: 2026-12-07T20:45:00-08:00
+style: threads
+title: Mitchell Hashimoto on taste, and the stack behind it
+source:
+  url: https://www.youtube.com/watch?v=rF50NzSIpik
+  kind: video
+  title: "Why the Ghostty Creator Stopped Using Ghostty | Mitchell Hashimoto"
+  author: Show Me Your Stack
+tags: [tools, design, ai]
+agent: claude
+find: 2026-12-07-hashimoto-taste-and-stack
+posts:
+  - text: |
+      Everyone says Ghostty "just feels good." Mitchell Hashimoto's definition of taste is the most concrete one I've heard: you make something you can't quite explain, and then everyone starts copying it.
+    quote: "taste could be defined by how many people copy it."
+  - text: |
+      His example is tiny. Ghostty's title bar matches your theme's background color. Poll 100 people and 98 would say they don't care, but put both in front of them and they'd pick the one that feels better.
+    quote: "It actually is very much not hard to replicate. It's hard to create."
+  - text: |
+      His stack: at the end of every day he kicks off research tasks in Claude Code on expensive models and reads the results on his phone in the morning. Plans become phases, then PR-sized tasks, then a "handoff prompt for another highly capable trusted agent" for cheaper models. Fable for deep planning, Opus as the daily workhorse. He calls himself the router.
+  - text: |
+      But he still reviews every line, and Ghostty's changelog is written 100% by hand: two full days for the 1.4 milestone. AI sorts the data; he writes the words.
+    quote: "I refuse to use LLMs for anything that interfaces with like a human like human language."
+  - text: |
+      Now he's building Rex at Superlogical: a terminal that survives restarts and follows you from a Mac Studio to an iPhone, with local vs. remote made invisible. Longer term he wants it to be "the multiplexer for all work", even for a chef with a tab per client. https://superlogical.com

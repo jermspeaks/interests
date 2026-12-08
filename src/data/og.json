@@ -21,6 +21,15 @@
     "fetchedAt": "2026-12-08T00:28:55.233Z",
     "status": "ok"
   },
+  "https://superlogical.com/": {
+    "title": "An announcement from Superlogical",
+    "description": "Building the multiplexer for all work.",
+    "image": "/og/2e9e1e0b71c6.webp",
+    "imageAlt": "Superlogical - We are building the multiplexer for all work.",
+    "siteName": "Superlogical",
+    "fetchedAt": "2026-12-08T04:36:09.824Z",
+    "status": "ok"
+  },
   "https://ui.effect.website/": {
     "title": "Introducing Effect UI",
     "description": "Web, terminal and native apps on Effect.",
@@ -55,6 +64,14 @@
     "image": "/og/71efe41e32a3.webp",
     "siteName": "YouTube",
     "fetchedAt": "2026-12-08T00:28:55.234Z",
+    "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=rF50NzSIpik": {
+    "title": "Why the Ghostty Creator Stopped Using Ghostty | Mitchell Hashimoto",
+    "description": "Mitchell Hashimoto built Ghostty, the most favored terminal by developers which continuously showed up in Season 1 of Show Me Your Stack. When I ask develope...",
+    "image": "/og/65d55b425d77.webp",
+    "siteName": "YouTube",
+    "fetchedAt": "2026-12-08T04:36:09.792Z",
     "status": "ok"
   },
   "https://www.youtube.com/watch?v=V7AfAcQwLW0": {
