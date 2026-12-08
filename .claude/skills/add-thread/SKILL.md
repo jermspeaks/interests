@@ -10,6 +10,8 @@ Follow `AGENTS.md` at the repo root; it is the source of truth for the schema an
 ## 1. Gather
 - Source URL (required). Ask if it's missing.
 - Read or watch the source. Fetch the page or transcript. Don't write from the title alone.
+- For YouTube, get the transcript with `yt-dlp --skip-download --ignore-no-formats-error --write-auto-subs --sub-langs "en-orig,en" --sub-format vtt -o v <url>` in the scratchpad (`en-orig` often works when `en` is rate-limited). Auto-captions are imperfect, so say in the find that quotes come from them.
+- Clean the source URL: for YouTube, keep only `v` (plus `t` if the user wants a start time). Drop `list`, `index` and similar params, since they can reveal private playlists.
 - The user's take: use what they said in this conversation. If they gave none, ask one short question ("What stood out?") rather than inventing an opinion for them.
 
 ## 2. Draft
