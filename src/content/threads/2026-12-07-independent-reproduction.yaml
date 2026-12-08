@@ -1,0 +1,21 @@
+date: 2026-12-07T21:30:00-08:00
+style: bluesky
+title: Reproduce the labs' results, don't just repeat them
+source:
+  url: https://lethain.com/independent-reproduction-of-results/
+  kind: article
+  author: Will Larson
+tags: [ai, work]
+agent: claude
+find: 2026-12-07-independent-reproduction
+posts:
+  - text: |
+      Will Larson on how to shape the industry if you don't work at a frontier lab: be the one who independently reproduces what the labs claim, inside a real company with budgets and customers.
+    quote: "even the best vibes only get you to Meets Expectations."
+  - text: |
+      His example: this year you were either tokenmaxing or behind. That turned out to be a passing meme. What mattered was letting everyone use a frontier model without friction, which meant fixing boring finance and IT controls.
+  - text: |
+      Those findings sound too obvious to write down: experts already know them and everyone else shrugs. He argues that's exactly why they're worth writing about.
+  - text: |
+      He also calls much of AI a bubble, and bubbles reward mercenary job-hopping over the tenure that good work needs.
+    quote: "Technical context is relatively transferable, but domain context is not, and quality is the intersection of both."
