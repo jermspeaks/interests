@@ -1,4 +1,4 @@
-import { xStatusId, youtubeId } from './url';
+import { bskyPostRef, xStatusId, youtubeId } from './url';
 
 // Thread "style" = which platform the thread is written like. It only sets the per-post
 // character limit; the visible badge describes the *source* (see sourceMeta).
@@ -39,6 +39,8 @@ const KIND_META: Record<SourceKind, { label: string; accent: Accent }> = {
 export function sourceMeta(source: { url: string; kind: SourceKind }): { label: string; accent: Accent; hex: string } {
   const m = xStatusId(source.url)
     ? { label: 'X', accent: 'primary' as const }
+    : bskyPostRef(source.url)
+      ? { label: 'Bluesky', accent: 'blue' as const }
     : youtubeId(source.url)
       ? { label: 'YouTube', accent: 'pink' as const }
       : KIND_META[source.kind];

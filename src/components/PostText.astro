@@ -1,12 +1,13 @@
 ---
 import { segmentPost, segmentText, type Post } from '../lib/threads';
+import { PLATFORM_META, type SocialPlatform } from '../lib/x-types';
 // `post` renders one of our posts (drops a trailing card URL); `text` renders raw text,
-// e.g. an X post, where `platform="x"` points tags and handles at x.com.
-type Props = { post?: Post; text?: string; platform?: 'x'; class?: string };
+// e.g. an X or Bluesky post, where `platform` points tags and handles at that site.
+type Props = { post?: Post; text?: string; platform?: SocialPlatform; class?: string };
 const { post, text = '', platform, class: className } = Astro.props;
 const segments = post ? segmentPost(post) : segmentText(text);
-const tagHref = (tag: string) => (platform === 'x' ? `https://x.com/hashtag/${encodeURIComponent(tag)}` : `/tags/${tag}/`);
-const handleHref = (h: string) => (platform === 'x' ? `https://x.com/${h.slice(1)}` : undefined);
+const tagHref = (tag: string) => (platform ? PLATFORM_META[platform].hashtag(tag) : `/tags/${tag}/`);
+const handleHref = (h: string) => (platform ? PLATFORM_META[platform].profile(h.slice(1)) : undefined);
 ---
 
 <p class:list={['whitespace-pre-line break-words text-[1.05rem] leading-relaxed', className]}>

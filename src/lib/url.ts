@@ -90,3 +90,21 @@ export function xStatusId(raw: string): string | null {
     return null;
   }
 }
+
+/** `{ actor, rkey }` of a Bluesky post URL (`bsky.app/profile/<handle-or-did>/post/<rkey>`), or null. */
+export function bskyPostRef(raw: string): { actor: string; rkey: string } | null {
+  try {
+    const u = new URL(raw);
+    if (u.hostname.replace(/^www\./, '') !== 'bsky.app') return null;
+    const m = u.pathname.match(/^\/profile\/([^/]+)\/post\/([a-z0-9]+)\/?$/i);
+    return m ? { actor: decodeURIComponent(m[1]).toLowerCase(), rkey: m[2] } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Cache key in src/data/bsky.json for a Bluesky post URL, or null. */
+export function bskyKey(raw: string): string | null {
+  const ref = bskyPostRef(raw);
+  return ref ? `${ref.actor}/${ref.rkey}` : null;
+}

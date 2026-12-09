@@ -1,12 +1,13 @@
 ---
-// One post by an X author, styled like our own Post: avatar, name/handle/date, text, images.
+// One post by an X or Bluesky author, styled like our own Post: avatar, name/handle/date, text, images.
 import PostText from './PostText.astro';
-import type { XPost, XThread } from '../lib/x';
+import { PLATFORM_META, type SocialPlatform, type XPost, type XThread } from '../lib/x';
 import { formatDate } from '../lib/utils';
 
-type Props = { post: XPost; author: XThread['author']; connect?: boolean; clamp?: boolean };
-const { post, author, connect = false, clamp = false } = Astro.props;
-const href = `https://x.com/${author.handle}/status/${post.id}`;
+type Props = { post: XPost; author: XThread['author']; platform?: SocialPlatform; connect?: boolean; clamp?: boolean };
+const { post, author, platform = 'x', connect = false, clamp = false } = Astro.props;
+const meta = PLATFORM_META[platform];
+const href = meta.post(author.handle, post.id);
 const initials = author.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
 
@@ -24,10 +25,10 @@ const initials = author.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).
   <div class="min-w-0 flex-1 space-y-3 pb-4">
     <div class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-muted">
       <span class="font-bold text-ink">{author.name}</span>
-      <a href={`https://x.com/${author.handle}`} rel="noopener" class="hover:underline">@{author.handle}</a>
+      <a href={meta.profile(author.handle)} rel="noopener" class="hover:underline">@{author.handle}</a>
       <a href={href} rel="noopener" class="hover:underline"><time datetime={post.date}>{formatDate(new Date(post.date))}</time></a>
     </div>
-    {post.text && <PostText text={post.text} platform="x" class={clamp ? 'line-clamp-8' : undefined} />}
+    {post.text && <PostText text={post.text} platform={platform} class={clamp ? 'line-clamp-8' : undefined} />}
     {
       post.images.length > 0 && (
         <div class:list={['grid gap-2', post.images.length > 1 && 'grid-cols-2']}>

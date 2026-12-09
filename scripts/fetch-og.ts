@@ -1,7 +1,8 @@
 // Fetch Open Graph metadata for every URL referenced by a thread, download + shrink preview
 // images to WebP in public/og/, and record results in src/data/og.json.
 // X/Twitter status URLs also get the author's own thread (text, avatar, images) via the
-// public fxtwitter API, cached in src/data/x.json with images in public/x/.
+// public fxtwitter API, cached in src/data/x.json with images in public/x/. Bluesky post URLs
+// get the same from the public AppView API, cached in src/data/bsky.json and public/bsky/.
 //
 //   npm run og               fetch URLs not yet in the cache
 //   npm run og -- --refresh  also retry failed entries and refresh entries older than 30 days
@@ -13,7 +14,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { parse } from 'yaml';
-import { extractUrls, normalizeUrl, xStatusId, youtubeId } from '../src/lib/url.ts';
+import { bskyKey, bskyPostRef, extractUrls, normalizeUrl, xStatusId, youtubeId } from '../src/lib/url.ts';
 import type { XPost, XThread } from '../src/lib/x-types.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -23,6 +24,9 @@ const CACHE_FILE = join(ROOT, 'src/data/og.json');
 const IMG_DIR = join(ROOT, 'public/og');
 const X_FILE = join(ROOT, 'src/data/x.json');
 const X_IMG_DIR = join(ROOT, 'public/x');
+const BSKY_FILE = join(ROOT, 'src/data/bsky.json');
+const BSKY_IMG_DIR = join(ROOT, 'public/bsky');
+const BSKY_API = 'https://public.api.bsky.app/xrpc';
 const IMG_WIDTH = 480;
 const IMG_HEIGHT = 270; // 16:9
 const STALE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -128,21 +132,23 @@ async function saveImage(imageUrl: string, key: string): Promise<string | null> 
 
 const hash = (s: string) => createHash('sha1').update(s).digest('hex').slice(0, 12);
 
-/** Download an X image into public/x/ as WebP, fitting inside `max` px. */
-async function saveXImage(src: string, max: number, square = false): Promise<string | null> {
+/** Download a social post image into public/<dir>/ as WebP, fitting inside `max` px. */
+async function saveSocialImage(src: string, dir: 'x' | 'bsky', max: number, square = false): Promise<{ src: string; width: number; height: number } | null> {
   try {
     const res = await fetchWithTimeout(src);
     if (!res.ok) return null;
     const name = `${hash(src)}.webp`;
-    await sharp(Buffer.from(await res.arrayBuffer()))
+    const info = await sharp(Buffer.from(await res.arrayBuffer()))
       .resize(max, max, { fit: square ? 'cover' : 'inside', withoutEnlargement: true })
       .webp({ quality: 75, effort: 5 })
-      .toFile(join(X_IMG_DIR, name));
-    return `/x/${name}`;
+      .toFile(join(ROOT, 'public', dir, name));
+    return { src: `/${dir}/${name}`, width: info.width, height: info.height };
   } catch {
     return null;
   }
 }
+
+const saveXImage = async (src: string, max: number, square = false) => (await saveSocialImage(src, 'x', max, square))?.src ?? null;
 
 /** The author's own thread containing a status, oldest first (fxtwitter v2 API). */
 async function fetchXThread(id: string, url: string): Promise<XThread> {
@@ -184,6 +190,78 @@ async function fetchXThread(id: string, url: string): Promise<XThread> {
 }
 
 const xCache: Record<string, XThread> = JSON.parse(await readFile(X_FILE, 'utf8').catch(() => '{}'));
+const bskyCache: Record<string, XThread> = JSON.parse(await readFile(BSKY_FILE, 'utf8').catch(() => '{}'));
+
+async function bskyGet(method: string, params: Record<string, string>): Promise<any> {
+  const res = await fetch(`${BSKY_API}/${method}?${new URLSearchParams(params)}`, {
+    headers: { 'user-agent': UA, accept: 'application/json' },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) throw new Error(`bsky ${method} HTTP ${res.status}`);
+  return res.json();
+}
+
+/** Post text with link facets expanded (Bluesky shortens long URLs in the visible text). */
+function bskyText(record: any): string {
+  const text = String(record?.text ?? '');
+  const links = ((record?.facets ?? []) as any[])
+    .map((f) => ({ start: f.index?.byteStart, end: f.index?.byteEnd, uri: f.features?.find((x: any) => x.$type === 'app.bsky.richtext.facet#link')?.uri }))
+    .filter((f) => f.uri && Number.isInteger(f.start) && Number.isInteger(f.end))
+    .sort((a, b) => b.start - a.start);
+  let bytes = Buffer.from(text, 'utf8');
+  for (const f of links) bytes = Buffer.concat([bytes.subarray(0, f.start), Buffer.from(f.uri, 'utf8'), bytes.subarray(f.end)]);
+  return bytes.toString('utf8');
+}
+
+/** The author's own Bluesky thread containing a post, oldest first (public AppView API). */
+async function fetchBskyThread(url: string): Promise<XThread> {
+  const ref = bskyPostRef(url)!;
+  const did = ref.actor.startsWith('did:') ? ref.actor : (await bskyGet('com.atproto.identity.resolveHandle', { handle: ref.actor })).did;
+  const data = await bskyGet('app.bsky.feed.getPostThread', { uri: `at://${did}/app.bsky.feed.post/${ref.rkey}`, depth: '100', parentHeight: '100' });
+  const node = data.thread;
+  if (node?.$type !== 'app.bsky.feed.defs#threadViewPost') throw new Error('bsky: post not found or blocked');
+  const mine = (n: any) => n?.$type === 'app.bsky.feed.defs#threadViewPost' && n.post.author.did === did;
+
+  const chain: any[] = [];
+  for (let n = node.parent; mine(n); n = n.parent) chain.unshift(n.post); // the author's earlier posts
+  chain.push(node.post);
+  for (let n = node; n; ) { // the author's replies to themself, earliest first
+    n = ((n.replies ?? []) as any[]).filter(mine).sort((a, b) => a.post.indexedAt.localeCompare(b.post.indexedAt))[0];
+    if (n) chain.push(n.post);
+  }
+
+  const posts: XPost[] = [];
+  for (const p of chain) {
+    let text = bskyText(p.record);
+    const embed = p.embed?.media ?? p.embed; // recordWithMedia wraps images/video
+    const images: XPost['images'] = [];
+    const media: { src?: string; alt?: string; video?: boolean }[] =
+      embed?.$type === 'app.bsky.embed.images#view'
+        ? embed.images.map((i: any) => ({ src: i.fullsize, alt: i.alt || undefined }))
+        : embed?.$type === 'app.bsky.embed.video#view'
+          ? [{ src: embed.thumbnail, alt: embed.alt || undefined, video: true }]
+          : [];
+    for (const m of media) {
+      const saved = m.src ? await saveSocialImage(m.src, 'bsky', 1000) : null;
+      if (saved) images.push({ ...saved, alt: m.alt, video: m.video });
+    }
+    const ext = embed?.$type === 'app.bsky.embed.external#view' ? embed.external?.uri : undefined;
+    if (ext && !text.includes(ext)) text = `${text}\n${ext}`.trim();
+    posts.push({ id: p.uri.split('/').pop(), text, date: new Date(p.record?.createdAt ?? p.indexedAt).toISOString(), images });
+  }
+  const author = node.post.author;
+  return {
+    url,
+    platform: 'bluesky',
+    author: {
+      name: author.displayName || author.handle,
+      handle: author.handle,
+      avatar: author.avatar ? ((await saveSocialImage(author.avatar, 'bsky', 96, true))?.src ?? null) : null,
+    },
+    posts,
+    fetchedAt: new Date().toISOString(),
+  };
+}
 
 async function fetchEntry(url: string): Promise<Entry> {
   const xid = xStatusId(url);
@@ -198,6 +276,26 @@ async function fetchEntry(url: string): Promise<Entry> {
         description: first?.text.slice(0, 300),
         image: first?.images[0]?.src ?? null,
         siteName: 'X',
+        fetchedAt,
+        status: 'ok',
+      };
+    } catch (err) {
+      return { fetchedAt, status: 'error', error: err instanceof Error ? err.message : String(err), image: null };
+    }
+  }
+
+  const bkey = bskyKey(url);
+  if (bkey) {
+    const fetchedAt = new Date().toISOString();
+    try {
+      const t = await fetchBskyThread(url);
+      bskyCache[bkey] = t;
+      const first = t.posts.find((p) => p.id === bskyPostRef(url)?.rkey) ?? t.posts[0];
+      return {
+        title: `${t.author.name} (@${t.author.handle})`,
+        description: first?.text.slice(0, 300),
+        image: first?.images[0]?.src ?? null,
+        siteName: 'Bluesky',
         fetchedAt,
         status: 'ok',
       };
@@ -239,6 +337,7 @@ async function fetchEntry(url: string): Promise<Entry> {
 async function main() {
   await mkdir(IMG_DIR, { recursive: true });
   await mkdir(X_IMG_DIR, { recursive: true });
+  await mkdir(BSKY_IMG_DIR, { recursive: true });
   const cache: Record<string, Entry> = JSON.parse(await readFile(CACHE_FILE, 'utf8').catch(() => '{}'));
   const urls = await collectUrls();
 
@@ -247,6 +346,8 @@ async function main() {
     if (!e || refreshAll) return true;
     const xid = xStatusId(u);
     if (xid && e.status === 'ok' && !xCache[xid]) return true;
+    const bkey = bskyKey(u);
+    if (bkey && e.status === 'ok' && !bskyCache[bkey]) return true;
     if (!refresh) return false;
     return e.status === 'error' || Date.now() - Date.parse(e.fetchedAt) > STALE_MS;
   });
@@ -268,6 +369,8 @@ async function main() {
   await writeFile(CACHE_FILE, `${JSON.stringify(sorted, null, 2)}\n`);
   const xSorted = Object.fromEntries(Object.entries(xCache).sort(([a], [b]) => a.localeCompare(b)));
   await writeFile(X_FILE, `${JSON.stringify(xSorted, null, 2)}\n`);
+  const bskySorted = Object.fromEntries(Object.entries(bskyCache).sort(([a], [b]) => a.localeCompare(b)));
+  await writeFile(BSKY_FILE, `${JSON.stringify(bskySorted, null, 2)}\n`);
 }
 
 await main();

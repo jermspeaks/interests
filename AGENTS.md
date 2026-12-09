@@ -80,6 +80,7 @@ posts:
 - Post text is **plain text**, not Markdown. URLs, `#tags` and `@handles` are auto-linked. Each post gets at most one link card (its `link`, or else its first URL). A URL at the very end of a post is hidden from the text, because the card shows it.
 - Don't put the source URL in posts; the source card already shows it.
 - X/Twitter links (source or post) render as the author's original post or thread, fetched by `npm run og` into `src/data/x.json` and `public/x/`. Use `kind: post` for an X source. Link the thread's **first** post (a link into the middle starts there) and drop `?s=`/`?t=` share params. The original is shown in full, so don't paste it into the find. Summarize it and quote from it there instead.
+- Bluesky post links (`bsky.app/profile/<handle>/post/<id>`) work the same way, cached in `src/data/bsky.json` and `public/bsky/`, and get a Bluesky badge. Use `kind: post`. If the post's images carry the content (a list, a chart) and have no alt text, transcribe them into the find.
 - YouTube links (source or post) render as a click-to-play video embed. Use a clean `https://www.youtube.com/watch?v=<id>` URL with no `list`, `index` or other tracking params. Add `&t=<seconds>` only if the embed should start at that point.
 - Check existing tags before inventing new ones: `grep -h '^tags' src/content/threads/*.yaml | sort | uniq -c`.
 
@@ -103,7 +104,7 @@ Requires Node 24 (`.node-version`).
 
 ## Don'ts
 
-- Don't edit `src/data/og.json`, `src/data/x.json`, `public/og/` or `public/x/` by hand. Re-run `npm run og`.
+- Don't edit `src/data/og.json`, `src/data/x.json`, `src/data/bsky.json`, `public/og/`, `public/x/` or `public/bsky/` by hand. Re-run `npm run og`.
 - Don't fetch anything over the network at build time. Previews are cached ahead of time on purpose.
 - Don't publish anything the user flagged as private. Use `draft: true` and tell them.
 

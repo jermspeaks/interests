@@ -1,0 +1,31 @@
+{
+  "barackobama.bsky.social/3n47dxpzxns2k": {
+    "url": "https://bsky.app/profile/barackobama.bsky.social/post/3n47dxpzxns2k",
+    "platform": "bluesky",
+    "author": {
+      "name": "Barack Obama",
+      "handle": "barackobama.bsky.social",
+      "avatar": "/bsky/35055a090da2.webp"
+    },
+    "posts": [
+      {
+        "id": "3n47dxpzxns2k",
+        "text": "In a year filled with great music, I had these songs on repeat. Give them a listen, and be sure to send your favorites my way.",
+        "date": "2026-12-09T02:47:38.298Z",
+        "images": [
+          {
+            "src": "/bsky/26a25a27c819.webp",
+            "width": 800,
+            "height": 1000
+          },
+          {
+            "src": "/bsky/0934bc797f3d.webp",
+            "width": 800,
+            "height": 1000
+          }
+        ]
+      }
+    ],
+    "fetchedAt": "2026-12-09T16:01:56.381Z"
+  }
+}
