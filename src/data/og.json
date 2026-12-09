@@ -66,6 +66,14 @@
     "fetchedAt": "2026-12-08T03:18:28.687Z",
     "status": "ok"
   },
+  "https://www.youtube.com/watch?v=hpZ4tfZYMAo": {
+    "title": "Design Engineering Night 10: Fortune Telling and Speculative Design with ​Maggie Appleton",
+    "description": "Maggie Appleton’s current role at GitHub Next isn’t just to “react correctly” to the current tech moment, she says, but to stay ahead of it. In this inspirin...",
+    "image": "/og/2df19b8279db.webp",
+    "siteName": "YouTube",
+    "fetchedAt": "2026-12-09T04:11:33.658Z",
+    "status": "ok"
+  },
   "https://www.youtube.com/watch?v=O_zcc6Xl12g": {
     "title": "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI",
     "description": "11,000 pull requests in one month, with a revert rate around 0.5%. Lauren Tan (poteto) shares how the Grok Bot team at SpaceXSI scales AI coding agents throu...",

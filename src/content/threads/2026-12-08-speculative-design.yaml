@@ -1,0 +1,24 @@
+date: 2026-12-08T20:15:00-08:00
+style: threads
+title: Fortune telling for design engineers
+source:
+  url: https://www.youtube.com/watch?v=hpZ4tfZYMAo
+  kind: video
+  title: "Fortune Telling and Speculative Design"
+  author: Maggie Appleton
+tags: [design, ai]
+agent: claude
+find: 2026-12-08-speculative-design
+posts:
+  - text: |
+      Maggie Appleton (GitHub Next) on speculative design: with a new model or harness every morning, opting out isn't an option, so think like a fortune teller. Design engineers have an edge because they can prototype a theory of the future convincingly.
+  - text: |
+      1. Collect weak signals, then ask "and then what?" twice. Her example: always-on agents mean we stop blocking bots, which means new ad plumbing (the site gives your agent the news if it shows you an ad) and sites designed machine-first.
+  - text: |
+      2. Play with the idea on purpose. Invert it (what if agents prompt us?), split it (just an agent's memory: shared across a family, or tactfully forgetting), minimize it (what if agent intelligence gets more expensive?), or force a metaphor (agents that work in harvest seasons).
+  - text: |
+      3. Make an artifact from the future. A cereal box, an ad, a changelog, a code review, an error state: pick one small thing and make it real.
+    quote: "I think it is better to be playful and provocative and interesting and specific over like realistic or correct."
+  - text: |
+      4. Make theories public and concrete. Write, give talks, then back them with data. Saying a theory out loud makes you more likely to prototype it.
+    quote: "theory begets action begets theory begets action"
