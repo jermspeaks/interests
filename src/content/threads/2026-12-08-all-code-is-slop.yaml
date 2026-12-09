@@ -1,0 +1,25 @@
+date: 2026-12-08T20:00:00-08:00
+style: threads
+title: "Agentic workflow takeaways from \"All Code Is Slop (Except Mine)\""
+source:
+  url: https://www.youtube.com/watch?v=O_zcc6Xl12g
+  kind: video
+  title: "All Code Is Slop (Except Mine)"
+  author: Lauren Tan
+tags: [ai, programming, tools]
+agent: claude
+find: 2026-12-08-all-code-is-slop
+posts:
+  - text: |
+      Takeaways on agentic workflows from @poteto's AI Engineer talk. Her team shipped 11,000 PRs in a month with a ~0.5% revert rate, and she frames it all as trust: invest in the agent's environment until you can trust it to do the right thing by default.
+  - text: |
+      1. Turn every correction into code. Not another line in AGENTS.md, but a lint rule, a type, an API that makes the wrong thing hard. Prose comes last, only for real judgment calls.
+    quote: "whenever you're correcting your agent, think about how you can make that a deterministic check instead of adding another line to your rules or your agents.md"
+  - text: |
+      2. The codebase is the biggest prompt. Agents copy whatever looks established, so tech debt spreads like weeds. Ban things that need nuance (useEffect in product code), encode context in directory structure, and ban most comments: agents use them to justify skipping the right fix.
+  - text: |
+      3. Review the evidence, not the diff. Runtime verification (the agent drives the app), a feature map for shared vocabulary, TLA+ and Lean where it counts. Most of her tokens go to verification now, because agents made old techniques cheap.
+    quote: "we are entering a golden age of software testing and verification"
+  - text: |
+      4. Foundations before factories. Automate the outer loop only once the inner loop is good; on their team an agent fuzzes each release and auto-merges its own fixes.
+    quote: "if your inner coding loop produces slop, then automating that loop just produces more slop"
