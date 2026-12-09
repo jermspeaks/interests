@@ -1,0 +1,72 @@
+---
+// Share a thread. Platform links are plain intent URLs (work without JS). Mastodon (needs
+// the reader's instance), copy-link and the native share sheet are revealed by the script.
+import { cn } from '../lib/utils';
+
+type Props = { url: string; title: string; class?: string };
+const { url, title, class: className } = Astro.props;
+// Bluesky caps posts at 300 graphemes; keep the text short enough for every platform.
+const short = title.length > 200 ? `${title.slice(0, 197)}…` : title;
+const text = `${short} ${url}`;
+const enc = encodeURIComponent;
+const links = [
+  { label: 'X', href: `https://x.com/intent/post?text=${enc(short)}&url=${enc(url)}` },
+  { label: 'Bluesky', href: `https://bsky.app/intent/compose?text=${enc(text)}` },
+  { label: 'Threads', href: `https://www.threads.com/intent/post?text=${enc(short)}&url=${enc(url)}` },
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
+];
+const chip =
+  'inline-flex items-center gap-1 border-[3px] border-ink bg-surface px-3 py-1 font-mono text-xs font-bold uppercase shadow-brutal-sm hover:bg-primary hover:text-on-accent';
+---
+
+<div class={cn('flex flex-wrap items-center gap-2', className)} data-share data-url={url} data-title={short} data-text={text}>
+  <span class="mr-1 font-mono text-xs font-bold tracking-wider text-muted uppercase">Share</span>
+  {links.map((l) => <a href={l.href} target="_blank" rel="noopener" class={chip}>{l.label}</a>)}
+  <button type="button" class={cn(chip, 'hidden')} data-share-action="mastodon" data-share-js>Mastodon</button>
+  <button type="button" class={cn(chip, 'hidden')} data-share-action="copy" data-share-js>Copy link</button>
+  <button type="button" class={cn(chip, 'hidden')} data-share-action="native" data-share-js="native">More…</button>
+</div>
+
+<script>
+  const INSTANCE_KEY = 'mastodonInstance';
+  const HOST_RE = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+
+  function mastodonInstance(): string | null {
+    const saved = localStorage.getItem(INSTANCE_KEY);
+    if (saved && HOST_RE.test(saved)) return saved;
+    const input = prompt('Your Mastodon server (for example mastodon.social):');
+    const host = input?.trim().replace(/^https?:\/\//, '').replace(/^@?[^@]*@/, '').replace(/\/.*$/, '');
+    if (!host || !HOST_RE.test(host)) return null;
+    localStorage.setItem(INSTANCE_KEY, host);
+    return host;
+  }
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-share-js]')) {
+    if (el.dataset.shareJs === 'native' && !navigator.share) continue;
+    el.classList.remove('hidden');
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-share-action]');
+    const bar = btn?.closest<HTMLElement>('[data-share]');
+    if (!btn || !bar) return;
+    const { url = '', title = '', text = '' } = bar.dataset;
+    switch (btn.dataset.shareAction) {
+      case 'mastodon': {
+        const host = mastodonInstance();
+        if (host) window.open(`https://${host}/share?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        break;
+      }
+      case 'copy': {
+        await navigator.clipboard.writeText(url);
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = original), 1500);
+        break;
+      }
+      case 'native':
+        await navigator.share({ title, url }).catch(() => {});
+        break;
+    }
+  });
+</script>

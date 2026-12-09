@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import ThreadCard from '../../components/ThreadCard.astro';
+import ShareBar from '../../components/ShareBar.astro';
 import { render } from 'astro:content';
 import { getFind, getPublishedThreads, threadTitle, type Thread } from '../../lib/threads';
 
@@ -11,6 +12,7 @@ export const getStaticPaths = (async () => {
 
 const { thread } = Astro.props as { thread: Thread };
 const title = threadTitle(thread);
+const permalink = new URL(`/t/${thread.id}/`, Astro.site).toString();
 const find = await getFind(thread);
 const Notes = find ? (await render(find)).Content : undefined;
 ---
@@ -18,6 +20,7 @@ const Notes = find ? (await render(find)).Content : undefined;
 <Layout title={title} description={thread.data.posts[0].text.slice(0, 200)} image={`/t/${thread.id}/og.png`} type="article">
   <a href="/" class="mb-4 inline-block font-mono text-sm font-bold underline underline-offset-2">← All finds</a>
   <ThreadCard thread={thread} expanded />
+  <ShareBar url={permalink} title={title} class="mt-6" />
   {
     Notes && (
       <section class="mt-8 border-[3px] border-ink bg-surface p-5 shadow-brutal sm:p-6" aria-labelledby="notes">
