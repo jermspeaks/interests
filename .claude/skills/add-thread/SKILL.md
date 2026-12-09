@@ -13,6 +13,7 @@ Follow `AGENTS.md` at the repo root; it is the source of truth for the schema an
 - For YouTube, get the transcript with `yt-dlp --skip-download --ignore-no-formats-error --write-auto-subs --sub-langs "en-orig,en" --sub-format vtt -o v <url>` in the scratchpad (`en-orig` often works when `en` is rate-limited). Auto-captions are imperfect, so say in the find that quotes come from them.
 - For X/Twitter, x.com won't load without a login. Fetch the author's thread with `curl -s https://api.fxtwitter.com/2/thread/<status-id>` (posts in `.thread[]`). `npm run og` caches the same thread for display.
 - For Bluesky, use the public API: resolve the handle with `com.atproto.identity.resolveHandle`, then `curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://<did>/app.bsky.feed.post/<rkey>&depth=100"`. Read any images (`embed.images[].fullsize`); if they hold the content and lack alt text, transcribe them into the find.
+- For Reddit, use the full `reddit.com/r/<sub>/comments/<id>/…` URL. Write the thread YAML first, run `npm run og` (needs `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` in `.env`), then read the post and comments from `src/data/reddit.json`. Never print or read the `.env` values.
 - Clean the source URL: for YouTube, keep only `v` (plus `t` if the user wants a start time). Drop `list`, `index` and similar params, since they can reveal private playlists.
 - The user's take: use what they said in this conversation. If they gave none, ask one short question ("What stood out?") rather than inventing an opinion for them.
 

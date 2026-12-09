@@ -4,6 +4,8 @@ import PostText from './PostText.astro';
 import LinkCard from './LinkCard.astro';
 import VideoEmbed from './VideoEmbed.astro';
 import XThread from './XThread.astro';
+import RedditThread from './RedditThread.astro';
+import { getRedditThread } from '../lib/reddit';
 import { getSocialThread } from '../lib/x';
 import { cardUrl, type Post as PostT, type Thread } from '../lib/threads';
 import { normalizeUrl, youtubeEmbedUrl } from '../lib/url';
@@ -17,6 +19,7 @@ const url = cardUrl(post);
 // Don't repeat the source as a card inside the thread; it already has its own.
 const showCard = url && normalizeUrl(url) !== normalizeUrl(thread.data.source.url);
 const xThread = showCard ? getSocialThread(url) : undefined;
+const redditThread = showCard ? getRedditThread(url) : undefined;
 ---
 
 <div class="flex gap-3">
@@ -42,6 +45,8 @@ const xThread = showCard ? getSocialThread(url) : undefined;
       showCard &&
         (xThread ? (
           <XThread thread={xThread} url={url} compact />
+        ) : redditThread ? (
+          <RedditThread thread={redditThread} url={url} compact />
         ) : youtubeEmbedUrl(url) ? (
           <VideoEmbed url={url} />
         ) : (

@@ -1,0 +1,21 @@
+---
+// One Reddit comment and its kept replies (recursive), indented with a left rule.
+import PostText from './PostText.astro';
+import type { RedditComment } from '../lib/reddit';
+import { formatDate } from '../lib/utils';
+
+type Props = { comment: RedditComment; url: string };
+const { comment: c, url } = Astro.props;
+const gone = c.author === '[deleted]';
+---
+
+<div class="border-l-[3px] border-ink pl-3">
+  <div class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-muted">
+    {gone ? <span class="font-bold">[deleted]</span> : <a href={`https://www.reddit.com/user/${c.author}`} rel="noopener" class="font-bold text-ink hover:underline">u/{c.author}</a>}
+    {c.op && <span class="border-2 border-ink bg-orange px-1 font-bold text-on-accent">OP</span>}
+    <a href={`${url}${c.id}/`} rel="noopener" class="hover:underline"><time datetime={c.date}>{formatDate(new Date(c.date))}</time></a>
+    <span>· ▲ {c.score}</span>
+  </div>
+  <PostText text={c.text} platform="reddit" class="mt-1 text-base" />
+  {c.replies.length > 0 && <div class="mt-3 space-y-3">{c.replies.map((r) => <Astro.self comment={r} url={url} />)}</div>}
+</div>

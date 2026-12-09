@@ -2,7 +2,7 @@
 
 const X_HOSTS = new Set(['x.com', 'twitter.com']);
 
-const TRACKING_PARAMS = /^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$|ref$|ref_src$)/;
+const TRACKING_PARAMS = /^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$|ref$|ref_src$|share_id$|rdt$)/;
 
 /** Canonical cache key for a URL: drops fragment and tracking params, lowercases host. */
 export function normalizeUrl(raw: string): string {
@@ -107,4 +107,19 @@ export function bskyPostRef(raw: string): { actor: string; rkey: string } | null
 export function bskyKey(raw: string): string | null {
   const ref = bskyPostRef(raw);
   return ref ? `${ref.actor}/${ref.rkey}` : null;
+}
+
+const REDDIT_HOSTS = /^(?:www\.|old\.|new\.|np\.|m\.)?reddit\.com$/;
+
+/** Post id of a Reddit comments URL (`reddit.com/r/<sub>/comments/<id>/…` or `redd.it/<id>`), or null. */
+export function redditPostId(raw: string): string | null {
+  try {
+    const u = new URL(raw);
+    const host = u.hostname.toLowerCase();
+    if (host === 'redd.it') return u.pathname.match(/^\/([a-z0-9]+)\/?$/i)?.[1]?.toLowerCase() ?? null;
+    if (!REDDIT_HOSTS.test(host)) return null;
+    return u.pathname.match(/^\/(?:r\/[^/]+\/)?comments\/([a-z0-9]+)/i)?.[1]?.toLowerCase() ?? null;
+  } catch {
+    return null;
+  }
 }

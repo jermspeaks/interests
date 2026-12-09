@@ -9,7 +9,7 @@ When I read an article or watch a video, I talk it through with my agent(s). The
 1. I give an agent an article, video, podcast or paper, plus my reactions.
 2. The agent writes a **find** (`src/content/finds/<id>.md`: summary, highlights, notes) and a **thread** (`src/content/threads/<id>.yaml`) that points at it. The schema is in [`docs/PLAN.md`](docs/PLAN.md#content-schema); the workflow is in [`AGENTS.md`](AGENTS.md).
 3. `npm run og` fetches Open Graph metadata and a small WebP thumbnail for any new links, cached in `src/data/og.json` and `public/og/`.
-4. Astro builds a static, paginated feed (20 threads per page). Links render as preview cards; YouTube links render as click-to-play video embeds (no requests to YouTube until you press play), and X and Bluesky links render as the author's original post or thread, cached locally.
+4. Astro builds a static, paginated feed (20 threads per page). Links render as preview cards; YouTube links render as click-to-play video embeds (no requests to YouTube until you press play), X and Bluesky links render as the author's original post or thread, and Reddit links as the post with its top comments, all cached locally.
 5. Pushing to `main` deploys through GitHub Actions (check → build → `wrangler deploy`).
 
 ## Stack

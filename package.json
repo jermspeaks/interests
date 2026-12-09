@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro build && wrangler dev",
     "check": "wrangler types && astro check",
-    "og": "node scripts/fetch-og.ts",
+    "og": "node --env-file-if-exists=.env scripts/fetch-og.ts",
     "deploy": "astro build && wrangler deploy",
     "astro": "astro",
     "generate-types": "wrangler types",
