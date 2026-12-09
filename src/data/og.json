@@ -90,6 +90,15 @@
     "fetchedAt": "2026-12-09T19:08:22.737Z",
     "status": "ok"
   },
+  "https://www.theverge.com/podcast/917029/software-brain-ai-backlash-databases-automation": {
+    "title": "BEWARE SOFTWARE BRAIN",
+    "description": "Software brain is changing the world, but most people still aren’t buying.",
+    "image": "/og/47a3cb1b8249.webp",
+    "imageAlt": "An illustration of a brain covered in software code.",
+    "siteName": "The Verge",
+    "fetchedAt": "2026-12-09T19:40:04.046Z",
+    "status": "ok"
+  },
   "https://www.youtube.com/watch?v=hpZ4tfZYMAo": {
     "title": "Design Engineering Night 10: Fortune Telling and Speculative Design with ​Maggie Appleton",
     "description": "Maggie Appleton’s current role at GitHub Next isn’t just to “react correctly” to the current tech moment, she says, but to stay ahead of it. In this inspirin...",
