@@ -1,0 +1,24 @@
+date: 2026-12-08T20:16:00-08:00
+style: threads
+title: Reporters tried to start private schools. It worked.
+source:
+  url: https://www.propublica.org/article/propublica-private-schools-arkansas-west-virginia-north-carolina
+  kind: article
+  author: ProPublica
+tags: [education, policy]
+agent: claude
+find: 2026-12-08-anyone-can-start-a-private-school
+posts:
+  - text: |
+      ProPublica and three local newsrooms tested how hard it is to start a private school in Arkansas, West Virginia and North Carolina. In two states they could enroll students today. Nobody asked about their qualifications or curriculum.
+    quote: "No one questioned what we plan to teach or how we would measure whether students are learning."
+  - text: |
+      Arkansas: a $45 LLC on the secretary of state's site, approved the same day, plus an American flag, the one thing the law requires. When they applied for voucher money ($7,208 per student), the education department suggested how to get it next year.
+    quote: "Picking the flags for our new school was the hardest part of an astoundingly easy process."
+  - text: |
+      West Virginia: a notice handwritten in a spiral notebook. When a fire-safety letter became a hurdle, the state suggested registering as a microschool instead. Microschools have no state oversight and no enrollment cap.
+    quote: "(Yes, a micro can be macro.)"
+  - text: |
+      North Carolina was the only state that stopped them, because the brewery they used needed school-specific fire and health inspections. They'd decided not to spend public inspectors' time on a stunt, so they ended it there.
+  - text: |
+      The context is voucher growth. Arkansas went from under 100 private schools in 2023 to more than 220, plus 143 microschools approved for tax dollars this year. North Carolina has at least 169 new private schools since 2021-22.
