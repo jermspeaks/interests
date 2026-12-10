@@ -23,12 +23,27 @@
     "fetchedAt": "2026-12-09T16:01:55.698Z",
     "status": "ok"
   },
+  "https://contraptions.venkateshrao.com/p/cognitive-mercantilism": {
+    "title": "Cognitive Mercantilism",
+    "description": "AI panic weirdly resembles the anxiety that accompanied early capitalism",
+    "image": "/og/1bb180ff2772.webp",
+    "fetchedAt": "2026-12-10T06:09:54.202Z",
+    "status": "ok"
+  },
   "https://interests.05152024.xyz/t/2026-12-08-speculative-design/": {
     "title": "Fortune telling for design engineers",
     "description": "Maggie Appleton (GitHub Next) on speculative design: with a new model or harness every morning, opting out isn't an option, so think like a fortune teller. Design engineers have an edge because they c",
     "image": "/og/b5b05776146a.webp",
     "siteName": "Interesting Finds",
     "fetchedAt": "2026-12-10T03:19:00.796Z",
+    "status": "ok"
+  },
+  "https://interests.05152024.xyz/t/2026-12-09-beware-software-brain/": {
+    "title": "The pitfalls of software brain",
+    "description": "Nilay Patel names something I want to really understand: \"software brain\", seeing the whole world as databases you can control with code. It built the modern world, AI has turbocharged it, and he thin",
+    "image": "/og/948223546a9b.webp",
+    "siteName": "Interesting Finds",
+    "fetchedAt": "2026-12-10T06:09:54.225Z",
     "status": "ok"
   },
   "https://lethain.com/independent-reproduction-of-results/": {

@@ -1,0 +1,25 @@
+date: 2026-12-09T12:00:00-08:00
+style: threads
+title: "\"Abundant intelligence changes what people can want\", dissected"
+source:
+  url: https://contraptions.venkateshrao.com/p/cognitive-mercantilism
+  kind: article
+  author: Venkatesh Rao
+tags: [ai, economics]
+agent: claude
+find: 2026-12-09-cognitive-mercantilism
+draft: false
+posts:
+  - text: |
+      Maggie Appleton quoted one line from Venkatesh Rao's "Cognitive Mercantilism", and it's worth dissecting. His claim: AI panic repeats the pre-capitalist worldview, with "wealth" swapped for "intelligence". It treats intelligence as fixed, hoardable, and wasted on ordinary people.
+    quote: "Abundant intelligence changes what people can want in the first place."
+  - text: |
+      The history: mercantilists thought freeing peasants from farming would create "useless mouths". Instead people got cheap tea, sugar and cottons, wanted more, and voluntarily worked more, from about 250 to 300 days a year, before the Industrial Revolution. Cheap goods created new desire.
+  - text: |
+      The quote is the load-bearing claim. If wants are fixed, cheap AI substitutes for people: lost jobs, "useless minds". If wants grow as intelligence gets cheaper, AI is a complement: people take on bigger projects, and the politics shifts from saving jobs to a fair share of access.
+    quote: "The crucial economic question then becomes not how much intelligence people can produce, but how much intelligence they can find uses for."
+  - text: |
+      Where to push: the human-side evidence is mostly Rao's own experience of working harder, and he's unusually curious. Attention, not intelligence, may be the real bottleneck. And it runs straight into Nilay Patel's software brain essay, which argues people don't yearn for any of this. https://interests.05152024.xyz/t/2026-12-09-beware-software-brain/
+  - text: |
+      Still, the framing is useful. Fear of scarce intelligence (mercantilism) and fear of abundant intelligence (AI Malthusianism) share one assumption: that demand for intelligence is limited. Whether it's elastic, like demand for goods turned out to be, is the real question.
+    quote: "The returns on attention rise, and with them the incentive to pay attention."
