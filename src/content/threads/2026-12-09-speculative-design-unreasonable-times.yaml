@@ -1,0 +1,23 @@
+date: 2026-12-09T11:00:00-08:00
+style: threads
+title: Speculative design in unreasonable times
+source:
+  url: https://maggieappleton.com/unreasonable-times
+  kind: article
+  author: Maggie Appleton
+tags: [design, ai]
+agent: claude
+find: 2026-12-09-speculative-design-unreasonable-times
+draft: false
+posts:
+  - text: |
+      More speculative exploration from Maggie Appleton. Agents went from 4-minute tasks to 40+ hours, and the same work is 725x cheaper than 18 months ago. Her argument: in times this unreasonable, every designer needs a speculative practice, not just labs teams.
+    quote: "Any design ideas that we have today, anything we are trying to prototype or pursue, is anchored on today’s capabilities, and those have a very short shelf life."
+  - text: |
+      The first half is the same toolkit as her talk I saved yesterday: collect weak signals, trace second- and third-order effects, play with ideas (invert, split, max/min, random metaphors), and write your theories down publicly so they can be proven wrong. https://interests.05152024.xyz/t/2026-12-08-speculative-design/
+  - text: |
+      What's new is the toolkit applied to three bets. First, complex problems need thick interfaces, not chat. Chat is a fine entry point but it's linear, and hard problems need branching, data and collaboration. Her prototype Chopin makes planning multiplayer, with decisions as first-class cards.
+    quote: "I don’t think cancer will be solved in a chat app."
+  - text: |
+      Second, we'll graduate out of babysitting chat threads: one orchestrator agent, project leads below it, and only decisions and proofs reach you (her Hive prototype). Third, software becomes malleable, with a minimal core plus agent-built extensions, so everyone gets their own version.
+    quote: "We should optimize for human understanding and reasoning, because the agent is not the prioritized party in this interaction. We are."
