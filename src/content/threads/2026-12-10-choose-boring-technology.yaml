@@ -1,0 +1,26 @@
+date: 2026-12-10T11:00:00-08:00
+style: threads
+title: Choose boring technology
+source:
+  url: https://mcfunley.com/choose-boring-technology
+  kind: article
+  title: Choose Boring Technology
+  author: Dan McKinley
+tags: [software, programming]
+agent: claude
+find: 2026-12-10-choose-boring-technology
+draft: false
+posts:
+  - text: |
+      I read Dan McKinley's "Choose Boring Technology" a while ago and it still echoes, because new projects mostly start on known technology stacks. The core idea: every company gets about three innovation tokens. A new language, a new database, your own anything: each one spends a token.
+  - text: |
+      Boring doesn't mean bad. Postgres, Python and cron are boring because people already know what they can do and, more importantly, how they break. New tech comes with many more unknown unknowns.
+    quote: "The nice thing about boringness (so constrained) is that the capabilities of these things are well understood. But more importantly, their failure modes are well understood."
+  - text: |
+      The case against "best tool for the job": every tool you add brings monitoring, tests, deploy scripts and one more thing to keep in your head. Picked locally, the tools add up to a mess; the better pick is the one that's least worst across all your problems.
+    quote: "It is basically always the case that the long-term costs of keeping a system working reliably vastly exceed any inconveniences you encounter while building it."
+  - text: |
+      His test before adding anything: how would you solve this with what you already have? It also catches the case where the real problem is that someone just wants to try the new thing.
+    quote: "Mindful choice of technology gives engineering minds real freedom: the freedom to contemplate bigger questions. Technology for its own sake is snake oil."
+  - text: |
+      It showed up again in Brian Potter's piece on technological search: when every part has to work, the odds of success multiply, so you spend novelty only where it counts. https://interests.05152024.xyz/t/2026-12-10-structure-of-technological-search/
