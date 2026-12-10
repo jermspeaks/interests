@@ -61,6 +61,13 @@
     "fetchedAt": "2026-12-10T03:19:00.769Z",
     "status": "ok"
   },
+  "https://mcfunley.com/choose-boring-technology": {
+    "title": "Choose Boring Technology",
+    "image": "/og/213d3a620241.webp",
+    "siteName": "Dan McKinley :: Math, Programming, and Minority Reports",
+    "fetchedAt": "2026-12-10T15:53:37.982Z",
+    "status": "ok"
+  },
   "https://paulgraham.com/makersschedule.html": {
     "title": "Maker's Schedule, Manager's Schedule",
     "image": null,
@@ -97,6 +104,13 @@
     "title": "Learnable Programming",
     "image": null,
     "fetchedAt": "2026-12-08T00:28:55.235Z",
+    "status": "ok"
+  },
+  "https://www.construction-physics.com/p/the-structure-of-technological-search": {
+    "title": "The Structure of Technological Search",
+    "description": "In several recent essays, as well as my Progress Conference talk, we’ve considered various angles on what I call “technological search” — looking at the process of creating some new technology as a search problem, a problem that’s efficiently solved by gathering information to narrow down the space of possible options.",
+    "image": "/og/2393bb4e7077.webp",
+    "fetchedAt": "2026-12-10T15:53:37.944Z",
     "status": "ok"
   },
   "https://www.inkandswitch.com/essay/local-first/": {

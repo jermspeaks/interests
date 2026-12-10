@@ -1,0 +1,29 @@
+date: 2026-12-10T10:00:00-08:00
+style: threads
+title: Inventions are trees
+source:
+  url: https://www.construction-physics.com/p/the-structure-of-technological-search
+  kind: article
+  title: The Structure of Technological Search
+  author: Brian Potter
+tags: [invention, engineering]
+agent: claude
+find: 2026-12-10-structure-of-technological-search
+draft: false
+posts:
+  - text: |
+      Brian Potter on trees and inventions. Any technology breaks down like a tree: Whittle's jet engine into compressor, combustors, turbine and nozzle, the compressor into impeller, diffuser and casing, and on down to materials and physics. Inventing means searching a much bigger tree of every possible way to do the job, where a working invention is one sub-tree.
+  - text: |
+      The tree has two kinds of branches. OR: pick one (propeller, heat engine, or electromagnetism to push against the air). AND: you need every child (compression and heating and expansion). A concept like Whittle's is a sub-tree with the top filled in and the details still open.
+    quote: "Traversing an and-or tree means finding some path to the bottom-level leaves of the tree, selecting one child at every OR node and every child at every AND node along the way."
+  - text: |
+      The win is pruning high. Chester Carlson ruled out photography and ink-dissolving chemicals by reasoning alone, tried photoelectric currents (too weak), then static charges: xerography. Physics can bound a whole branch before you build anything.
+    quote: "If a concept can’t work in the minimal-constraint case, it can’t ever work in any specific implementation."
+  - text: |
+      Search isn't free, so Potter borrows Weitzman's "Pandora's rule": rank options by value minus cost-to-try divided by odds of success. That's why the Wright brothers flew a kite before building a glider. A cheap test buys a better estimate of whether a branch will work.
+    quote: "A potentially very high-performance technology may not be worth exploring if its probability of success is too low or the cost of expanding the node is too high."
+  - text: |
+      AND branches multiply risk: five parts at 75% each is about a 24% chance it all works. Hence Apollo using existing tech, Concorde sticking with aluminum, and McKinley's three innovation tokens. Or turn an AND into an OR, like the Manhattan Project chasing several approaches at once. https://mcfunley.com/choose-boring-technology
+  - text: |
+      Last idea: how you draw the tree is a choice. Potter suggests putting the least context-dependent things (physical phenomena) at the top and context-dependent choices (fuel, materials) at the bottom, so you can rule out big branches in one move.
+    quote: "In this same vein, the structure of our technological and-or tree isn’t written into the fabric of the universe."
