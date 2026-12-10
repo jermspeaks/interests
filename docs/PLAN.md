@@ -208,7 +208,7 @@ Access app (2026-12-07): `interests.05152024.xyz/admin*`, open to the owner or a
 
 ## Build phases
 
-**Status (2026-12-07):** phases 1–8 are done. The site is live at https://interests.05152024.xyz (deployed with `npm run deploy`), with `/admin` behind Access. The four sample threads are `draft: true`, so production is empty until real threads land. Push-to-deploy goes through GitHub Actions. Next: delete the sample content.
+**Status (2026-12-10):** phases 1–8 are done. The site is live at https://interests.05152024.xyz with real finds, `/admin` behind Access, and push-to-deploy through GitHub Actions. The seed sample threads were deleted on 2026-12-10. Since then: X, Bluesky and Reddit embeds, SEO (meta, JSON-LD, sitemap, robots.txt), cache and security headers, and Claude Code guardrails (an `.env` deny rule and a check-before-commit hook).
 
 1. **Scaffold**: `npm create astro@latest` (minimal, TypeScript strict), `npx astro add tailwind`, Fontsource fonts, tokens in `src/styles/global.css` (`@theme` plus CSS variables), `cn()` util.
 2. **Schema and seed data**: `content.config.ts` as above, plus 3–4 hand-written sample threads covering every `style` and `kind`.
@@ -238,7 +238,7 @@ Access app (2026-12-07): `interests.05152024.xyz/admin*`, open to the owner or a
 - Custom domain **interests.05152024.xyz** (decided 2026-12-07), attached through `routes[].custom_domain` in `wrangler.jsonc`. `workers_dev` and `preview_urls` are off, so the custom domain is the only public hostname. Set `site` in `astro.config.mjs` to match, for RSS and canonical URLs.
 - **Zero Trust (Cloudflare Access)** protects anything owner-only: the `*.workers.dev` / preview URLs, and any future `/admin` or authoring UI. The public feed stays open unless we decide otherwise. Access sits in front of the Worker, so the site itself needs no auth code.
 
-**Decided (2026-12-07): agents commit straight to `main`.** Each new thread is one commit (`thread: <id>`) that includes the updated `src/data/og.json`. A push to `main` triggers a deploy.
+**Decided (2026-12-07): agents commit straight to `main`.** Each new find is one commit (`find: <id>`) with the find, its thread and the updated preview caches (`src/data/*.json`, `public/og/` etc.). A push to `main` triggers a deploy.
 
 > **TODO (later): branching and review workflow.** Move agents to feature branches or PRs, with preview deploys behind Access, and merge only after the user approves. Revisit once the feed is live and agents are publishing regularly.
 

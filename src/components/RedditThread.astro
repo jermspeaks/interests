@@ -8,7 +8,7 @@ import { cn, formatDate } from '../lib/utils';
 import { domainOf } from '../lib/url';
 
 type Props = { thread: RedditThread; url: string; label?: string; compact?: boolean; class?: string };
-const { thread, url, label, compact = false, class: className } = Astro.props;
+const { thread, label, compact = false, class: className } = Astro.props;
 const n = thread.comments.length;
 const fmt = (k: number) => (k >= 1000 ? `${(k / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(k));
 ---
