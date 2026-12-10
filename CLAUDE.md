@@ -20,6 +20,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Deploy**: `.github/workflows/deploy.yml` runs check, build and `wrangler deploy` on every push to `main`. `npm run deploy` is the manual fallback.
 - **Build output**: `dist/client` (assets) and `dist/server` (Worker). The adapter writes the real deploy config to `dist/server/wrangler.json`; `wrangler.jsonc` at the root is the source.
 
+## Claude Code guardrails
+
+`.claude/settings.json` (committed) denies reading or editing `.env` files. Agents never need the Reddit credentials; `npm run og` loads them itself. A `PreToolUse` hook (`.claude/hooks/check-before-commit.sh`) runs `npm run check` before any Bash command that runs `git commit` or `git push`, and exits 2 on failure. That blocks the command and returns the errors so they get fixed before anything reaches `main`.
+
 ## Verifying UI changes
 
 Start the dev server with `npx astro dev --background`. The Playwright CLI is installed, so you can take screenshots, e.g. `playwright screenshot --full-page --color-scheme=dark http://localhost:4321/ out.png`. Check light, dark and a 390px-wide viewport. Stop the server with `npx astro dev stop`.
