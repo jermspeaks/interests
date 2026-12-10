@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Layout from '../../../layouts/Layout.astro';
 import ThreadCard from '../../../components/ThreadCard.astro';
 import Pagination from '../../../components/ui/Pagination.astro';
+import { SITE_NAME } from '../../../lib/seo';
 import { allTags, getPublishedThreads, PAGE_SIZE, type Thread } from '../../../lib/threads';
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -16,7 +17,12 @@ const { tag } = Astro.params;
 const { page } = Astro.props as { page: import('astro').Page<Thread> };
 ---
 
-<Layout title={`#${tag}`}>
+<Layout
+  title={page.currentPage > 1 ? `#${tag} · Page ${page.currentPage}` : `#${tag}`}
+  description={`Things I've read and watched tagged #${tag}: ${page.total} ${page.total === 1 ? 'find' : 'finds'} on ${SITE_NAME}.`}
+  prev={page.url.prev}
+  next={page.url.next}
+>
   <h1 class="mb-6 inline-block border-[3px] border-ink bg-pink px-3 py-1 text-2xl font-bold text-on-accent shadow-brutal">#{tag}</h1>
   <ol class="space-y-6">
     {page.data.map((thread) => <li><ThreadCard thread={thread} /></li>)}

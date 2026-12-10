@@ -1,12 +1,13 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getPublishedThreads, threadTitle } from '../lib/threads';
+import { SITE_DESCRIPTION } from '../lib/seo';
 
 export async function GET(context: APIContext) {
   const threads = await getPublishedThreads();
   return rss({
     title: 'Interesting Finds',
-    description: 'An auto-generated feed of what I’m reading and watching.',
+    description: SITE_DESCRIPTION,
     site: context.site!,
     items: threads.map((t) => ({
       title: threadTitle(t),

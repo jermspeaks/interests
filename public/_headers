@@ -1,0 +1,32 @@
+# Workers Static Assets headers (https://developers.cloudflare.com/workers/static-assets/headers/).
+# The Astro adapter appends its own rule for /_astro/* (hashed, immutable) to this file at build time.
+# Not applied to on-demand routes (/admin), which the Worker renders.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Cached link previews and social media: filenames are stable per URL but can be refetched, so cache for a day
+# and revalidate in the background rather than marking them immutable.
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/x/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/bsky/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/reddit/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Share images and icons change rarely.
+/og.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/t/*/og.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.*
+  Cache-Control: public, max-age=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+/icon-*.png
+  Cache-Control: public, max-age=604800

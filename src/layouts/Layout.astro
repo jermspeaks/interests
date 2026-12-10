@@ -1,27 +1,53 @@
 ---
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import { metaDescription, SITE_DESCRIPTION, SITE_NAME } from '../lib/seo';
+// Preload the faces used above the fold so text doesn't swap fonts after first paint.
+import groteskRegular from '@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2?url';
+import groteskBold from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
+import monoBold from '@fontsource/space-mono/files/space-mono-latin-700-normal.woff2?url';
 
 type Props = {
   title?: string;
   description?: string;
   /** Path (e.g. /t/foo/og.png) or absolute URL of the share image. */
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  /** Pagination neighbours (relative URLs), emitted as <link rel="prev|next">. */
+  prev?: string;
+  next?: string;
+  /** Extra metadata for `type="article"` pages. */
+  article?: { published: Date; modified?: Date; tags?: string[] };
+  /** JSON-LD object(s) for this page; the WebSite node is added on the home page. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 };
 
-const SITE_NAME = 'Interesting Finds';
 const {
   title,
-  description = 'An auto-generated feed of what I’m reading and watching, written up as threads.',
+  description: rawDescription = SITE_DESCRIPTION,
   image = '/og.png',
+  imageAlt,
   type = 'website',
   noindex = false,
+  prev,
+  next,
+  article,
+  jsonLd,
 } = Astro.props;
+const description = metaDescription(rawDescription);
 const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
+const ogImageAlt = imageAlt ?? (title ? `${title}, on ${SITE_NAME}` : SITE_NAME);
+const isHome = Astro.url.pathname === '/';
+const ld = [
+  ...(isHome
+    ? [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: Astro.site?.href, description: SITE_DESCRIPTION }]
+    : []),
+  ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+];
 ---
 
 <!doctype html>
@@ -48,23 +74,49 @@ const imageUrl = new URL(image, Astro.site);
         window.__applyTheme = apply;
       })();
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
-    <link rel="canonical" href={canonical} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    {prev && <link rel="prev" href={prev} />}
+    {next && <link rel="next" href={next} />}
+    <link rel="preload" href={groteskRegular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={groteskBold} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoBold} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title ?? SITE_NAME} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {
+      article && (
+        <>
+          <meta property="article:published_time" content={article.published.toISOString()} />
+          {article.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
+          {article.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+        </>
+      )
+    }
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? SITE_NAME} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="theme-color" content="#fff4e0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)" />
+    {ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />}
   </head>
   <body class="min-h-dvh">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:p-2 focus:text-on-accent">Skip to content</a>
