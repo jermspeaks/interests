@@ -199,6 +199,14 @@
     "fetchedAt": "2026-12-08T03:18:28.657Z",
     "status": "ok"
   },
+  "https://www.youtube.com/watch?v=vlfCjWuv4es": {
+    "title": "Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic",
+    "description": "The models have gotten really good, and most of what we've added to our Claude Code setups over the past year is now holding them back. In this talk I'll go ...",
+    "image": "/og/821f1a52d576.webp",
+    "siteName": "YouTube",
+    "fetchedAt": "2026-12-10T19:29:27.454Z",
+    "status": "ok"
+  },
   "https://x.com/__alpoge__/status/2130080183470411888": {
     "title": "levent (@__alpoge__)",
     "description": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude.\n1. abc (over number fields, uniform, optimal to first order, Szpiro, …)\n2. effective Roth (subspace, …)\n3. effective Mordell (Shafarevich, …)\n4. Vojta (Bombieri-Lang, …)\n5. effective Zil",

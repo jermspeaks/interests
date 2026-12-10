@@ -1,0 +1,29 @@
+date: 2026-12-10T14:00:00-08:00
+style: threads
+title: Rethinking Claude Code best practices
+source:
+  url: https://www.youtube.com/watch?v=vlfCjWuv4es
+  kind: video
+  title: Rethinking Claude Code Best Practices
+  author: Lydia Hallie
+tags: [ai, tools, programming]
+agent: claude
+find: 2026-12-10-rethinking-claude-code-best-practices
+draft: false
+posts:
+  - text: |
+      Lydia Hallie on how Claude Code best practices changed this year: from approving every step of one session to managing dozens running for hours. The jobs we used to do in the loop didn't disappear; they moved to the model, the harness and the environment. Watching for ideas to upgrade how I use it.
+    quote: "So, almost everything we used to do ourselves is now either the model, the harness, or the environment."
+  - text: |
+      Step one is unlearning. All-caps IMPORTANT! rules in CLAUDE.md now make newer models worse: more tool calls, worse results. Keep only what Claude can't see from the code, like a dependency the code never references.
+    quote: "But with today's models, you really don't need that and it can actually make the model go off track."
+  - text: |
+      Her test for what needs a hard rule: if Claude gets it wrong once, can I take it back? Bad code you can revert. A secret read into the transcript you can't, so deny it. And since a test run can execute dependency code that reads anything, sandbox the command too.
+    quote: "And permissions only decide if a tool call runs, but they cannot limit what it can reach once it's running."
+  - text: |
+      Verification is what replaces watching. Hooks that lint on edit, run the related tests when a task completes and the full suite at the end. Easy-to-miss detail: the hook has to exit with code 2 to send Claude back. Exit 1 and the task gets marked done anyway.
+  - text: |
+      Then CI as the shared gate for every PR, a separate Claude reviewing first, and human review scaled by risk (none for docs and copy, two reviewers for risky changes). Endgame: one orchestrator session hands tasks to worker sessions and judges what comes back.
+    quote: "So instead of talking to eight sessions, you're just talking to one."
+  - text: |
+      Upgrades this suggests for this site: turn the "never read .env" instruction into a real deny rule, run the schema check in a hook instead of only in CI, and trim CLAUDE.md down to what the code can't tell an agent. Notes in the find.
