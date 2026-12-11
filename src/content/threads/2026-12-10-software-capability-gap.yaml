@@ -1,0 +1,28 @@
+date: 2026-12-10T15:00:00-08:00
+style: threads
+title: The capability gap that built the software industry
+source:
+  url: https://blog.con.rs/2026/12/02/capability-gap.html
+  kind: article
+  title: The software industry was built on a capability gap that no longer exists
+  author: Matt
+tags: [ai, software]
+agent: claude
+find: 2026-12-10-software-capability-gap
+draft: false
+posts:
+  - text: |
+      Matt's argument: the software industry took off because most people couldn't make software, so we paid someone who could. Vendors, SaaS, roadmaps, ticket queues all grew out of that gap. Now the computer understands us, so what are they for? Saving this to talk through what changes for capabilities.
+  - text: |
+      The old assumption was that code is hard to write and easy to copy, so you spread its cost over as many customers as possible. That explains building for the median user, winner-take-all markets and subscriptions. It also explains the internal rules: roadmaps, "buy, don't build", protecting engineers' focus.
+  - text: |
+      His claim is that the fixed cost of writing software has collapsed, so the scale needed to justify building something can now be one person. The examples run from Base44 (one founder, sold to Wix for $80M) to a fifth-grade class vibe-coding a Braille tool. His own household sitcom and streaming service would never exist as products.
+  - text: |
+      The Goldratt point is the one to keep: technology only pays off if it removes a limitation and you also drop the rules built around that limitation. Mandating or banning AI both miss it. Code review is his example: built for scarce code, it becomes the bottleneck once AI floods it with pull requests.
+    quote: "Software got cheap, but most of us still act like it’s expensive. We removed the limitation and kept the rules."
+  - text: |
+      His replacement rules: ration attention instead of engineering time; build, then learn instead of spec first; check that it works for people instead of reviewing every line; build what fits but share what must be shared. And taste matters more as bad ideas get cheap too.
+    quote: "Cheap code makes bad ideas cheap too, so taste matters more, not less."
+  - text: |
+      What survives is software where scale is the point: networks, shared data, standards, trust, distribution. Worth knowing the post was corrected after publishing: the Pieter Levels revenue claim was removed after Hacker News pointed out it was an annualized launch spike.
+    quote: "Scale on the demand side still wins. Scale on the supply side mostly stopped mattering."
