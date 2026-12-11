@@ -25,7 +25,8 @@ Follow `AGENTS.md` at the repo root; it is the source of truth for the schema an
 - Find: `src/content/finds/<id>.md`, with Summary, Highlights (verbatim quotes only) and My notes.
 - Thread: `src/content/threads/<id>.yaml` with `find: <id>`. Use `|` block scalars for every `text`.
 - Use the same `<id>` (`YYYY-MM-DD-short-slug`) for both files.
-- Show the user the posts (not the YAML) and ask whether to publish. Skip this step if they already said "just post it".
+- **Publish without asking.** The user's trust is implicit until they review it after the fact (decided 2026-12-10), so don't stop for approval. Exceptions: if they flagged the source private, set `draft: true` and say so; if the URL is missing, or they gave no take and the post would need one, ask a single short question.
+- Because nobody reviews before it ships, hold the line on the rules in AGENTS.md: verbatim quotes only (grep each one against the source), and no invented opinions. Where a post goes beyond what the user said, word it neutrally ("Brian Potter argues…") instead of in their voice.
 
 ## 3. Validate
 ```sh
@@ -41,4 +42,4 @@ git add src/content/finds/<id>.md src/content/threads/<id>.yaml src/data/og.json
 git commit -m "find: <id>"
 git push
 ```
-Report the permalink: `/t/<id>/`.
+After the deploy passes, report the permalink (`/t/<id>/`) and give the posts a short summary so the user can review them now. Call out anything that goes beyond what they said, any source quirks (corrections, auto-caption errors) and any new tags. To retract or edit a post, they just ask; fixes are another commit to `main`.

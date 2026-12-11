@@ -16,6 +16,7 @@ Use the same `<id>` (`YYYY-MM-DD-short-slug`) for both. Then validate, commit an
 5. **Fetch link previews**: `npm run og`. This downloads metadata and a small WebP preview for every new URL into `src/data/og.json` and `public/og/`.
 6. **Validate**: `npm run check`. It must report 0 errors. Schema errors name the file and the field.
 7. **Commit to `main`** (for now) and push: `git add src/content/finds/<id>.md src/content/threads/<id>.yaml src/data/og.json public/og && git commit -m "find: <id>"` and `git push`. A push to `main` deploys through GitHub Actions, which runs `npm run check` first; check the run with `gh run watch`.
+   Publish without waiting for approval: the user reviews after it ships and asks for edits or a retraction. Use `draft: true` only for sources they flag as private. After the deploy, report the permalink and flag anything that goes beyond what they said.
    > Temporary. A branch/PR review flow is planned; see "Hosting & publishing" in `docs/PLAN.md`.
 
 ## Find file (Markdown)
