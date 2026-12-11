@@ -54,6 +54,15 @@
     "fetchedAt": "2026-12-10T06:09:54.225Z",
     "status": "ok"
   },
+  "https://interests.05152024.xyz/t/2026-12-10-choose-boring-technology/": {
+    "title": "Choose boring technology",
+    "description": "I read Dan McKinley's \"Choose Boring Technology\" a while ago and it still echoes, because new projects mostly start on known technology stacks. The core idea…",
+    "image": "/og/44fa42a98395.webp",
+    "imageAlt": "Choose boring technology: share card from Interesting Finds",
+    "siteName": "Interesting Finds",
+    "fetchedAt": "2026-12-11T01:07:32.684Z",
+    "status": "ok"
+  },
   "https://interests.05152024.xyz/t/2026-12-10-structure-of-technological-search/": {
     "title": "Inventions are trees",
     "description": "Brian Potter on trees and inventions. Any technology breaks down like a tree: Whittle's jet engine into compressor, combustors, turbine and nozzle, the compressor into impeller, diffuser and casing, a",

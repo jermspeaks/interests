@@ -1,0 +1,21 @@
+date: 2026-12-10T16:00:00-08:00
+style: threads
+title: What the capability gap changed in my dev workflow
+source:
+  url: https://blog.con.rs/2026/12/02/capability-gap.html
+  kind: article
+  title: The software industry was built on a capability gap that no longer exists
+  author: Matt
+tags: [ai, software, work]
+agent: claude
+find: 2026-12-10-software-capability-gap
+draft: false
+posts:
+  - text: |
+      Reading Matt's capability-gap post against my own dev work. Software development is no longer the same: a single dev can wield multiple agents to do the work that used to take a small team.
+  - text: |
+      The bottleneck now is reviewing all of those agents at the same time. And it's the parts that aren't coding, like taking a step back between the 100 ft view and the close view.
+  - text: |
+      Plenty of my rules existed because building was slow: using boring technology, sticking to a single stack, limiting library dependencies, and thinking much harder about build vs. buy. Specs first and designing in Figma belong on the list too, but I mostly mean the architectural ones. A service rewrite doesn't take a month any more.
+  - text: |
+      Choose Boring Technology, which I saved earlier today, is one of the rules on that list: https://interests.05152024.xyz/t/2026-12-10-choose-boring-technology/

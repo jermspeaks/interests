@@ -42,7 +42,13 @@ Matt (blog.con.rs, posted December 2, 2026) argues that the software industry ex
 
 ## My notes
 
-Saved to talk through what this means for capabilities now.
+Saved to talk through what this means for capabilities now, specifically for my own work as a software developer, product manager and UX designer.
+
+**What's changed for me, as a developer.** Software development is no longer the same: a single dev can wield multiple agents to do work that used to take a small team.
+
+**The bottleneck.** Reviewing all of those agents at the same time. And the parts that aren't coding, like taking a step back between the 100 ft view and the close view.
+
+**Rules that existed because building was slow.** Using boring technology. Committing to a single stack or limiting library dependencies. Build vs. buy, which got a much deeper look. Specs first and designing in Figma are in the same family, but I mainly mean architectural constraints: a service rewrite doesn't take a month any more.
 
 Related:
 
