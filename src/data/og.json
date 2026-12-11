@@ -38,6 +38,24 @@
     "fetchedAt": "2026-12-10T06:09:54.202Z",
     "status": "ok"
   },
+  "https://github.com/DuarteSantos8/openGym": {
+    "title": "GitHub - DuarteSantos8/openGym: Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone.",
+    "description": "Open-source gym &amp; body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/Fit...",
+    "image": "/og/2963b1203086.webp",
+    "imageAlt": "Open-source gym &amp; body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/Fit...",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-11T19:14:32.334Z",
+    "status": "ok"
+  },
+  "https://github.com/DuarteSantos8/openNutrition": {
+    "title": "GitHub - DuarteSantos8/openNutrition: Open-source food, supplement and body-weight tracker, sister app of openGym. Barcode scanner, 13,600 foods built in, Android and iPhone betas. Self-host it or use it on the phone alone.",
+    "description": "Open-source food, supplement and body-weight tracker, sister app of openGym. Barcode scanner, 13,600 foods built in, Android and iPhone betas. Self-host it or use it on the phone alone. - DuarteSan...",
+    "image": "/og/841ddf17d556.webp",
+    "imageAlt": "Open-source food, supplement and body-weight tracker, sister app of openGym. Barcode scanner, 13,600 foods built in, Android and iPhone betas. Self-host it or use it on the phone alone. - DuarteSan...",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-11T19:14:32.354Z",
+    "status": "ok"
+  },
   "https://interests.05152024.xyz/t/2026-12-08-speculative-design/": {
     "title": "Fortune telling for design engineers",
     "description": "Maggie Appleton (GitHub Next) on speculative design: with a new model or harness every morning, opting out isn't an option, so think like a fortune teller. Design engineers have an edge because they c",
