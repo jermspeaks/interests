@@ -38,6 +38,17 @@
     "fetchedAt": "2026-12-10T06:09:54.202Z",
     "status": "ok"
   },
+  "https://dynamicland.org/2014/CDG_Research_Agenda.pdf": {
+    "image": null,
+    "fetchedAt": "2026-12-13T19:16:46.531Z",
+    "status": "ok"
+  },
+  "https://dynamicland.org/2014/The_Humane_Representation_of_Thought/": {
+    "title": "The Humane Representation of Thought",
+    "image": null,
+    "fetchedAt": "2026-12-13T19:16:46.560Z",
+    "status": "ok"
+  },
   "https://github.com/DuarteSantos8/openGym": {
     "title": "GitHub - DuarteSantos8/openGym: Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone.",
     "description": "Open-source gym &amp; body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/Fit...",
