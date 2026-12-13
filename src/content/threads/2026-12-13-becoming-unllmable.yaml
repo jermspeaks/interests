@@ -1,0 +1,23 @@
+date: 2026-12-13T10:00:00-08:00
+style: threads
+title: Becoming unLLMable
+source:
+  url: https://sublimeinternet.substack.com/p/becoming-unllmable
+  kind: article
+  title: Becoming unLLMable
+  author: Sari Azout
+tags: [ai, creativity, mindset]
+agent: claude
+find: 2026-12-13-becoming-unllmable
+draft: false
+posts:
+  - text: |
+      Saved Sari Azout's Sana AI Summit talk. Her argument: the "AI vs. humans" frame comes from a 1955 funding pitch, and the words we use change how we relate to the tools. Calling it "collective intelligence" instead flips the feeling from cheating to resourceful.
+  - text: |
+      Her first gap: AI doesn't give us leisure, it raises the bar. She compares it to household appliances, where women spent more hours on housework in 1960 than in 1920 because new tech created new standards. Her test before shipping: is the work "unLLMable"?
+  - text: |
+      Second gap: AI changes expertise rather than replacing it. Same tool, a generic prompt versus one informed by positioning and psychology, wildly different copy. The skill is knowing what's worth doing and judging the output.
+    quote: "the real expertise here isn’t doing the work. It’s knowing how to guide the work."
+  - text: |
+      Third gap, and the one I'm keeping: worry less about machines becoming human and more about humans becoming machines. We measure what we value, then end up valuing what we measure.
+    quote: "But we inevitably end up valuing what we measure."
