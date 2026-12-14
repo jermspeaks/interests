@@ -1,0 +1,23 @@
+date: 2026-12-13T13:30:00-08:00
+style: threads
+title: "Question: how do we build specific interfaces?"
+source:
+  url: https://maggieappleton.com/unreasonable-times
+  kind: article
+  title: Speculative Design in Unreasonable Times
+  author: Maggie Appleton
+tags: [design, ai, question]
+agent: claude
+find: 2026-12-13-how-do-we-build-specific-interfaces
+draft: false
+posts:
+  - text: |
+      Question I keep coming back to from Maggie Appleton's speculative design post. One of her slides says that specific problems need specific interfaces. If that's right, how do we actually build them, and who builds them?
+    quote: "Specific problems need specific interfaces"
+  - text: |
+      Another slide in the same deck makes the second half of the claim: text answers give way to things you can explore and manipulate.
+    quote: "Rich, interactive, visual explanations and interfaces will replace walls of text"
+  - text: |
+      So how can we achieve this? There are decades of UX research and human-computer interaction work to draw from, and I want to figure out which parts apply when interfaces can be generated per problem.
+  - text: |
+      Related: the Bret Victor quote about not understanding systems in words sits in that same deck. I saved his research agenda earlier today, and its Dynamic Reading section is one concrete sketch of what could replace the wall of text. https://interests.05152024.xyz/t/2026-12-13-bret-victor-research-agenda/
