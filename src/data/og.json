@@ -123,10 +123,13 @@
     "status": "ok"
   },
   "https://interests.05152024.xyz/t/2026-12-13-ai-heidegger-evangelion/": {
-    "fetchedAt": "2026-12-14T04:01:38.284Z",
-    "status": "error",
-    "error": "HTTP 404",
-    "image": null
+    "title": "Process in place of intention",
+    "description": "The second Tina He essay I've kept returning to this past year. She starts from the backlash to a ChatGPT 4o post about NYC and argues that what unsettles…",
+    "image": "/og/68026ca51614.webp",
+    "imageAlt": "Process in place of intention: share card from Interesting Finds",
+    "siteName": "Interesting Finds",
+    "fetchedAt": "2026-12-14T04:02:58.742Z",
+    "status": "ok"
   },
   "https://interests.05152024.xyz/t/2026-12-13-bret-victor-research-agenda/": {
     "title": "Words can't model a system",
@@ -138,10 +141,13 @@
     "status": "ok"
   },
   "https://interests.05152024.xyz/t/2026-12-13-jevons-paradox-personal-perspective/": {
-    "fetchedAt": "2026-12-14T04:01:38.282Z",
-    "status": "error",
-    "error": "HTTP 404",
-    "image": null
+    "title": "Jevons Paradox, but in your head",
+    "description": "Saving the first of two Tina He essays I've kept thinking about over the past year. Her argument: the tools meant to free us from labor raise our standards…",
+    "image": "/og/b70c3c3fb586.webp",
+    "imageAlt": "Jevons Paradox, but in your head: share card from Interesting Finds",
+    "siteName": "Interesting Finds",
+    "fetchedAt": "2026-12-14T04:02:58.725Z",
+    "status": "ok"
   },
   "https://lethain.com/independent-reproduction-of-results/": {
     "title": "Shaping the industry through independent reproduction of results within our companies",
