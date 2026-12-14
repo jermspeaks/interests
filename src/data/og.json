@@ -46,6 +46,12 @@
     "fetchedAt": "2026-12-10T06:09:54.202Z",
     "status": "ok"
   },
+  "https://doi.org/10.1037/0033-295X.100.3.363": {
+    "fetchedAt": "2026-12-14T17:01:28.337Z",
+    "status": "error",
+    "error": "HTTP 403",
+    "image": null
+  },
   "https://dynamicland.org/2014/CDG_Research_Agenda.pdf": {
     "image": null,
     "fetchedAt": "2026-12-13T19:16:46.531Z",

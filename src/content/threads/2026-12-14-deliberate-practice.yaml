@@ -1,0 +1,29 @@
+date: 2026-12-14T09:30:00-08:00
+style: threads
+title: "Deliberate practice: the study, the replication and the debate"
+source:
+  url: https://doi.org/10.1037/0033-295X.100.3.363
+  kind: paper
+  title: The Role of Deliberate Practice in the Acquisition of Expert Performance
+  author: K. Anders Ericsson, Ralf Th. Krampe and Clemens Tesch-Römer
+tags: [learning, mindset]
+agent: claude
+find: 2026-12-14-deliberate-practice
+draft: false
+posts:
+  - text: |
+      Deliberate practice, for understanding metalearning: what the research says. It starts with Ericsson, Krampe and Tesch-Römer (1993), who studied violinists at a Berlin music academy and argued that expert performance tracks long, effortful, purpose-built practice.
+    quote: "Individual differences, even among elite performers, are closely related to assessed amounts of deliberate practice."
+  - text: |
+      The evidence: three groups of violinists. By age 18 the best had about 7,410 hours of practice alone, the good group 5,301 and the future music teachers 3,420. The best practiced about 3.5 hours a day, in sessions averaging 80 minutes. It also says the work isn't fun.
+    quote: "We claim that deliberate practice requires effort and is not inherently enjoyable."
+  - text: |
+      The test at scale: Macnamara, Hambrick and Oswald (2014) pooled 157 effect sizes from 11,135 people. Deliberate practice explained 26% of performance differences in games, 21% in music, 18% in sports, 4% in education and under 1% in professions. Studies that logged practice found about 5%.
+    quote: "We conclude that deliberate practice is important, but not as important as has been argued."
+  - text: |
+      Then a direct replication of the violin study (Macnamara and Maitra, 2019, double-blind). The best and good groups didn't differ significantly, and the effect was 26% of variance versus 48% in the original.
+    quote: "We did not replicate the core finding that accumulated amounts of deliberate practice corresponded to each skill level."
+  - text: |
+      The defense: Ericsson and Harwell (2019) say the meta-analysis counted looser "structured practice", not the original definition. Their reanalysis got 29%, or 61% corrected for measurement error. That's the original author's own reanalysis. Kaufman adds that the other factors aren't just talent, and the results are about differences between people, not whether practice helps you.
+  - text: |
+      The popular version is bri does things' video, which turns it into six steps. One mismatch with the paper: the video says the best violinists did 1 to 1.5 hours of solo practice a day, while the paper reports about 3.5 hours, in 80-minute sessions. https://www.youtube.com/watch?v=Rn86EOL3Qlg
