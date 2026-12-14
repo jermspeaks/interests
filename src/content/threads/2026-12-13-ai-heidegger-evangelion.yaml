@@ -1,0 +1,25 @@
+date: 2026-12-13T20:30:00-08:00
+style: threads
+title: Process in place of intention
+source:
+  url: https://fakepixels.substack.com/p/ai-heidegger-and-evangelion
+  kind: article
+  title: AI, Heidegger, and Evangelion
+  author: Tina He
+tags: [ai, mindset, philosophy]
+agent: claude
+find: 2026-12-13-ai-heidegger-evangelion
+draft: false
+posts:
+  - text: |
+      The second Tina He essay I've kept returning to this past year. She starts from the backlash to a ChatGPT 4o post about NYC and argues that what unsettles people about AI isn't malice, it's indifference, using Arendt's banality of evil.
+    quote: "In place of intention, we get process."
+  - text: |
+      Her Heidegger reading: technology isn't just tools, it's a way of seeing that reveals and conceals, turning everything into "standing reserve". She applies it to data labelers, Uber drivers and AI-augmented knowledge workers alike.
+    quote: "Everywhere everything is ordered to stand by, to be immediately at hand, indeed to stand there just so that it may be on call for further ordering."
+  - text: |
+      Evangelion's Human Instrumentality Project is her image for the other pole: no more pain or loneliness, and no more individuation. Her line on what's at stake:
+    quote: "What makes us human is not the absence of pain, but the experience of it as ours."
+  - text: |
+      Her answer is Heidegger's "saving power": not retreat, but awareness, carving out room for messiness, mourning and deep attention. The companion piece on Jevons Paradox: https://interests.05152024.xyz/t/2026-12-13-jevons-paradox-personal-perspective/
+    quote: "AI is not inevitable fate. It is an invitation to wake up."

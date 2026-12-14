@@ -1,0 +1,25 @@
+date: 2026-12-13T20:15:00-08:00
+style: threads
+title: Jevons Paradox, but in your head
+source:
+  url: https://fakepixels.substack.com/p/jevons-paradox-a-personal-perspective
+  kind: article
+  title: "Jevons Paradox: A personal perspective"
+  author: Tina He
+tags: [ai, work, mindset]
+agent: claude
+find: 2026-12-13-jevons-paradox-personal-perspective
+draft: false
+posts:
+  - text: |
+      Saving the first of two Tina He essays I've kept thinking about over the past year. Her argument: the tools meant to free us from labor raise our standards faster than they save time. If everyone can do 10x more, 10x becomes the baseline.
+    quote: "This is Jevons Paradox, except it’s happening in your head."
+  - text: |
+      Where she lands on what's scarce. A friend at an AI startup told her the hardest problem isn't training better models, it's deciding which problems are worth solving. For a century, "what's worth doing" could hide inside "what's possible".
+    quote: "the scarce resource becomes knowing what's worth doing in the first place."
+  - text: |
+      She says you can't climb out of a Malthusian trap, but you can carve out room inside it: set your own limits (Eno's Oblique Strategies, an artist who finishes by hand), open-source your ideas, rewrite the rules.
+    quote: "so if you don’t decide what matters, the system decides for you."
+  - text: |
+      Her ending turns the competition inward and toward what's human. The companion piece, on Heidegger and AI, is here: https://interests.05152024.xyz/t/2026-12-13-ai-heidegger-evangelion/
+    quote: "What if the most game-optimal play in the new system is actually to become relentlessly, unapologetically you?"

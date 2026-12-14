@@ -57,6 +57,20 @@
     "fetchedAt": "2026-12-13T19:16:46.560Z",
     "status": "ok"
   },
+  "https://fakepixels.substack.com/p/ai-heidegger-and-evangelion": {
+    "title": "AI, Heidegger, and Evangelion",
+    "description": "Our brains, evolved for tribal politics and campfire stories, are ill-equipped for the moral ambiguity of a system with no soul to save or damn.",
+    "image": "/og/b4aa41c712b3.webp",
+    "fetchedAt": "2026-12-14T04:01:38.259Z",
+    "status": "ok"
+  },
+  "https://fakepixels.substack.com/p/jevons-paradox-a-personal-perspective": {
+    "title": "Jevons Paradox: A personal perspective",
+    "description": "What if the most game-optimal play in the new system is actually to become relentlessly, unapologetically you?",
+    "image": "/og/c217e9587d61.webp",
+    "fetchedAt": "2026-12-14T04:01:38.283Z",
+    "status": "ok"
+  },
   "https://github.com/DuarteSantos8/openGym": {
     "title": "GitHub - DuarteSantos8/openGym: Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone.",
     "description": "Open-source gym &amp; body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/Fit...",
@@ -108,6 +122,12 @@
     "fetchedAt": "2026-12-10T15:55:49.428Z",
     "status": "ok"
   },
+  "https://interests.05152024.xyz/t/2026-12-13-ai-heidegger-evangelion/": {
+    "fetchedAt": "2026-12-14T04:01:38.284Z",
+    "status": "error",
+    "error": "HTTP 404",
+    "image": null
+  },
   "https://interests.05152024.xyz/t/2026-12-13-bret-victor-research-agenda/": {
     "title": "Words can't model a system",
     "description": "Saving Bret Victor's research agenda for the Communications Design Group. His premise: new representations of thought, like algebra and data plots, drove…",
@@ -116,6 +136,12 @@
     "siteName": "Interesting Finds",
     "fetchedAt": "2026-12-14T03:07:48.163Z",
     "status": "ok"
+  },
+  "https://interests.05152024.xyz/t/2026-12-13-jevons-paradox-personal-perspective/": {
+    "fetchedAt": "2026-12-14T04:01:38.282Z",
+    "status": "error",
+    "error": "HTTP 404",
+    "image": null
   },
   "https://lethain.com/independent-reproduction-of-results/": {
     "title": "Shaping the industry through independent reproduction of results within our companies",
