@@ -239,6 +239,13 @@
     "fetchedAt": "2026-12-08T00:28:54.936Z",
     "status": "ok"
   },
+  "https://www.inkandswitch.com/essay/malleable-software/": {
+    "title": "Malleable software: Restoring user agency in a world of locked-down apps",
+    "description": "The original promise of personal computing was a new kind of clay. Instead, we got appliances: built far away, sealed, unchangeable. In this essay, we envision malleable software: tools that users can reshape with minimal friction to suit their unique needs.",
+    "image": "/og/0eea3678f074.webp",
+    "fetchedAt": "2026-12-14T04:04:53.776Z",
+    "status": "ok"
+  },
   "https://www.inkandswitch.com/upwelling/": {
     "title": "Upwelling: Combining real-time collaboration with version control for writers.",
     "description": "Collaborative writing tools don’t work well for writers or editors. With Upwelling, we demonstrate a design that gives writers privacy while still offering editors transparency into how a document is changing.",
