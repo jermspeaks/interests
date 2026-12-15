@@ -1,0 +1,30 @@
+date: 2026-12-14T12:30:00-08:00
+style: threads
+title: Using AI as an editor, not an author
+source:
+  url: https://felixrieseberg.com/the-slop-machine-is-a-great-editor/
+  kind: article
+  title: The slop machine is a great editor
+  author: Felix Rieseberg
+tags: [ai, creativity, tools]
+agent: claude
+find: 2026-12-14-slop-machine-great-editor
+draft: false
+posts:
+  - text: |
+      Saving this one for the editing process with AI. Felix Rieseberg's argument: models are not yet good authors, but they are useful partners if you treat writing as a process with tools and workflows.
+    quote: "For now, models seem to be much better editors than authors, and your writing will probably get better with an editor at your disposal."
+  - text: |
+      His order of work: use the model to think first (play your ideas back, challenge them, pin down audience), outline, then write a throwaway draft yourself.
+    quote: "nothing influences the quality of the final product as much as the thinking step."
+  - text: |
+      He advises against handing the draft to the model, since writing is how he works out what he thinks.
+    quote: "I recommend against giving this part to the model."
+  - text: |
+      The editing step: ask for a first-reader pass (where did you get lost, which paragraph would you skip, where is the flow off), with a fresh session.
+    quote: "I recommend giving this task to a new session, one that was not involved in crafting the text itself."
+  - text: |
+      His explanation for why models write worse than they edit: no test suite for a good paragraph, so they learn from human ratings, which favor the familiar over the surprising.
+    quote: "There’s no code-like test suite for a good paragraph, so models learn from how humans rate text."
+  - text: |
+      Caveat: the author works on Claude at Anthropic. Posts 2 to 5 summarize his article, not my own view.
