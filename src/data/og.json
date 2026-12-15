@@ -200,6 +200,15 @@
     "fetchedAt": "2026-12-08T00:28:55.233Z",
     "status": "ok"
   },
+  "https://stratechery.com/2026/obituaries/": {
+    "title": "Obituaries",
+    "description": "The demise of Jensen Huang was the end of a great many things, including Nvidia’s long-term prospects, the AI bubble, and the exceptional way in which the U.S. viewed itself in the world.",
+    "image": "/og/d2d6bb654973.webp",
+    "imageAlt": "",
+    "siteName": "Stratechery by Ben Thompson",
+    "fetchedAt": "2026-12-15T01:32:27.716Z",
+    "status": "ok"
+  },
   "https://sublimeinternet.substack.com/p/becoming-unllmable": {
     "title": "Becoming unLLMable",
     "description": "slides + transcript of my presentation at the Sana AI Summit in Stockholm",
