@@ -1,0 +1,29 @@
+date: 2026-12-14T14:00:00-08:00
+style: threads
+title: What is intellectual debt after generative AI?
+source:
+  url: https://www.noemamag.com/intellectual-debt-after-generative-ai/
+  kind: article
+  title: Intellectual Debt After Generative AI
+  author: James O'Sullivan
+tags: [ai, mindset, learning]
+agent: claude
+find: 2026-12-14-intellectual-debt-after-generative-ai
+draft: false
+posts:
+  - text: |
+      Saving this one about intellectual debt. James O'Sullivan builds on Jonathan Zittrain's term, by analogy with Ward Cunningham's technical debt, where what you owe is understanding.
+    quote: "In the age of generative AI, intellectual debt is the accumulated reliance on outputs produced by large language models, accepted and acted upon without true understanding."
+  - text: |
+      His mechanism: writing is how people discover what they don't understand, and AI can hand over the explanation before they have tried.
+    quote: "Generative AI can produce explanations before users ever formulate their own, denying them the chance to discover the limits of their understanding."
+  - text: |
+      Evidence he cites, as reported in the essay: Turkish high-school students did 48% better with ChatGPT in practice and 17% worse on the exam without it. A hint-giving version built with teachers avoided that gap.
+  - text: |
+      He does not say all reliance is bad. The line he draws is accountability: a doctor or engineer can be asked why and held to account, while a model cannot. Using LLMs only to check typos, he says, need not incur the debt.
+    quote: "Using LLMs to check for typos need not incur such debt, at all."
+  - text: |
+      His proposed fixes are institutional: supervised tasks and oral exams, protected time for junior staff to solve problems themselves, and a right to human review. For individuals, the rule is to not sign work you do not understand.
+    quote: "putting one’s name to content created by generative AI means taking responsibility for its consequences in the world."
+  - text: |
+      Caveat: this is an argument essay, and I have not opened the cited studies. Posts 2 to 5 summarize the author, not my own view.
