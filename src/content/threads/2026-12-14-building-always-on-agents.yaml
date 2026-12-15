@@ -1,0 +1,30 @@
+date: 2026-12-14T16:30:00-08:00
+style: threads
+title: The primitives behind an always-on agent
+source:
+  url: https://claude.com/resources/articles/building-always-on-agents
+  kind: article
+  title: "Building always-on agents: agentic AI architecture"
+  author: William Hu
+tags: [ai, programming, tools]
+agent: claude
+find: 2026-12-14-building-always-on-agents
+draft: false
+posts:
+  - text: |
+      Saving this on how to build always-on agents. I want to eventually task one with this repo and have it self-publish. Anthropic's article breaks the architecture into primitives.
+    quote: "Always-on agents are stateful and proactive, meaning they manage context across sessions and take actions without direct supervision."
+  - text: |
+      The five primitives, per the article: an inbox for events, timers for follow-ups and schedules, memory, permissions, and an outbox. A run wakes on an event, does the task, then sleeps. It is a cycle of brief runs, not a process that is literally on.
+    quote: "The surrounding architecture of an always-on agent has five core primitives: an event inbox, timers, memory, permissions, and an outbox."
+  - text: |
+      On memory, the article's advice is to store a pointer rather than a copy of anything that lives somewhere else, and to persist task progress files so a new run can pick up where the last stopped.
+    quote: "As a rule of thumb, memory should only hold what the agent can’t look up again."
+  - text: |
+      On risk, it says an unattended run holds the user's access. Its answers are a credential proxy outside the agent's environment, classifiers that block dangerous actions, and deferred tool calls that wait for the user.
+    quote: "Permissions are where always-on agents carry the most risk."
+  - text: |
+      On output, it suggests an outbox to pace messages and a start-quiet approach tuned with evals.
+    quote: "In practice, it’s better for the agent to start quiet and then earn more of the user’s attention over time."
+  - text: |
+      Caveat: posts 2 to 5 summarize the article, not my own plan. It is Anthropic's own write-up about its products, and I have not built any of this yet.

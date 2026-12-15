@@ -31,6 +31,15 @@
     "fetchedAt": "2026-12-09T16:01:55.698Z",
     "status": "ok"
   },
+  "https://claude.com/resources/articles/building-always-on-agents": {
+    "title": "Building always-on agents: agentic AI architecture",
+    "description": "Learn the agentic AI architecture behind always-on agents: an event inbox, timers, memory, permissions, and an outbox, and how they fit together in one cycle.",
+    "image": "/og/984d08da3cf7.webp",
+    "imageAlt": "Building always-on agents",
+    "siteName": "Claude",
+    "fetchedAt": "2026-12-15T05:24:21.303Z",
+    "status": "ok"
+  },
   "https://colossus.com/article/flounder-mode/": {
     "title": "Flounder Mode",
     "description": "Kevin Kelly on a different way to do great work",
