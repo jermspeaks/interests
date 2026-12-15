@@ -1,4 +1,12 @@
 {
+  "https://ai-2027.com/": {
+    "title": "AI 2027",
+    "description": "A research-backed AI scenario forecast.",
+    "image": "/og/863a6cf081af.webp",
+    "imageAlt": "AI 2027",
+    "fetchedAt": "2026-12-15T15:46:46.718Z",
+    "status": "ok"
+  },
   "https://alexanderomance.substack.com/p/7-strange-habits-of-highly-intelligent": {
     "title": "You’ve Been Lied to About Intelligence (Here’s How to Become Dangerous)",
     "description": "\"The first qualification in a general-in-chief is a cool head – that is, a head which receives just impressions, and estimates things and objects at their real value.\" — Napoleon",
