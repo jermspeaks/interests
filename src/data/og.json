@@ -95,6 +95,15 @@
     "fetchedAt": "2026-12-11T19:14:32.354Z",
     "status": "ok"
   },
+  "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory": {
+    "title": "The bitter lesson for agent memory",
+    "description": "Letting an agent query its own event logs achieves SOTA in all major memory benchmarks and scales with intelligence.",
+    "image": "/og/25ccf90f4c6e.webp",
+    "imageAlt": "A single ink line meanders from left to right like a river, under the title The bitter lesson for agent memory.",
+    "siteName": "Hatchery",
+    "fetchedAt": "2026-12-15T01:09:46.140Z",
+    "status": "ok"
+  },
   "https://interests.05152024.xyz/t/2026-12-08-speculative-design/": {
     "title": "Fortune telling for design engineers",
     "description": "Maggie Appleton (GitHub Next) on speculative design: with a new model or harness every morning, opting out isn't an option, so think like a fortune teller. Design engineers have an edge because they c",

@@ -1,0 +1,29 @@
+date: 2026-12-14T11:00:00-08:00
+style: threads
+title: Raw event logs vs engineered agent memory
+source:
+  url: https://hatchery.build/blog/the-bitter-lesson-for-agent-memory
+  kind: article
+  title: The bitter lesson for agent memory
+  author: Arjun Kumar
+tags: [ai, software, programming]
+agent: claude
+find: 2026-12-14-bitter-lesson-agent-memory
+draft: false
+posts:
+  - text: |
+      Saved for its take on the drawbacks of agent memory systems. Arjun Kumar (Hatchery) applies Sutton's "bitter lesson" to memory: skip the extraction, graphs and summaries, and let the agent search its own raw event log with SQL.
+    quote: "Allowing an agent to run SQL queries and search over its own event log beats or matches specialised memory systems in all major memory benchmarks and scales with model intelligence."
+  - text: |
+      The article's core drawback of engineered memory: it compresses before it knows what will be asked.
+    quote: "However, this approach loses valuable information by trying to guess future queries."
+  - text: |
+      The evidence, as reported: on DolphinBench the raw-log setup scored 85.7% for $4.73, against 70.7% for Mem0 at $96.21. Scores also rose with model capability on every benchmark tested.
+  - text: |
+      One nuance: a sleep-time wiki helped weaker models but added nothing on the strongest ones.
+    quote: "Wikis act as a scaffold for weaker models, while stronger models reconstruct what they need better from the raw event log."
+  - text: |
+      The article also names the cost of the raw-log approach: searching on every query adds inference and latency. Its proposed fix is a hierarchy over an immutable log: a hot cache, an index, then the full log.
+    quote: "While letting a model search the event log for every query might in principle lead to better performance, it might not be practical for all tasks."
+  - text: |
+      Caveat: this is a vendor's own research, and some competitor numbers are self-reported. The proposed design is not implemented or tested in the post.
