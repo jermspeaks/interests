@@ -334,6 +334,14 @@
     "fetchedAt": "2026-12-09T19:40:04.046Z",
     "status": "ok"
   },
+  "https://www.youtube.com/watch?v=Enn9dVrRXAo": {
+    "title": "Stop Doing Agent Archaeology on Your Team's Code - Richard Feldman, Delta",
+    "description": "Richard Feldman of Delta explains why handing off agent-driven work to a teammate loses so much: you get the branch and maybe a pasted transcript, but not th...",
+    "image": "/og/4906ba099569.webp",
+    "siteName": "YouTube",
+    "fetchedAt": "2026-12-15T05:28:24.404Z",
+    "status": "ok"
+  },
   "https://www.youtube.com/watch?v=hpZ4tfZYMAo": {
     "title": "Design Engineering Night 10: Fortune Telling and Speculative Design with ​Maggie Appleton",
     "description": "Maggie Appleton’s current role at GitHub Next isn’t just to “react correctly” to the current tech moment, she says, but to stay ahead of it. In this inspirin...",

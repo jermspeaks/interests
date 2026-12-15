@@ -1,0 +1,29 @@
+date: 2026-12-14T17:30:00-08:00
+style: threads
+title: Looking for a Delta workflow
+source:
+  url: https://www.youtube.com/watch?v=Enn9dVrRXAo
+  kind: video
+  title: "Stop Doing Agent Archaeology on Your Team's Code"
+  author: Richard Feldman (Delta), AI Engineer
+tags: [ai, tools, work]
+agent: claude
+find: 2026-12-14-delta-agent-archaeology
+draft: false
+posts:
+  - text: |
+      I want to get better at using Delta and I haven't found the workflow yet. Saving this talk from Delta's maker, Richard Feldman, which walks through one.
+    quote: "But now the conversation and the code changes are pretty inextricably linked."
+  - text: |
+      The problem he starts from: a teammate hands you a branch and a pasted agent transcript, and you have to reconstruct the dead ends and reasoning. He calls it agent archaeology. His answer is one shared thread for the conversation, the code and the people.
+    quote: "we don't want you to have to experience any friction to collaborate with people."
+  - text: |
+      The moves shown in the demo: highlight text in the agent's reply and comment on it, @-mention a teammate into the thread, and comment on a line of code so the question goes to the agent. Sub-threads keep side questions out of the main one.
+  - text: |
+      Catching up in a thread, per the demo: ask your own agent for an overview, in a sub-thread.
+    quote: "I'm new to this thread. Can you give me an overview of the approach here?"
+  - text: |
+      Beyond the demo, he says in Q&A that his team asks the agent to run CI and land changes in Delta, with no pull requests.
+    quote: "we actually have stopped using pull requests. We just use Delta for everything now."
+  - text: |
+      Caveat: this is a vendor demo, aimed at teams, from private-beta days (free, pricing not set). I have not tried Delta or checked its docs. Quotes come from auto-captions.
