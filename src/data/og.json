@@ -188,6 +188,14 @@
     "fetchedAt": "2026-12-08T05:45:41.024Z",
     "status": "ok"
   },
+  "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/": {
+    "title": "A Language For Nobody",
+    "description": "Agents now grow their own languages.",
+    "image": "/og/f2c1fc701501.webp",
+    "siteName": "Armin Ronacher's Thoughts and Writings",
+    "fetchedAt": "2026-12-15T05:30:07.805Z",
+    "status": "ok"
+  },
   "https://maggieappleton.com/unreasonable-times": {
     "title": "Speculative Design in Unreasonable Times",
     "description": "Why every designer needs a speculative practice while AI capabilities move this fast",
