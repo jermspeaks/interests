@@ -17,7 +17,7 @@ Use the same `<id>` (`YYYY-MM-DD-short-slug`) for both. Then validate, commit an
 6. **Validate**: `npm run check`. It must report 0 errors. Schema errors name the file and the field.
 7. **Commit to `main`** (for now) and push: `git add src/content/finds/<id>.md src/content/threads/<id>.yaml src/data/og.json public/og && git commit -m "find: <id>"` and `git push`. A push to `main` deploys through GitHub Actions, which runs `npm run check` first; check the run with `gh run watch`.
    Publish without waiting for approval: the user reviews after it ships and asks for edits or a retraction. Use `draft: true` only for sources they flag as private. After the deploy, report the permalink and flag anything that goes beyond what they said.
-   > Temporary. A branch/PR review flow is planned; see "Hosting & publishing" in `docs/PLAN.md`.
+   > An interactive session publishes straight to `main` as above. An **unattended** agent (the `add-find` GitHub Action, or any always-on agent) must not: it works on a `find/<id>` branch, opens a pull request and leaves the merge to the user. See "Unattended agents" below and "Hosting & publishing" in `docs/PLAN.md`.
 
 ## Find file (Markdown)
 
@@ -109,6 +109,15 @@ Requires Node 24 (`.node-version`).
 - Don't edit `src/data/og.json`, `src/data/x.json`, `src/data/bsky.json`, `src/data/reddit.json`, `public/og/`, `public/x/`, `public/bsky/` or `public/reddit/` by hand. Re-run `npm run og`.
 - Don't fetch anything over the network at build time. Previews are cached ahead of time on purpose.
 - Don't publish anything the user flagged as private. Use `draft: true` and tell them.
+
+## Unattended agents
+
+Agents that run without the user watching (the `add-find` workflow in `.github/workflows/add-find.yml`) use the same find and thread rules, with these changes:
+
+- Branch `find/<id>`, commit `find: <id>`, push the branch, open a PR with `gh pr create`. Never push to `main`.
+- The PR description lists the posts (one line each), anything beyond what the user said, source quirks and new tags.
+- If the source can't be read in full, open the PR with `draft: true` on the thread and say what was missing.
+- `.github/workflows/check.yml` runs `npm run check` and `npm run build` on every PR. Merging the PR deploys it.
 
 ## Docs
 

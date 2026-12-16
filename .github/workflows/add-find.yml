@@ -1,0 +1,62 @@
+name: Add find
+
+# Unattended agent flow: give it a URL, it opens a PR with a find and a thread.
+# Nothing reaches main until a human merges the PR (merging triggers the normal deploy).
+# Run it from the Actions tab (or `gh workflow run add-find.yml -f url=... -f take=...`).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Source URL (article, video, podcast, paper, ...)
+        required: true
+      take:
+        description: Your short framing, used as the first-person voice. Leave empty to have the agent use a neutral voice.
+        required: false
+
+# One run per source at a time.
+concurrency:
+  group: add-find-${{ inputs.url }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  add-find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Add a find to this repo for the source below, following AGENTS.md and the checklist in
+            .claude/skills/add-thread/SKILL.md, with these differences because nobody is watching:
+
+            - Do NOT commit or push to main. Create a branch named find/<id> (the same <id> as the files),
+              commit with the message "find: <id>", push the branch and open a pull request with `gh pr create`.
+            - Do not wait for approval. The reviewer merges the PR.
+            - Run `npm run og` and `npm run check` and fix errors until check reports 0 errors.
+            - Every quote and highlight must be verbatim from the fetched source. grep each one before committing.
+              If you cannot fetch or read the source in full, do not guess: open the PR as a draft with
+              `draft: true` in the thread and say what was missing.
+            - Never invent opinions for the user. Use only the take below as their voice, and word everything
+              else neutrally with attribution.
+            - In the PR description list: the posts in one line each, anything beyond the take, source quirks,
+              and any new tags. Reuse existing tags where possible.
+
+            Source URL: ${{ inputs.url }}
+            Take (may be empty): ${{ inputs.take }}
+          claude_args: |
+            --allowedTools "Read,Write,Edit,Bash(npm:*),Bash(node:*),Bash(git:*),Bash(gh pr create:*),Bash(curl:*),Bash(grep:*),Bash(python3:*),Bash(yt-dlp:*),Bash(ls:*),Bash(mkdir:*)"
