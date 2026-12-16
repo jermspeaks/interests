@@ -1,0 +1,29 @@
+date: 2026-12-16T09:30:00-08:00
+style: threads
+title: Formal verification for developers, from Syntax #1064
+source:
+  url: https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai
+  kind: podcast
+  title: Stop writing markdown for your AI (Syntax #1064)
+  author: Syntax (Scott Tolinski and CJ, with guest Lauren Tan)
+tags: [ai, programming, software]
+agent: claude
+find: 2026-12-16-stop-writing-markdown-for-your-ai
+draft: false
+posts:
+  - text: |
+      Just listened to Syntax #1064 with Lauren Tan. They got into formal verification for developers, which started out as a tool for math proofs. Saving this one.
+  - text: |
+      Her main argument is that the leverage is in the agent's environment. Every time she sees an agent fail, she adds a lint rule or refactors a risky API. She says she shipped about 3,000 PRs in a month this way.
+    quote: "my goal is not to ship a lot of PRs. My goal is to ship a lot of high quality PRs."
+  - text: |
+      On agent memory and markdown: she treats the codebase itself as the memory, so types and lint rules enforce past decisions. Rules, skills and agents.md are unstructured text, which she says is hard to check deterministically. Her team bans code comments unless they link a URL.
+    quote: "when in doubt, you know, reach for determinism is what I like to say."
+  - text: |
+      On formal verification, her team uses TLA+ and Lean to model parts of its systems. She names a catch: the spec lives in a different language from the code, so the spec itself can be wrong. She also warns against locking things down too early.
+    quote: "the specifications are written in a different language from the source language."
+  - text: |
+      Why now, in her telling: code is cheap, so things people skipped because they were expensive become practical. Examples she mentions: Bend (the proof and source language are the same), OxCaml (proofs in the types), and a lab project verifying at the machine-code level.
+    quote: "what things were we not doing before because writing the code was expensive?"
+  - text: |
+      What I want next: more concrete examples of formal verification for developers. This episode only names a few, and I haven't looked into any of them yet. Coming back to this later.

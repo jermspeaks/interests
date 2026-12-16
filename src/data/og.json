@@ -258,6 +258,15 @@
     "fetchedAt": "2026-12-08T04:36:09.824Z",
     "status": "ok"
   },
+  "https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai": {
+    "title": "Stop writing markdown for your AI - Syntax #1064",
+    "description": "Scott and CJ sit down with Lauren Tan (aka Poteto) of Grok Bot to talk about shipping 3,000 PRs a month without drowning in slop. They dig into hardening your…",
+    "image": "/og/ad5fa4282387.webp",
+    "imageAlt": "Stop writing markdown for your AI - Syntax #1064",
+    "siteName": "Syntax",
+    "fetchedAt": "2026-12-16T22:23:13.541Z",
+    "status": "ok"
+  },
   "https://ui.effect.website/": {
     "title": "Introducing Effect UI",
     "description": "Web, terminal and native apps on Effect.",
