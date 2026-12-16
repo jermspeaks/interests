@@ -44,6 +44,32 @@ export function allTags(threads: Thread[]): { tag: string; count: number }[] {
   return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
+/**
+ * Threads most like `thread`, for the "More like this" block on a permalink.
+ * Score = shared tags weighted by rarity (a shared `ai` counts for little, a shared `philosophy` for a lot),
+ * plus a bonus for the same source author. Ties go to the newest. Threads with no overlap are never returned.
+ */
+export function getRelatedThreads(thread: Thread, all: Thread[], limit = 3): Thread[] {
+  const freq = new Map<string, number>();
+  for (const t of all) for (const tag of t.data.tags) freq.set(tag, (freq.get(tag) ?? 0) + 1);
+  const mine = new Set(thread.data.tags);
+  const author = thread.data.source.author?.trim().toLowerCase();
+
+  return all
+    .filter((t) => t.id !== thread.id)
+    .map((t) => {
+      let score = 0;
+      for (const tag of t.data.tags) if (mine.has(tag)) score += 1 / (freq.get(tag) ?? 1);
+      const same = author && t.data.source.author?.trim().toLowerCase() === author;
+      if (same) score += 1;
+      return { t, score };
+    })
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || byNewest(a.t, b.t))
+    .slice(0, limit)
+    .map(({ t }) => t);
+}
+
 /** The one URL a post renders as a card: explicit `link`, else first URL in the text. */
 export function cardUrl(post: Post): string | undefined {
   return post.link ?? extractUrls(post.text)[0];

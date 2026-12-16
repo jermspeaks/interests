@@ -5,7 +5,9 @@ import ThreadCard from '../../components/ThreadCard.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import { render } from 'astro:content';
 import { metaDescription, SITE_NAME } from '../../lib/seo';
-import { getFind, getPublishedThreads, threadTitle, type Thread } from '../../lib/threads';
+import SourceBadge from '../../components/SourceBadge.astro';
+import { formatDate } from '../../lib/utils';
+import { getFind, getPublishedThreads, getRelatedThreads, threadTitle, type Thread } from '../../lib/threads';
 
 export const getStaticPaths = (async () => {
   return (await getPublishedThreads()).map((thread) => ({ params: { id: thread.id }, props: { thread } }));
@@ -15,6 +17,7 @@ const { thread } = Astro.props as { thread: Thread };
 const title = threadTitle(thread);
 const permalink = new URL(`/t/${thread.id}/`, Astro.site).toString();
 const find = await getFind(thread);
+const related = getRelatedThreads(thread, await getPublishedThreads());
 const Notes = find ? (await render(find)).Content : undefined;
 const description = metaDescription(thread.data.posts[0].text);
 const image = new URL(`/t/${thread.id}/og.png`, Astro.site).toString();
@@ -60,6 +63,24 @@ const jsonLd = {
           Notes &amp; summary
         </h2>
         <div class="prose-brutal"><Notes /></div>
+      </section>
+    )
+  }
+  {
+    related.length > 0 && (
+      <section class="mt-8" aria-labelledby="related">
+        <h2 id="related" class="mb-3 inline-block border-[3px] border-ink bg-pink px-2 py-0.5 font-mono text-sm font-bold uppercase text-on-accent">
+          More like this
+        </h2>
+        <ul class="space-y-3">
+          {related.map((t) => (
+            <li class="flex flex-wrap items-center gap-3 border-[3px] border-ink bg-surface p-3 shadow-brutal-sm">
+              <SourceBadge source={t.data.source} style={t.data.style} />
+              <a href={`/t/${t.id}/`} class="min-w-0 flex-1 font-bold hover:underline">{threadTitle(t)}</a>
+              <span class="font-mono text-xs text-muted">{formatDate(t.data.date)}</span>
+            </li>
+          ))}
+        </ul>
       </section>
     )
   }
