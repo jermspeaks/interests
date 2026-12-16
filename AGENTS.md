@@ -14,8 +14,9 @@ Use the same `<id>` (`YYYY-MM-DD-short-slug`) for both. Then validate, commit an
 3. **Write the find**: `src/content/finds/YYYY-MM-DD-short-slug.md` (see below).
 4. **Write the thread file**: `src/content/threads/YYYY-MM-DD-short-slug.yaml` with `find: YYYY-MM-DD-short-slug` (see the schema below). Use today's date in the filename and as the `date` field, with the user's timezone offset.
 5. **Fetch link previews**: `npm run og`. This downloads metadata and a small WebP preview for every new URL into `src/data/og.json` and `public/og/`.
-6. **Validate**: `npm run check`. It must report 0 errors. Schema errors name the file and the field.
-7. **Commit to `main`** (for now) and push: `git add src/content/finds/<id>.md src/content/threads/<id>.yaml src/data/og.json public/og && git commit -m "find: <id>"` and `git push`. A push to `main` deploys through GitHub Actions, which runs `npm run check` first; check the run with `gh run watch`.
+6. **Verify quotes**: `npm run quotes -- <id>` checks every `quote` and highlight against the source (add `--text <file>` for captions or text you already fetched). It must report all found.
+7. **Validate**: `npm run check`. It must report 0 errors. Schema errors name the file and the field.
+8. **Commit to `main`** (for now) and push: `git add src/content/finds/<id>.md src/content/threads/<id>.yaml src/data/og.json public/og && git commit -m "find: <id>"` and `git push`. A push to `main` deploys through GitHub Actions, which runs `npm run check` first; check the run with `gh run watch`.
    Publish without waiting for approval: the user reviews after it ships and asks for edits or a retraction. Use `draft: true` only for sources they flag as private. After the deploy, report the permalink and flag anything that goes beyond what they said.
    > An interactive session publishes straight to `main` as above. An **unattended** agent (the `add-find` GitHub Action, or any always-on agent) must not: it works on a `find/<id>` branch, opens a pull request and leaves the merge to the user. See "Unattended agents" below and "Hosting & publishing" in `docs/PLAN.md`.
 
@@ -97,6 +98,7 @@ posts:
 ```sh
 npm run dev       # dev server (drafts visible). Agents: `npx astro dev --background`, then `astro dev stop`
 npm run og        # link previews for new URLs (-- --refresh retries failures, -- --all refetches)
+npm run quotes -- <id> [--text file]   # verify quotes are verbatim in the source
 npm run check     # wrangler types + astro check (schema + TypeScript)
 npm run build     # production build (drafts excluded)
 npm run preview   # build + run in the local Workers runtime

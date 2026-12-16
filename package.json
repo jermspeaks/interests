@@ -10,6 +10,7 @@
     "build": "astro build && pagefind --site dist/client",
     "preview": "npm run build && wrangler dev",
     "check": "wrangler types && astro check",
+    "quotes": "node scripts/verify-quotes.ts",
     "og": "node --env-file-if-exists=.env scripts/fetch-og.ts",
     "deploy": "npm run build && wrangler deploy",
     "astro": "astro",

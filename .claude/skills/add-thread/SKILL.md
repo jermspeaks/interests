@@ -30,6 +30,7 @@ Follow `AGENTS.md` at the repo root; it is the source of truth for the schema an
 
 ## 3. Validate
 ```sh
+npm run quotes -- <id> [--text <file>]   # every quote and highlight must be found verbatim
 npm run og
 npm run check
 ```

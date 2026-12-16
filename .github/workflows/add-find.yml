@@ -48,7 +48,7 @@ jobs:
               commit with the message "find: <id>", push the branch and open a pull request with `gh pr create`.
             - Do not wait for approval. The reviewer merges the PR.
             - Run `npm run og` and `npm run check` and fix errors until check reports 0 errors.
-            - Every quote and highlight must be verbatim from the fetched source. grep each one before committing.
+            - Every quote and highlight must be verbatim from the fetched source. run `npm run quotes -- <id>` (with `--text <file>` if you fetched the text yourself) and fix any quote it can't find.
               If you cannot fetch or read the source in full, do not guess: open the PR as a draft with
               `draft: true` in the thread and say what was missing.
             - Never invent opinions for the user. Use only the take below as their voice, and word everything
