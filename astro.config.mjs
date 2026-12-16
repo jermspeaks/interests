@@ -17,7 +17,7 @@ const threadDates = new Map(
     .filter(([, date]) => date)
     .map(([id, date]) => [id, new Date(/** @type {string} */ (date)).toISOString()]),
 );
-const NOT_IN_SITEMAP = /\/(admin|styleguide|404)(\/|$)/;
+const NOT_IN_SITEMAP = /\/(admin|styleguide|search|404)(\/|$)/;
 
 // Static by default; only routes with `export const prerender = false` (e.g. /admin) run in the Worker.
 export default defineConfig({

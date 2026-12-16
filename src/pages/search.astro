@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Search" description="Search every thread, summary, highlight and note on Interesting Finds." noindex>
+  <h1 class="mb-4 inline-block border-[3px] border-ink bg-primary px-3 py-1 text-2xl font-bold text-on-accent shadow-brutal">Search</h1>
+  <div id="search" class="pagefind-host"></div>
+  <noscript><p class="font-mono text-sm text-muted">Search needs JavaScript.</p></noscript>
+  <p id="search-unavailable" class="hidden font-mono text-sm text-muted">
+    The search index is built with the site, so it isn't available in <code>npm run dev</code>. Run <code>npm run build</code> and <code>npm run preview</code>.
+  </p>
+</Layout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js" onerror="document.getElementById('search-unavailable')?.classList.remove('hidden')"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (typeof PagefindUI === 'undefined') return;
+    new PagefindUI({ element: '#search', showSubResults: true, showImages: false, autofocus: true });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      const input = document.querySelector('#search input');
+      if (input) { input.value = q; input.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+  });
+</script>
+<style is:global>
+  .pagefind-host {
+    --pagefind-ui-scale: 0.95;
+    --pagefind-ui-primary: var(--ink);
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--ink);
+    --pagefind-ui-border-width: 3px;
+    --pagefind-ui-border-radius: 0px;
+    --pagefind-ui-font: inherit;
+  }
+</style>

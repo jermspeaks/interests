@@ -242,12 +242,14 @@ Access app (2026-12-07): `interests.05152024.xyz/admin*`, open to the owner or a
 
 **Decided (2026-12-15): unattended agents open PRs; the user merges.** Interactive sessions still commit to `main`. `.github/workflows/add-find.yml` is a `workflow_dispatch` action (inputs: `url`, `take`) that runs Claude Code, which writes the find and thread on a `find/<id>` branch and opens a PR. `.github/workflows/check.yml` runs `npm run check` and `npm run build` on every PR. Merging deploys through the existing workflow. Needs the repo secret `ANTHROPIC_API_KEY`. PRs opened with the default `GITHUB_TOKEN` don't trigger other workflows, so the check won't start automatically on them; use a PAT or GitHub App token for the action, or run the check manually, if you want it required. Preview deploys behind Access are still not set up.
 
+**Search (2026-12-15).** Pagefind indexes the built HTML: `npm run build` runs `pagefind --site dist/client` after `astro build`, and `/search/` loads the default UI. Only permalinks (`data-pagefind-body` in `src/pages/t/[id].astro`) are indexed, so a result covers the thread, summary, highlights and notes. It doesn't exist in `npm run dev`; use `npm run preview`.
+
 ## Later (noted, not scheduled)
 
 - Preview deploys for agent PRs behind Access; `/admin` list of open find PRs (needs a GitHub token in the Worker)
 - Private posts, and editing or publishing drafts from `/admin`
 - D1/KV only if git-based submission stops scaling
-- Pagefind search, a "currently reading" strip, webmentions
+- A "currently reading" strip, webmentions
 - Move `public/og/` to R2 if it grows past about 100 MB
 
 ## Open decisions

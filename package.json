@@ -7,11 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro build && wrangler dev",
+    "build": "astro build && pagefind --site dist/client",
+    "preview": "npm run build && wrangler dev",
     "check": "wrangler types && astro check",
     "og": "node --env-file-if-exists=.env scripts/fetch-og.ts",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "npm run build && wrangler deploy",
     "astro": "astro",
     "generate-types": "wrangler types",
     "cf-typegen": "wrangler types"
@@ -36,6 +36,7 @@
   "private": true,
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.6.0",
     "typescript": "^6.0.3",
     "wrangler": "^4.171.1"
   }
