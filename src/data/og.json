@@ -267,6 +267,12 @@
     "fetchedAt": "2026-12-16T22:23:13.541Z",
     "status": "ok"
   },
+  "https://thereader.mitpress.mit.edu/the-1960s-art-school-experiment-that-redefined-creativity/": {
+    "fetchedAt": "2026-12-17T23:48:56.510Z",
+    "status": "error",
+    "error": "HTTP 403",
+    "image": null
+  },
   "https://ui.effect.website/": {
     "title": "Introducing Effect UI",
     "description": "Web, terminal and native apps on Effect.",
