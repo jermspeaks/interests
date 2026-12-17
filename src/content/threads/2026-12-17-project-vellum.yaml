@@ -1,0 +1,27 @@
+date: 2026-12-17T09:30:00-08:00
+style: threads
+title: Project Vellum, Meta's book-scanning effort
+source:
+  url: https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors
+  kind: article
+  title: "‘Project Vellum’: Inside Meta’s effort to train AI on millions of books — without paying the authors"
+  author: POLITICO
+tags: [ai, policy]
+agent: claude
+find: 2026-12-17-project-vellum
+draft: false
+posts:
+  - text: |
+      I'm using Project Vellum as research for a book I'm writing. POLITICO reports, from newly unsealed court documents, that Meta planned to buy physical books in bulk, cut off the spines, scan the text and train its AI models on it.
+  - text: |
+      The scale, per the documents: up to 20 million books within months. One slide described deals worth "1M books for $20-80M in 1-2 weeks." Staff wrote that Meta and its vendors had bought or reserved all new scanner inventory for two months.
+    quote: "We’re also starting to impact global supply of scanners"
+  - text: |
+      Why scan instead of download? After a judge ruled that training on pirated downloads was probably illegal, Meta turned to scanning. Per the article, the Bartz v. Anthropic ruling found scan-and-destroy conversion to be fair use. A Vellum slide put it bluntly.
+    quote: "Bartz v. Anthropic; Training on books from piracy sites: Not okay. Buying a book, cutting off the spine, scanning the pages: Fine."
+  - text: |
+      Meta says courts have found the practice to be fair use. Publishers suing Meta allege it simply costs less than licensing. The article notes the Anthropic ruling came from one district court, so other courts may not agree.
+    quote: "Open-source AI models are powering transformative innovations, productivity and creativity for individuals and companies, and fair use of copyright material is a vital legal framework for building this transformative technology,"
+  - text: |
+      The article says Anthropic, Apple and Amazon ran similar projects, and that companies kept them quiet. A rare book dealer says part of the reason is symbolic.
+    quote: "Book destruction is historically symbolic in a way no other kind of destruction of media is, because books are language and culture, and we all make language and culture,"

@@ -342,6 +342,12 @@
     "fetchedAt": "2026-12-14T02:57:57.402Z",
     "status": "ok"
   },
+  "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors": {
+    "fetchedAt": "2026-12-17T23:10:51.711Z",
+    "status": "error",
+    "error": "HTTP 403",
+    "image": null
+  },
   "https://www.propublica.org/article/propublica-private-schools-arkansas-west-virginia-north-carolina": {
     "title": "Almost Anyone Can Start a Private School. We Put This to the Test.",
     "description": "Our reporting has shown how easily people — some with questionable backgrounds — have founded their own private schools in barns, strip malls and other places. That led us to an experiment: If the hurdles to open a school are so low, could we do it?",
