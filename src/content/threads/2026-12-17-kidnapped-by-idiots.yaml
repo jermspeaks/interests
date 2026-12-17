@@ -1,0 +1,27 @@
+date: 2026-12-17T11:30:00-08:00
+style: threads
+title: "I Was Kidnapped by Idiots"
+source:
+  url: https://www.theatlantic.com/international/2026/01/kidnapped-baghdad/685470/
+  kind: article
+  title: I Was Kidnapped by Idiots
+  author: Elizabeth Tsurkov
+tags: [policy, mindset]
+agent: claude
+find: 2026-12-17-kidnapped-by-idiots
+draft: false
+posts:
+  - text: |
+      I'm fascinated by this story. Elizabeth Tsurkov, a Princeton Ph.D. candidate, was kidnapped near Baghdad in March 2023 and held for more than two years by Kataib Hezbollah. Her Atlantic essay is about how incompetent her captors were. (It describes torture.)
+    quote: "That’s when I knew that my kidnapping was going to be a little bit different."
+  - text: |
+      She describes four men searching her mouth for implanted tracking devices, and an interrogator, Maher, who tried to intimidate her by blowing smoke in her face. Because it was an e-cigarette, it didn't go as planned.
+    quote: "Maher would blow smoke in my face, but because he was using an e-cigarette, all I got was a gust of strawberry-smelling vape."
+  - text: |
+      It stopped being funny, she writes, when they found out from her phone that she was also an Israeli citizen. She says she then confessed to whatever they wanted, including being a CIA and a Mossad spy, and matched her stories to their conspiracy theories.
+  - text: |
+      Her argument is that expert brutality and ignorance go together in some regimes. She says torture yields confirmation bias, not intelligence.
+    quote: "As my experience showed, a heavy reliance on physical abuse makes for proficient torturers, not skilled interrogators."
+  - text: |
+      She says humor helped. Both her parents were Soviet dissidents, and she describes laughing inwardly at her interrogators' ignorance to get through it.
+    quote: "Humor is a weapon that can be used even by the very weak to undermine the ruling authority, to break its terrorizing effect, to lift one’s morale."

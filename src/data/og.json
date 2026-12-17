@@ -370,6 +370,12 @@
     "fetchedAt": "2026-12-09T19:08:22.737Z",
     "status": "ok"
   },
+  "https://www.theatlantic.com/international/2026/01/kidnapped-baghdad/685470/": {
+    "fetchedAt": "2026-12-17T23:55:58.179Z",
+    "status": "error",
+    "error": "HTTP 403",
+    "image": null
+  },
   "https://www.theverge.com/podcast/917029/software-brain-ai-backlash-databases-automation": {
     "title": "BEWARE SOFTWARE BRAIN",
     "description": "Software brain is changing the world, but most people still aren’t buying.",
