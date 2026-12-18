@@ -472,5 +472,13 @@
     "siteName": "X",
     "fetchedAt": "2026-12-08T05:58:25.526Z",
     "status": "ok"
+  },
+  "https://yalereview.org/article/sheila-liming-the-end-of-books": {
+    "title": "Sheila Liming: “The End of Books”",
+    "description": "A university professor on what we lose when we lose the book as a physical medium.",
+    "image": "/og/b42b4cc36c6e.webp",
+    "siteName": "The Yale Review",
+    "fetchedAt": "2026-12-18T01:18:28.756Z",
+    "status": "ok"
   }
 }
