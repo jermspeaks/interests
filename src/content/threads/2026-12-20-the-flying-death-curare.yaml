@@ -1,0 +1,30 @@
+date: 2026-12-20T22:00:00-08:00
+style: threads
+title: "The Flying Death: how curare became a drug"
+source:
+  url: https://www.npr.org/share/audio/media/fis-510053-e3293cee4e1e6056a3fa90723f1597e6:fis-510053-e3293cee4e1e6056a3fa90723f1597e6-enclosure-audio
+  kind: podcast
+  title: "On Point: The Flying Death"
+  author: On Point (WBUR)
+tags: [history, health]
+agent: claude
+find: 2026-12-20-the-flying-death-curare
+draft: false
+posts:
+  - text: |
+      From WBUR's On Point: historian Matt O'Hara on his book The Flying Death. In the 1930s an American, Richard Gill, went to Ecuador after hearing about curare, an Amazonian hunting poison that paralyzes muscles but not the brain, hoping it might help his own illness.
+  - text: |
+      O'Hara frames it as a story of extraction, and he pushes back on calling curare a natural product. It's an umbrella term for many hunting poisons, usually made from several plants.
+    quote: "it's actually a technology produced by indigenous people, invented by them over generations."
+  - text: |
+      He says Gill relied on Indigenous expertise but hid it. In the archives O'Hara tracked "Ruku Manel" to a real name, Manuel Olaya, a bilingual member of a family of Ecuadorian naturalists, from a single scrap of paper.
+    quote: "he systematically hid the names of the people he worked with, or he referred to them by nicknames or monikers."
+  - text: |
+      Another erased name: Violet Olsen, who O'Hara says was effectively running much of Gill's business with the drug company Squibb. Her correspondence folders were labeled with men's names.
+    quote: "Because at some point in the past, someone assumed because she was a woman in 1940, she was working in some kind of a subordinate role."
+  - text: |
+      The early trials were on children with spastic conditions at a Nebraska hospital, aged 7 to 17. The episode says there was no meaningful consent. O'Hara describes the regulatory setting this way:
+    quote: "But if you were doing clinical research in 1939, as Bennett was, and you had an idea, you could basically give it a go."
+  - text: |
+      O'Hara argues the 1930s were a hinge between the patent-medicine era and the modern pharmaceutical industry. Curare went from poison to anesthesia drug by 1942. He cites a woman involved at the FDA, who described it this way:
+    quote: "it was a drug looking for a disease."
