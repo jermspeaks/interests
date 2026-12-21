@@ -276,6 +276,14 @@
     "fetchedAt": "2026-12-16T22:23:13.541Z",
     "status": "ok"
   },
+  "https://the1a.org/segments/in-good-health-why-strokes-are-becoming-more-common/": {
+    "title": "In Good Health: Why strokes are becoming more common",
+    "description": "The weekend before election day, Democratic Sen. Chris Murphy was hospitalized.",
+    "image": "/og/ceff675672ce.webp",
+    "siteName": "1A",
+    "fetchedAt": "2026-12-21T04:40:28.571Z",
+    "status": "ok"
+  },
   "https://thereader.mitpress.mit.edu/the-1960s-art-school-experiment-that-redefined-creativity/": {
     "fetchedAt": "2026-12-17T23:48:56.510Z",
     "status": "error",
