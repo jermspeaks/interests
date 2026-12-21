@@ -1,0 +1,30 @@
+date: 2026-12-21T09:00:00-08:00
+style: threads
+title: "Commoncog on sensemaking: a three-part series on making sense of AI"
+source:
+  url: https://commoncog.com/how-to-make-sense-of-ai/
+  kind: article
+  title: How to Make Sense of AI
+  author: Cedric Chin
+tags: [ai, mindset, learning]
+agent: claude
+find: 2026-12-21-commoncog-sensemaking-ai
+draft: false
+posts:
+  - text: |
+      A three-part series on how to do sensemaking and how to use AI with sensemaking, by Cedric Chin at Commoncog. Part 1 is a practical method, Part 2 is the theory behind it, and Part 3 combines them. A summary of each part follows.
+  - text: |
+      Part 1 is Chin's method for staying effective on AI without panic or FOMO: ignore predictions and opinions, and follow only detailed field reports of use. For each one he asks four questions: what new outcomes, what actions, what they're worth to you, and what causes what.
+    quote: "You will pay attention only to detailed field reports of use."
+  - text: |
+      His reasoning is that predicting is too expensive. Businesspeople who do well adapt quickly instead of forecasting well, so seeing the present moment clearly matters more.
+    quote: "you don’t have to predict the future if you can see the present moment clearly"
+  - text: |
+      Part 2 introduces the Data-Frame Theory of Sensemaking, from research funded by the US Army. You notice data only through a frame, and the data you notice reshapes the frame. Chin calls frame construction "the bit of tacit knowledge that matters". https://commoncog.com/how-experts-sensemake/
+    quote: "Humans notice facts only in the context of a frame."
+  - text: |
+      The same part says experts don't sensemake differently from novices. They have richer mental models, so they spot surprises sooner. He also argues the "keep an open mind" advice backfires in natural settings. I haven't checked that claim.
+    quote: "It’s not that experts construct frames faster or slower than novices. It’s that they are quicker to self-correct, because they have more specific expectancies."
+  - text: |
+      Part 3 applies it to AI and programming, where he sees three camps and a risk of frame fixation. His advice is to elaborate a second frame in parallel, read takes sparingly to find the frame behind them, and collect past cases. https://commoncog.com/how-to-improve-at-sensemaking-ai/
+    quote: "Thankfully, the Data-Frame theory already offers us one way out: you don’t have to believe their frame. You may hold on to your current frame, and elaborate a second frame in parallel."
