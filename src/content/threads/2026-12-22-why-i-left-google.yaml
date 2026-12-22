@@ -1,0 +1,26 @@
+date: 2026-12-22T09:00:00-08:00
+style: bluesky
+title: "Why I Left Google: a Translate engineer resigns over AI weapons and AI speed"
+source:
+  url: https://whyileftgoogle.ai/
+  kind: post
+  title: Why I Left Google
+  author: Dr. Jeff Klingner
+tags: [ai, policy]
+agent: claude
+find: 2026-12-22-why-i-left-google
+draft: false
+posts:
+  - text: |
+      On researchers resigning from Google over AI: Dr. Jeff Klingner, a 14-year Google engineer who worked on Translate, has published his reasons for leaving.
+  - text: |
+      His first reason is weapons. He says Google signed the 2018 Lethal Autonomous Weapons Pledge and promised no AI for weapons, then dropped that from its 2025 principles and signed a Pentagon AI contract.
+    quote: "Google broke this promise."
+  - text: |
+      His second is speed. He worries about AI being used to build better AI, and says Google gave its best models and most tokens to the Gemini research teams.
+    quote: "When AI is used to improve AI, things move faster than we can handle."
+  - text: |
+      He says he joined Google's internal AI safety community, which held meetings and talks and made a newsletter, and that it didn't change anything.
+    quote: "None of it seemed to make any important difference."
+  - text: |
+      He resigns in solidarity with Jacob Coxon, Alex Turner, Sofia Liguori and others, and urges people at frontier AI labs to do the same. These are his claims, not independently checked.
