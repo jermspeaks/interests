@@ -1,0 +1,28 @@
+date: 2026-12-22T21:00:00-08:00
+style: bluesky
+title: "What's Going on with Greenland? CGP Grey's 8-minute explainer"
+source:
+  url: https://www.youtube.com/watch?v=m4O0Z6B08Ow
+  kind: video
+  title: "What's Going on with Greenland?"
+  author: CGP Grey
+tags: [history, policy]
+agent: claude
+find: 2026-12-22-whats-going-on-with-greenland
+draft: false
+posts:
+  - text: |
+      CGP Grey's "What's Going on with Greenland?" is very much like his Whisky War video, but about Greenland. It explains why a place with so few people keeps drawing outside attention.
+  - text: |
+      Per the video, Greenland is semi-autonomous inside the Kingdom of Denmark. It has its own parliament but no military, currency or passports of its own. Its population is about 60,000, a third of them in Nuuk.
+    quote: "Greenland has the lowest population density of any country"
+  - text: |
+      Why others want it, per the video: a naval choke point and the shortest routes over the pole, rare earth metals that are hard to mine, and nearly a tenth of Earth's fresh water in the ice.
+    quote: "Greenland is all about strategic potential."
+  - text: |
+      The video says the US considered buying or taking Greenland in 1867, 1910, 1946, 1955, 2019 and 2025, and still keeps a base from WWII. Greenland can go independent with one referendum.
+  - text: |
+      Grey's verdict on an independent Greenland, from the video:
+    quote: "an independent Greenland would be too big to ignore, too small to survive, too frozen to develop, and too strategic to let slip into someone else's hands, so say we all."
+  - text: |
+      The Whisky War video it's compared to: https://www.youtube.com/watch?v=uujEUQwsMME
