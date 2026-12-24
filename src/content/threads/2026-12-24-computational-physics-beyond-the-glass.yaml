@@ -1,0 +1,25 @@
+date: 2026-12-24T20:00:00-08:00
+style: bluesky
+title: "Sam Ritchie's \"Computational Physics, Beyond the Glass\": a demo that wowed"
+source:
+  url: https://www.youtube.com/watch?v=Jv2JgzAl5yU
+  kind: video
+  title: "Computational Physics, Beyond the Glass"
+  author: Sam Ritchie
+tags: [education, programming, software]
+agent: claude
+find: 2026-12-24-computational-physics-beyond-the-glass
+draft: false
+posts:
+  - text: |
+      I watched Sam Ritchie's Strange Loop talk "Computational Physics, Beyond the Glass" live and was wowed by his demo.
+  - text: |
+      His starting point is his kids. He wants them to reach the culture of math and physics, which he says is locked behind symbols.
+    quote: "It's stuck behind this symbolic filter."
+  - text: |
+      His foundation is Sussman and Wisdom's physics textbooks, which write classical mechanics as Scheme code. He ported their computer algebra system to Clojure so it runs in the browser.
+  - text: |
+      The demo, per the talk: edit code live, drag sliders, and watch a Lorenz attractor, geodesics on a torus and a pendulum's phase portrait re-simulate. Ritchie's description:
+    quote: "It's sort of server-side rendering for math and physics."
+  - text: |
+      Next, he says: a prequel to the books as essays, robots, and an "intelligent textbook" with a language model as guide. He says he has joined an MIT lab and is hiring.

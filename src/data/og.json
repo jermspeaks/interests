@@ -642,6 +642,14 @@
     "fetchedAt": "2026-12-09T04:11:33.658Z",
     "status": "ok"
   },
+  "https://www.youtube.com/watch?v=Jv2JgzAl5yU": {
+    "title": "\"Computational Physics, Beyond the Glass\" by Sam Ritchie (Strange Loop 2023)",
+    "description": "Seymour Papert's book \"Mindstorms\" is a foundational document in the Constructionist theory of education. Learners learn best from the world by building thin...",
+    "image": "/og/740db34a3717.webp",
+    "siteName": "YouTube",
+    "fetchedAt": "2026-12-24T17:52:28.538Z",
+    "status": "ok"
+  },
   "https://www.youtube.com/watch?v=m4O0Z6B08Ow": {
     "title": "What's Going on with Greenland?",
     "description": "- Bonus video on Project Iceworm, for members: https://www.youtube.com/watch?v=qL4jizkCiDs- Thank you, Bonnie Bees, for making this video possible: https://w...",
