@@ -1,0 +1,23 @@
+date: 2026-12-24T14:00:00-08:00
+style: bluesky
+title: "Tiny Awards 2026 open for nominations, with an AI caveat"
+source:
+  url: https://waxy.org/2026/06/tiny-awards-2026-nominees-are-open/
+  kind: article
+  title: Tiny Awards 2026 nominations are open
+  author: Andy Baio
+tags: [ai, creativity]
+agent: claude
+find: 2026-12-24-tiny-awards-2026-nominees
+draft: false
+posts:
+  - text: |
+      Andy Baio reports that nominations are open for the fourth Tiny Awards, a contest for the small, handmade web. Sites must be non-commercial, made by individuals, owned by their makers, and launched between July 2025 and July 2026.
+  - text: |
+      On AI, Baio quotes the awards FAQ: generative AI isn't banned, but a site that looks coded and written by an LLM won't be shortlisted.
+    quote: "We don't have a blanket ban on entries that use Gen AI."
+  - text: |
+      Baio says he gets a rising number of cold emails about obviously vibecoded sites, and that they blur together. He describes a recognizable AI house style that includes cream backgrounds, serif headings and tiny monospaced caps.
+  - text: |
+      His argument for the awards: the handmade web is being drowned out by machine-made sites.
+    quote: "When the execution becomes as easy as the idea, it's hard to tell what's heartfelt."

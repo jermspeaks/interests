@@ -104,6 +104,32 @@
     "fetchedAt": "2026-12-13T19:16:46.560Z",
     "status": "ok"
   },
+  "https://en.wikipedia.org/wiki/Shabu-shabu": {
+    "title": "Shabu-shabu - Wikipedia",
+    "image": "/og/b0fcfcd15a37.webp",
+    "fetchedAt": "2026-12-24T08:19:43.348Z",
+    "status": "ok"
+  },
+  "https://en.wikipedia.org/wiki/Sukiyaki": {
+    "title": "Sukiyaki - Wikipedia",
+    "image": "/og/b718ebd384ac.webp",
+    "fetchedAt": "2026-12-24T08:19:43.402Z",
+    "status": "ok"
+  },
+  "https://erinnystrom.substack.com/p/am-i-too-old-to-be-here": {
+    "title": "am I too old to be here?",
+    "description": "and the lies that keep us from an aligned life",
+    "image": "/og/44f84e7731eb.webp",
+    "fetchedAt": "2026-12-24T08:19:40.904Z",
+    "status": "ok"
+  },
+  "https://erinnystrom.substack.com/p/should-i-start-smoking": {
+    "title": "should I start smoking?",
+    "description": "or, the commodification and enshittification of community",
+    "image": "/og/bc57125abad1.webp",
+    "fetchedAt": "2026-12-24T08:19:42.831Z",
+    "status": "ok"
+  },
   "https://fakepixels.substack.com/p/ai-heidegger-and-evangelion": {
     "title": "AI, Heidegger, and Evangelion",
     "description": "Our brains, evolved for tribal politics and campfire stories, are ill-equipped for the moral ambiguity of a system with no soul to save or damn.",
@@ -213,11 +239,32 @@
     "fetchedAt": "2026-12-14T04:02:58.725Z",
     "status": "ok"
   },
+  "https://jasmi.news/p/ai-writing": {
+    "title": "Why LLMs Are Bad Writers But Good Editors",
+    "description": "my new Atlantic essay + Claude editor setup",
+    "image": "/og/e1002bc6c894.webp",
+    "fetchedAt": "2026-12-24T08:19:41.964Z",
+    "status": "ok"
+  },
+  "https://jasmi.news/p/party-in-the-permanent-underclass": {
+    "title": "Notes on AI, Labor, and China",
+    "description": "An expansion pack for my NYT story on the \"permanent underclass\"",
+    "image": "/og/5f65b84592a8.webp",
+    "fetchedAt": "2026-12-24T08:19:42.195Z",
+    "status": "ok"
+  },
   "https://lethain.com/independent-reproduction-of-results/": {
     "title": "Shaping the industry through independent reproduction of results within our companies",
     "description": "A friend who angel invests shared that some of his pre-seed investments\nare considering shutting down before even trying to raise their next round.\nThis isn&rsquo;t super surprising; many early-stage startups are struggling to hit the growth expectations to raise,\nwhich are extremely high at the moment, but what&rsquo;s been interesting is\nwhy these companies are losing confidence: they&rsquo;re just not sure there&rsquo;s a need for software anymore,\ngiven how rapidly a good harness with a frontier model can build.\nThis anxiety about the future isn&rsquo;t limited to young startups; you can find it in startups of almost\nany size right now, boiling down to the fear that a lab might recreate your business tomorrow as a side project.",
     "image": "/og/3dff3ea7267b.webp",
     "fetchedAt": "2026-12-08T05:45:41.024Z",
+    "status": "ok"
+  },
+  "https://lg.substack.com/p/i-am-an-idiot": {
+    "title": "I am an idiot",
+    "description": "Notes on idiocy, in the age of something smarter.",
+    "image": "/og/49c6947db81a.webp",
+    "fetchedAt": "2026-12-24T08:19:41.634Z",
     "status": "ok"
   },
   "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/": {
@@ -226,6 +273,14 @@
     "image": "/og/f2c1fc701501.webp",
     "siteName": "Armin Ronacher's Thoughts and Writings",
     "fetchedAt": "2026-12-15T05:30:07.805Z",
+    "status": "ok"
+  },
+  "https://maggieappleton.com/gastown/": {
+    "title": "Gas Town’s Agent Patterns, Design Bottlenecks, and Vibecoding at Scale",
+    "description": "On agent orchestration patterns, why design and critical thinking are the new bottlenecks, and whether we should let go of looking at code",
+    "image": "/og/31a465e3f39a.webp",
+    "imageAlt": "Gas Town’s Agent Patterns, Design Bottlenecks, and Vibecoding at Scale",
+    "fetchedAt": "2026-12-24T08:19:42.023Z",
     "status": "ok"
   },
   "https://maggieappleton.com/unreasonable-times": {
@@ -242,6 +297,12 @@
     "siteName": "Dan McKinley :: Math, Programming, and Minority Reports",
     "fetchedAt": "2026-12-10T15:53:37.982Z",
     "status": "ok"
+  },
+  "https://medium.com/dear-levi/the-man-who-gave-us-all-the-things-e83ab612ce5c": {
+    "fetchedAt": "2026-12-24T08:19:43.118Z",
+    "status": "error",
+    "error": "HTTP 403",
+    "image": null
   },
   "https://nadia.xyz/jhanas": {
     "title": "How to do the jhanas",
@@ -264,6 +325,25 @@
     "title": "Maker's Schedule, Manager's Schedule",
     "image": null,
     "fetchedAt": "2026-12-08T00:28:55.233Z",
+    "status": "ok"
+  },
+  "https://paulgraham.com/talk.html": {
+    "title": "Write Like You Talk",
+    "image": null,
+    "fetchedAt": "2026-12-24T08:19:42.208Z",
+    "status": "ok"
+  },
+  "https://postcardsbyelle.substack.com/p/day-after-tomorrow": {
+    "title": "day after tomorrow",
+    "description": "postcard 70: an ode to the quarter century of my life, everything i know about love, and turning twenty six",
+    "image": "/og/554b6773b5e8.webp",
+    "fetchedAt": "2026-12-24T08:19:41.124Z",
+    "status": "ok"
+  },
+  "https://samhenri.gold/blog/20260418-claude-design/": {
+    "title": "Thoughts and Feelings around Claude Design · Sam Henri Gold",
+    "image": "/og/35d377d9d1e7.webp",
+    "fetchedAt": "2026-12-24T08:19:40.936Z",
     "status": "ok"
   },
   "https://stratechery.com/2026/obituaries/": {
@@ -300,6 +380,14 @@
     "fetchedAt": "2026-12-16T22:23:13.541Z",
     "status": "ok"
   },
+  "https://temporal.io/blog/what-is-durable-execution": {
+    "title": "The definitive guide to Durable Execution",
+    "description": "Learn what Durable Execution is and how it enables developers to quickly create reliable applications that can withstand crashes.",
+    "image": "/og/f846892b5297.webp",
+    "imageAlt": "Temporal Open Graph Image",
+    "fetchedAt": "2026-12-24T08:19:43.045Z",
+    "status": "ok"
+  },
   "https://the1a.org/segments/in-good-health-why-strokes-are-becoming-more-common/": {
     "title": "In Good Health: Why strokes are becoming more common",
     "description": "The weekend before election day, Democratic Sen. Chris Murphy was hospitalized.",
@@ -331,6 +419,14 @@
     "fetchedAt": "2026-12-10T06:27:50.648Z",
     "status": "ok"
   },
+  "https://waxy.org/2026/06/tiny-awards-2026-nominees-are-open/": {
+    "title": "Tiny Awards 2026 nominations are open - Waxy.org",
+    "description": "For the fourth time, nominations for this year's Tiny Awards celebrating the \"best of the small, poetic, creative, handmade web\" are open.",
+    "image": "/og/28d92b44bcef.webp",
+    "siteName": "Waxy.org",
+    "fetchedAt": "2026-12-24T08:19:43.141Z",
+    "status": "ok"
+  },
   "https://whyileftgoogle.ai/": {
     "title": "Why I Left Google",
     "description": "An open resignation letter from\nGoogle due to concerns about AI safety",
@@ -353,11 +449,26 @@
     "fetchedAt": "2026-12-14T03:56:59.381Z",
     "status": "ok"
   },
+  "https://www.citationneeded.news/end-citizens-uniteds-tiffany-muller-on-fighting-big-money-in-politics/": {
+    "title": "End Citizens United’s Tiffany Muller on fighting big money in politics",
+    "description": "Tiffany Muller talks to me about what Citizens United enabled, how crypto and AI fit into the bigger picture of money in politics, and what it would actually take to fix this broken system.",
+    "image": "/og/4cc8551fd9bf.webp",
+    "siteName": "Citation Needed",
+    "fetchedAt": "2026-12-24T08:19:40.935Z",
+    "status": "ok"
+  },
   "https://www.construction-physics.com/p/the-structure-of-technological-search": {
     "title": "The Structure of Technological Search",
     "description": "In several recent essays, as well as my Progress Conference talk, we’ve considered various angles on what I call “technological search” — looking at the process of creating some new technology as a search problem, a problem that’s efficiently solved by gathering information to narrow down the space of possible options.",
     "image": "/og/2393bb4e7077.webp",
     "fetchedAt": "2026-12-10T15:53:37.944Z",
+    "status": "ok"
+  },
+  "https://www.eleanorkonik.com/p/on-the-value-of-dashboards-and-databases": {
+    "title": "🌲 On the Value of Dashboards & Databases",
+    "description": "Why I built two custom dashboards instead of using normal analytics and activity tabs, the difference between data you look at and data you use, plus a skill file to train your coding agent with.",
+    "image": "/og/c64242f0a702.webp",
+    "fetchedAt": "2026-12-24T08:19:41.978Z",
     "status": "ok"
   },
   "https://www.inkandswitch.com/essay/local-first/": {
@@ -374,11 +485,26 @@
     "fetchedAt": "2026-12-14T04:04:53.776Z",
     "status": "ok"
   },
+  "https://www.inkandswitch.com/patchwork/notebook/tasks-01/": {
+    "title": "A Local-First Task Framework",
+    "description": "Sharing the load.",
+    "image": "/og/70bd6bfe78c2.webp",
+    "fetchedAt": "2026-12-24T08:19:41.745Z",
+    "status": "ok"
+  },
   "https://www.inkandswitch.com/upwelling/": {
     "title": "Upwelling: Combining real-time collaboration with version control for writers.",
     "description": "Collaborative writing tools don’t work well for writers or editors. With Upwelling, we demonstrate a design that gives writers privacy while still offering editors transparency into how a document is changing.",
     "image": "/og/052fb8b49e1c.webp",
     "fetchedAt": "2026-12-08T03:18:28.687Z",
+    "status": "ok"
+  },
+  "https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art": {
+    "title": "Why A.I. Isn’t Going to Make Art",
+    "description": "To create a novel or a painting, an artist makes choices that are fundamentally alien to artificial intelligence.",
+    "image": "/og/421f2d259f8c.webp",
+    "siteName": "The New Yorker",
+    "fetchedAt": "2026-12-24T08:19:42.962Z",
     "status": "ok"
   },
   "https://www.noemamag.com/intellectual-debt-after-generative-ai/": {
@@ -402,6 +528,19 @@
     "error": "The operation was aborted due to timeout",
     "image": null
   },
+  "https://www.nytimes.com/2026/04/30/opinion/ai-labor-work-force-silicon-valley.html": {
+    "fetchedAt": "2026-12-24T08:19:42.899Z",
+    "status": "error",
+    "error": "HTTP 403",
+    "image": null
+  },
+  "https://www.oliverburkeman.com/river": {
+    "title": "Treat your to-read pile like a river | Oliver Burkeman",
+    "image": "/og/7a142abd3e1c.webp",
+    "siteName": "Oliver Burkeman",
+    "fetchedAt": "2026-12-24T08:19:40.935Z",
+    "status": "ok"
+  },
   "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors": {
     "fetchedAt": "2026-12-17T23:10:51.711Z",
     "status": "error",
@@ -424,6 +563,46 @@
     "fetchedAt": "2026-12-09T19:08:22.737Z",
     "status": "ok"
   },
+  "https://www.reddit.com/r/ChineseLanguage/comments/1sm9yjy/mapped_old_hsk_levels_to_new_hsk_30_your_level/": {
+    "title": "mapped old HSK levels to new HSK 3.0 — your level probably dropped by one and thats okay",
+    "description": "i took the HSK5 in fall 2025 without studying and i was mere points away from every cutoff tfor a passing score (like i only needed five more points to pass)... i intentionally took HSK5 because i knew i couldnt do HSK6 on the fly and felt like HSK5 was my general baseline with HSK4 being not enough",
+    "image": null,
+    "siteName": "Reddit · r/ChineseLanguage",
+    "fetchedAt": "2026-12-24T08:19:42.589Z",
+    "status": "ok"
+  },
+  "https://www.reddit.com/r/HubermanLab/comments/135weq7/a_simplified_list_of_all_protocols/": {
+    "title": "A Simplified List of All Protocols",
+    "description": "Most episodes on this podcast go way more in-depth than the average person may want to learn. They also include some impractical protocols intent on neurotically “optimizing” one’s life. Here is a list of simplified protocols that the average person can implement in a flexible and practical way. If ",
+    "image": null,
+    "siteName": "Reddit · r/HubermanLab",
+    "fetchedAt": "2026-12-24T08:19:41.340Z",
+    "status": "ok"
+  },
+  "https://www.reddit.com/r/ObsidianMD/comments/1sttdrw/how_i_operate_obsidian_maybe_it_helps_as_others/": {
+    "title": "How I operate Obsidian — maybe it helps, as others helped me",
+    "description": "First: \nbased on\n- [[Steph Ango]], alias Kepano\n- [[Nick Milo]], linking your thinking\n- [[Ryder Carrol]], bullet journal, or bujo\n- [[Johnny.Decimal]]\n\nhelped me a lot\nthanks\n\n--- \n\nMaybe this helps some people — or at least helps me clarify my thinking by writing it down\n\n--- \n\nI try to describe t",
+    "image": null,
+    "siteName": "Reddit · r/ObsidianMD",
+    "fetchedAt": "2026-12-24T08:19:42.518Z",
+    "status": "ok"
+  },
+  "https://www.reddit.com/r/PKMS/comments/1ss2vnq/how_do_you_actually_internalize_knowledge_from/": {
+    "title": "How do you actually internalize knowledge from reading?",
+    "description": "I’d be careful not to confuse retention with internalization. A lot of PKMS workflows get very good at storing, resurfacing, and linking ideas, but that still isn’t the same as having them become part of your reasoning. Sometimes the bottleneck is not note design, but lack of reuse. If an idea doesn",
+    "image": null,
+    "siteName": "Reddit · r/PKMS",
+    "fetchedAt": "2026-12-24T08:19:42.766Z",
+    "status": "ok"
+  },
+  "https://www.reddit.com/r/selfimprovement/comments/1sx9ap0/the_7_habits_of_highly_likeable_people/": {
+    "title": "The 7 Habits of Highly Likeable People",
+    "description": "I think the first one about being happy to see people, like a dog does, is the best part of this",
+    "image": null,
+    "siteName": "Reddit · r/selfimprovement",
+    "fetchedAt": "2026-12-24T08:19:42.353Z",
+    "status": "ok"
+  },
   "https://www.theatlantic.com/international/2026/01/kidnapped-baghdad/685470/": {
     "fetchedAt": "2026-12-17T23:55:58.179Z",
     "status": "error",
@@ -437,6 +616,14 @@
     "imageAlt": "An illustration of a brain covered in software code.",
     "siteName": "The Verge",
     "fetchedAt": "2026-12-09T19:40:04.046Z",
+    "status": "ok"
+  },
+  "https://www.usefulbooks.com/learn/nonfiction-design-patterns": {
+    "title": "Nonfiction Design Patterns - Useful Books",
+    "description": "When people buy your book but don't read it, don't understand it, or simply don't follow its advice, you've got problems. The good news is: other authors have solved these problems, and the solutions are repeatable. This article will help you find the ones you need, and apply them to your book.",
+    "image": "/og/df672fd1e817.webp",
+    "siteName": "Useful Books",
+    "fetchedAt": "2026-12-24T08:19:43.158Z",
     "status": "ok"
   },
   "https://www.youtube.com/watch?v=Enn9dVrRXAo": {
@@ -469,6 +656,14 @@
     "image": "/og/b44c2e844901.webp",
     "siteName": "YouTube",
     "fetchedAt": "2026-12-08T05:58:25.565Z",
+    "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=PAIhVfGbREA": {
+    "title": "Why Leonardo was a saboteur, Gutenberg went broke, and Florence was weird – Ada Palmer",
+    "description": "Renaissance history is so much wilder and weirder than you would have expected. Very fun chatting with Ada Palmer (historian, novelist, and composer based at...",
+    "image": "/og/f984f30943af.webp",
+    "siteName": "YouTube",
+    "fetchedAt": "2026-12-24T08:19:41.232Z",
     "status": "ok"
   },
   "https://www.youtube.com/watch?v=PUv66718DII": {

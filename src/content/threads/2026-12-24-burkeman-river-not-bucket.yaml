@@ -1,0 +1,23 @@
+date: 2026-12-24T10:00:00-08:00
+style: bluesky
+title: "Oliver Burkeman: treat your to-read pile like a river, not a bucket"
+source:
+  url: https://www.oliverburkeman.com/river
+  kind: article
+  title: Treat your to-read pile like a river, not a bucket
+  author: Oliver Burkeman
+tags: [mindset, philosophy]
+agent: claude
+find: 2026-12-24-burkeman-river-not-bucket
+draft: false
+posts:
+  - text: |
+      Oliver Burkeman argues that a to-read pile should be treated like a river you pluck from, not a bucket you have to empty.
+  - text: |
+      He says information overload was never just "filter failure". Citing Nicholas Carr, he argues better filters make it worse, because you find more things you want.
+    quote: "It's filter success. In a world of effectively infinite information, the better you get at sifting the wheat from the chaff, the more you end up crushed beneath a never-ending avalanche of wheat."
+  - text: |
+      Per Burkeman, most productivity advice tries to shrink the haystack. He says a "too many needles" problem can't be solved that way, and the answer is to pick what matters most and accept neglecting the rest.
+    quote: "the only way to deal with a too-many-needles problem is to confront the fact that it's insoluble"
+  - text: |
+      His example is the British Library: its unread books don't overwhelm anyone, because it never occurred to you that you had to get through them all.

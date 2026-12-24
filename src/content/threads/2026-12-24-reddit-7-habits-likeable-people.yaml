@@ -1,0 +1,25 @@
+date: 2026-12-24T11:00:00-08:00
+style: bluesky
+title: "A Reddit post on seven habits of likeable people"
+source:
+  url: https://www.reddit.com/r/selfimprovement/comments/1sx9ap0/the_7_habits_of_highly_likeable_people/
+  kind: post
+  title: The 7 Habits of Highly Likeable People
+  author: yaboythewiseman
+tags: [mindset]
+agent: claude
+find: 2026-12-24-reddit-7-habits-likeable-people
+draft: false
+posts:
+  - text: |
+      A popular r/selfimprovement post by yaboythewiseman lists seven social habits the author says make people likeable, based on personal experience.
+    quote: "When you stack good habits, habits like caring about what people have to say, asking follow up questions, and validating statements… people can’t get enough of you."
+  - text: |
+      The first habits are being visibly happy to see people, focusing on their strengths through gratitude journaling, and validating responses: paraphrase what happened, then justify the emotion behind it.
+  - text: |
+      The post describes four levels of listening and argues for the fourth: wait 5-10 seconds, then ask a follow-up question instead of turning the topic to yourself.
+    quote: "Listening to learn."
+  - text: |
+      The last three are giving someone your undivided attention, pointing out shared bonds in small talk, and accepting yourself. The author says self-kindness extends to how you treat others.
+  - text: |
+      These are one poster's anecdotal claims. Studies and mechanisms mentioned in the post were not checked.

@@ -1,0 +1,19 @@
+date: 2026-12-24T14:00:00-08:00
+style: bluesky
+title: "Ink & Switch: a local-first task framework"
+source:
+  url: https://www.inkandswitch.com/patchwork/notebook/tasks-01/
+  kind: article
+  title: A Local-First Task Framework
+  author: Ink & Switch
+tags: [software, programming]
+agent: claude
+find: 2026-12-24-ink-and-switch-local-first-tasks
+draft: false
+posts:
+  - text: |
+      Ink & Switch's Patchwork Notebook explores a local-first task framework: sharing computation among users' computers, servers included, while still working offline. This is from a condensed note, not the full page.
+  - text: |
+      Per the note, task workers run on the local computer when offline, and their results become visible to everyone once back online.
+  - text: |
+      Use cases listed in the note: aggregating document edit histories, generating embeddings for semantic search across large folders, and distributing sample scenario generation for Ambsheet v2.

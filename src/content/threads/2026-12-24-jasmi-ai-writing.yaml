@@ -1,0 +1,21 @@
+date: 2026-12-24T13:00:00-08:00
+style: bluesky
+title: "Jasmine Sun on why LLMs are bad writers but good editors"
+source:
+  url: https://jasmi.news/p/ai-writing
+  kind: article
+  title: Why LLMs Are Bad Writers But Good Editors
+  author: Jasmine Sun
+tags: [ai, tools, creativity]
+agent: claude
+find: 2026-12-24-jasmi-ai-writing
+draft: false
+posts:
+  - text: |
+      Jasmine Sun writes about why LLMs struggle with creative writing but do well as editors. This is based on a short summary of the article, not its full text.
+  - text: |
+      Per the summary, good writing is hard to train because it is hard to evaluate objectively. She cites Tuhin Chakrabarty's 14-criteria rubric covering things like surprising turns, believable worlds, character complexity and subtext.
+  - text: |
+      She argues editing is a broader, less deep task than writing, so it can be systematized, while writing needs real-world grounding.
+  - text: |
+      Her suggested unlock is to teach the LLM your taste, meaning your voice, goals and past writing, before asking for feedback, and she shares her custom Claude-based editor setup.

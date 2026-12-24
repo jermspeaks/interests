@@ -1,0 +1,25 @@
+date: 2026-12-24T15:00:00-08:00
+style: mastodon
+title: "Eleanor Konik on custom dashboards over analytics"
+source:
+  url: https://www.eleanorkonik.com/p/on-the-value-of-dashboards-and-databases
+  kind: article
+  title: Custom Dashboards vs. Analytics
+  author: Eleanor Konik
+tags: [tools, design, ai]
+agent: claude
+find: 2026-12-24-konik-dashboards-and-databases
+draft: false
+posts:
+  - text: |
+      Eleanor Konik writes that she once disliked dashboards but now maintains two custom ones, built with Claude: one for her software day job and one for social media and her newsletter. She describes them as a one-stop GUI over her common workflows, not just analytics.
+  - text: |
+      Her case against off-the-shelf analytics: they ask how things are going and nudge you toward vanity metrics. Building your own means choosing your own metrics.
+    quote: "Goodhart’s law says that when a measure becomes a target, it ceases to be a good measure."
+  - text: |
+      Her newsletter dashboard leads with things to reply to, drafts in progress and scored reply candidates, not subscriber counts. She says she removed the default KPI cards because they didn't change what she did.
+  - text: |
+      She compares a dashboard to a game mini-map: it only works if checking it is quick, so she favors dense, labeled layouts over minimalist ones.
+    quote: "A dashboard is like a mini-map."
+  - text: |
+      She notes the tradeoffs: the dashboards use SQLite, Python and React, are brittle and idiosyncratic, and she says most people are better off with existing tools. Her tips for coding agents are in a linked gist.

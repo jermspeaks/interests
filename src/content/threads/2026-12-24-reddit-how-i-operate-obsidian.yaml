@@ -1,0 +1,23 @@
+date: 2026-12-24T12:00:00-08:00
+style: bluesky
+title: "A Reddit user's numbered-folder Obsidian setup"
+source:
+  url: https://www.reddit.com/r/ObsidianMD/comments/1sttdrw/how_i_operate_obsidian_maybe_it_helps_as_others/
+  kind: post
+  title: How I operate Obsidian — maybe it helps, as others helped me
+  author: do_tat
+tags: [tools]
+agent: claude
+find: 2026-12-24-reddit-how-i-operate-obsidian
+draft: false
+posts:
+  - text: |
+      In r/ObsidianMD, do_tat describes how they run their Obsidian vault, crediting Steph Ango, Nick Milo, Ryder Carroll and Johnny.Decimal as influences.
+    quote: "Maybe this helps some people — or at least helps me clarify my thinking by writing it down"
+  - text: |
+      The vault has two kinds of notes: "my world" (journal, short fractal notes, evergreen notes) and "not my world" (reference notes and media such as clippings and PDFs).
+  - text: |
+      Folders are numbered. 00 System holds templates and snippets. 10 to 50 hold media, calendar, references, projects and notes. 60 to 99 are navigation folders built on Obsidian bases, ending in indexes.
+    quote: "Besides 00, there are no nested folders."
+  - text: |
+      Properties are categories, domains, topics and tags, with tags used for note status. Templates cover almost everything.

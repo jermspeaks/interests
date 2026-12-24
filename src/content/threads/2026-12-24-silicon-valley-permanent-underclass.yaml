@@ -1,0 +1,26 @@
+date: 2026-12-24T11:00:00-08:00
+style: bluesky
+title: "Jasmine Sun in the NYT: Silicon Valley is bracing for a permanent underclass"
+source:
+  url: https://www.nytimes.com/2026/04/30/opinion/ai-labor-work-force-silicon-valley.html
+  kind: article
+  title: Silicon Valley Is Bracing for a Permanent Underclass
+  author: Jasmine Sun
+tags: [ai, economics, policy]
+agent: claude
+find: 2026-12-24-silicon-valley-permanent-underclass
+draft: false
+posts:
+  - text: |
+      Jasmine Sun reports in a New York Times opinion essay that people in the San Francisco A.I. industry increasingly fear ordinary workers losing their economic leverage.
+    quote: "Most people I know in the A.I. industry think the median person is screwed, and they have no idea what to do about it."
+  - text: |
+      Sun notes most economists and A.I. experts don't expect a literal permanent underclass. She argues the idea still matters because it shows what the labs will tolerate on the way to A.G.I., and because the outcome is a policy choice.
+    quote: "the production of a social underclass is a policy choice"
+  - text: |
+      She says the labs have mixed records. OpenAI released a white paper with ideas like a 32-hour week and a public wealth fund but gave few specifics. Anthropic's Jack Clark calls it a societal choice, yet the company has no stated economic policy agenda.
+  - text: |
+      Even in the limited case, she writes, A.I. will break the career ladder for many workers. She quotes economist Carl Benedikt Frey on adjustment costs.
+    quote: "What is rarely noted is that the short run can be a lifetime."
+  - text: |
+      She warns that without a safety net, protectionism and unrest are likely. These are her reporting and arguments, as seen in the user's clipping.

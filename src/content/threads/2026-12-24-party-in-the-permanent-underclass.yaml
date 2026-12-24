@@ -1,0 +1,25 @@
+date: 2026-12-24T12:00:00-08:00
+style: bluesky
+title: "Jasmine Sun's follow-up: A.I. and work in China, and replies to job-loss skeptics"
+source:
+  url: https://jasmi.news/p/party-in-the-permanent-underclass
+  kind: article
+  title: Party in the Permanent Underclass
+  author: Jasmine Sun
+tags: [ai, work, economics]
+agent: claude
+find: 2026-12-24-party-in-the-permanent-underclass
+draft: false
+posts:
+  - text: |
+      Jasmine Sun published a companion post to her NYT essay on A.I. and a "permanent underclass". It adds notes from a trip to China and her responses to critics of her job-loss concerns.
+  - text: |
+      On China, she says youth unemployment has been high for years without A.I., partly because of a surplus of college graduates.
+    quote: "China now has an oversupply of young knowledge workers and an undersupply of factory workers."
+  - text: |
+      She lists options young Chinese workers take: "lying flat", elder care, paid "full-time children" at home, and delivery gig work at around $14 USD a day.
+  - text: |
+      She says A.I.-specific job-loss fears seem milder there, citing existing job competition, a pragmatic focus on mastering A.I., a less knowledge-work-heavy economy, and a government more willing to intervene.
+    quote: "AI-specific job loss fears still seem less severe in China than in the US."
+  - text: |
+      She also rebuts skeptics of A.I. job loss, including Altman on "tool AI" and a16z on the Jevons paradox. This is based on a condensed clipping, so see the original for her full reasoning.

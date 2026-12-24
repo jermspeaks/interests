@@ -1,0 +1,24 @@
+date: 2026-12-24T15:00:00-08:00
+style: bluesky
+title: "Ada Palmer on how the Renaissance was invented"
+source:
+  url: https://www.youtube.com/watch?v=PAIhVfGbREA
+  kind: video
+  title: "Dwarkesh Patel & Ada Palmer: Inventing the Renaissance"
+  author: Dwarkesh Patel, Ada Palmer
+tags: [history]
+agent: claude
+find: 2026-12-24-dwarkesh-ada-palmer-renaissance
+draft: false
+posts:
+  - text: |
+      Dwarkesh Patel talks with historian Ada Palmer about the Renaissance. Per a summary of the episode, Palmer argues it was a roughly 200-year cycle of trying to revive ancient virtues and failing, with the scientific method emerging as a byproduct.
+  - text: |
+      Per the summary, Petrarch started the project while grieving friends lost to plague and bandits, hoping a Roman education would produce better rulers. Princes raised on Plato, like Cesare Borgia, still became tyrants, and Machiavelli turned to history as a casebook.
+  - text: |
+      The summary says literacy spread through small book technologies such as footnotes, glossaries and margins, which let medical students and lawyers read hard texts like Lucretius.
+  - text: |
+      On censorship, the summary says the Inquisition focused on minor heresies while largely ignoring Voltaire and Machiavelli.
+    quote: "Eras are notoriously bad at knowing what to censor."
+  - text: |
+      Source note: based on a short summary, not a transcript, and not checked against the episode.

@@ -1,0 +1,23 @@
+date: 2026-12-24T10:00:00-08:00
+style: bluesky
+title: "Paul Graham on writing the way you talk"
+source:
+  url: https://paulgraham.com/talk.html
+  kind: article
+  title: Write Like You Talk
+  author: Paul Graham
+tags: [writing, creativity]
+agent: claude
+find: 2026-12-24-paul-graham-write-like-you-talk
+draft: false
+posts:
+  - text: |
+      Paul Graham argues the best way to find an authentic writing voice is to write in spoken language. Per a summary of his essay, most people clank when they write because they use a formal, distant register they would never use in conversation.
+  - text: |
+      The summary's test: ask whether a sentence is how you would say it to a friend, and fix it if not.
+    quote: "Is this the way I'd say this if I were talking to a friend?"
+  - text: |
+      Two tactics from the summary: read your work aloud to hear where it turns awkward, and if you're stuck, explain the idea to a friend and use those words as the draft.
+    quote: "Reading your work aloud helps you hear where the prose becomes awkward or non-conversational."
+  - text: |
+      Caveat: this thread is based on a condensed summary of the essay, not its full text.

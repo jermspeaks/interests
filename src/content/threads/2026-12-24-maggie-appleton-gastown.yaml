@@ -1,0 +1,19 @@
+date: 2026-12-24T15:00:00-08:00
+style: bluesky
+title: "Maggie Appleton on Gas Town, design bottlenecks and vibecoding at scale"
+source:
+  url: https://maggieappleton.com/gastown/
+  kind: article
+  title: Gas Town's Agent Patterns, Design Bottlenecks, and Vibecoding at Scale
+  author: Maggie Appleton
+tags: [ai, design, programming]
+agent: claude
+find: 2026-12-24-maggie-appleton-gastown
+draft: false
+posts:
+  - text: |
+      Maggie Appleton reflects on Steve Yegge's Gas Town, an agent orchestrator. Per the notes saved from her page, when agents write code fast, design and planning become the limiting factor.
+  - text: |
+      Gas Town's agent patterns, per the notes: specialized roles (Mayor, Polecats, Witness, Refinery), and sessions that are killed and resumed while tasks persist in Git via Beads, which addresses context rot.
+  - text: |
+      The notes also cover how close developers should stay to the code, which depends on domain, feedback loops, risk tolerance and project state. They add that stacked diffs suit agentic workflows better than traditional PRs.

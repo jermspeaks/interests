@@ -1,0 +1,25 @@
+date: 2026-12-24T10:00:00-08:00
+style: bluesky
+title: "Sam Henri Gold: the source of truth for design is moving back to code"
+source:
+  url: https://samhenri.gold/blog/20260418-claude-design/
+  kind: article
+  title: Thoughts and Feelings around Claude Design
+  author: Sam Henri Gold
+tags: [design, ai, tools]
+agent: claude
+find: 2026-12-24-claude-design-sam-henri-gold
+draft: false
+posts:
+  - text: |
+      Sam Henri Gold tried Claude Design and argues that the source of truth for design is shifting from Figma files back to code.
+  - text: |
+      His reasoning: Figma built its own primitives (components, styles, variables, props) that don't map neatly onto code, and its locked-down format kept it out of the data LLMs were trained on.
+  - text: |
+      He asks why designers would work in a lossy approximation when they can work in the medium where the thing will live, and compares it to painting watercolors of a pot instead of throwing the clay.
+    quote: "Why fuss around in a lossy approximation of the thing when you can work directly in the medium where it will actually live?"
+  - text: |
+      He says Claude Design is at least honest about what it is, and expects it to merge with Claude Code so design and implementation become one conversation.
+    quote: "Claude Design, for all its roughness, is at least honest about what it is: HTML and JS all the way down."
+  - text: |
+      These are the author's claims, drawn from the user's condensed clippings of the post.

@@ -1,0 +1,22 @@
+date: 2026-12-24T11:00:00-08:00
+style: bluesky
+title: "Ted Chiang: why AI isn't going to make art"
+source:
+  url: https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art
+  kind: article
+  title: Why AI Isn't Going to Make Art
+  author: Ted Chiang
+tags: [ai, creativity]
+agent: claude
+find: 2026-12-24-ted-chiang-ai-art
+draft: false
+posts:
+  - text: |
+      Ted Chiang argues that art is the result of a huge number of individual choices, such as 10,000 choices for a 10,000-word story. Per a summary of his New Yorker essay, an AI prompt supplies only a few of them.
+  - text: |
+      The summary says the AI fills in the rest by averaging the internet, borrowing choices from others and producing bland or derivative results.
+  - text: |
+      Chiang's framing, per the summary: art requires the artist to make the hard decisions, and pushing a button isn't art.
+    quote: "Art requires the artist to make the hard decisions."
+  - text: |
+      Caveat: this thread is based on a condensed summary of the essay, not its full text.

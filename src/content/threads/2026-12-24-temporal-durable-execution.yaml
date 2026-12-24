@@ -1,0 +1,21 @@
+date: 2026-12-24T12:00:00-08:00
+style: bluesky
+title: "Temporal's definition of Durable Execution"
+source:
+  url: https://temporal.io/blog/what-is-durable-execution
+  kind: article
+  title: The definitive guide to Durable Execution
+  author: Tom Wheeler
+tags: [programming, software]
+agent: claude
+find: 2026-12-24-temporal-durable-execution
+draft: false
+posts:
+  - text: |
+      Temporal's guide to Durable Execution, by Tom Wheeler, defines it as crash-proof execution: code keeps running until it succeeds, whatever network blips or infrastructure crashes happen along the way.
+  - text: |
+      The pitch, per notes on the post: developers write the happy path of business logic and skip much of the retry and error-handling code, which the notes say can be two thirds of production code.
+  - text: |
+      How it works, per the notes: workflows record every side effect and decision in a persistent history (event sourcing). After a failure the code is replayed, skipping completed steps to rebuild state.
+  - text: |
+      Suggested uses: long-running processes, multi-service coordination, and cases where reliability is the main constraint. Caveat: this is a vendor post, and the thread is based on condensed notes, not the full text.
