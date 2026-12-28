@@ -1,0 +1,27 @@
+date: 2026-12-27T10:00:00-08:00
+style: bluesky
+title: "Elad Gil on math acceleration, from \"AI 10X acceleration in 2027\""
+source:
+  url: https://x.com/eladgil/status/2133665154470683001
+  kind: post
+  title: "AI 10X acceleration in 2027"
+  author: Elad Gil
+tags: [ai, math]
+agent: claude
+find: 2026-12-27-elad-gil-ai-10x-acceleration
+draft: false
+posts:
+  - text: |
+      On math acceleration: Elad Gil's X article "AI 10X acceleration in 2027" treats math as the clearest case of a field that suddenly flipped.
+    quote: "Math underwent its own inflection."
+  - text: |
+      His general pattern: when capabilities cross a threshold, a whole field can flip at once. He expects more fields to do so in 2027.
+    quote: "As capabilities grow suddenly an entire field can flip (see eg math)."
+  - text: |
+      He says the early adopters will be the ones to gain, with people who go AI-native able to do things like this:
+    quote: "solve a century of math in a month"
+  - text: |
+      His example of agent swarms at work, as he states it:
+    quote: "OpenAI had roughly 10,000 agents working in parallel on Navier–Stokes."
+  - text: |
+      Gil says these are forecasts, many probably wrong. The claims here aren't independently checked.

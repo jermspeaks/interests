@@ -44,5 +44,22 @@
       }
     ],
     "fetchedAt": "2026-12-09T04:47:02.561Z"
+  },
+  "2133665154470683001": {
+    "url": "https://x.com/eladgil/status/2133665154470683001",
+    "author": {
+      "name": "Elad Gil",
+      "handle": "eladgil",
+      "avatar": "/x/0f24eb13d96f.webp"
+    },
+    "posts": [
+      {
+        "id": "2133665154470683001",
+        "text": "So much is happening in AI. Some random musings, many probably wrong https://x.com/i/article/2133660391771426816",
+        "date": "2026-12-17T20:46:29.000Z",
+        "images": []
+      }
+    ],
+    "fetchedAt": "2026-12-28T03:42:35.733Z"
   }
 }
