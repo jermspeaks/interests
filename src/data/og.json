@@ -340,6 +340,11 @@
     "fetchedAt": "2026-12-24T08:19:41.124Z",
     "status": "ok"
   },
+  "https://readwise-assets.s3.amazonaws.com/media/wisereads/articles/hope-a-ten-year-plan-to-take-b/1554.pdf": {
+    "image": null,
+    "fetchedAt": "2026-12-28T03:46:25.251Z",
+    "status": "ok"
+  },
   "https://samhenri.gold/blog/20260418-claude-design/": {
     "title": "Thoughts and Feelings around Claude Design · Sam Henri Gold",
     "image": "/og/35d377d9d1e7.webp",
