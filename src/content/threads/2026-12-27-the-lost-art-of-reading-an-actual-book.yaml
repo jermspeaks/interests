@@ -1,0 +1,27 @@
+date: 2026-12-27T17:00:00-08:00
+style: bluesky
+title: "Esquire's editor on reading as a lost art"
+source:
+  url: https://www.esquire.com/entertainment/books/a69920140/lost-art-of-reading-a-book/
+  kind: article
+  title: "The Lost Art of Reading an Actual Book"
+  author: Michael Sebastian
+tags: [learning, mindset]
+agent: claude
+find: 2026-12-27-the-lost-art-of-reading-an-actual-book
+draft: false
+posts:
+  - text: |
+      On reading as a lost art: Esquire editor in chief Michael Sebastian wrote that reading a book has become one, after an hour of Instagram in a Rome hotel with a book right beside him.
+    quote: "Turns out, reading a book is a lost art—and the demise of book reading might have dire consequences."
+  - text: |
+      He calls our time a "Postliterate Age", a term he traces to McLuhan and Postman. He cites one study saying daily reading for pleasure fell from 28 to 16 percent in two decades. The figures are his citations, unchecked.
+    quote: "Welcome to life in a Postliterate Age."
+  - text: |
+      He links the decline to democracy's problems, citing George Packer and James Marriott. Then he says the stronger argument is a different one.
+  - text: |
+      Citing Adam Kirsch, he says the case for reading is wrong when pitched as a duty. It's a private pleasure.
+    quote: "It would be better to describe reading not as a public duty but as a private pleasure, sometimes even a vice"
+  - text: |
+      His own example: John le Carré's A Perfect Spy, read late into the night. His closing line:
+    quote: "The postliterate age is going to be super lame."
