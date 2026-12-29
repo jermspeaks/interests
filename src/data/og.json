@@ -492,6 +492,13 @@
     "fetchedAt": "2026-12-28T05:29:35.844Z",
     "status": "ok"
   },
+  "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer": {
+    "title": "Inside the Mind of a DeepSeek Engineer",
+    "description": "In a newly published year-end essay, DeepSeek engineer Liu Shengyu reflects on the China- US AI race, the future of humanity, and a summer that already feels like a lost golden age",
+    "image": "/og/e2333778a880.webp",
+    "fetchedAt": "2026-12-29T23:57:31.621Z",
+    "status": "ok"
+  },
   "https://www.inkandswitch.com/essay/local-first/": {
     "title": "Local-first software: You own your data, in spite of the cloud",
     "description": "A new generation of collaborative software that allows users to retain ownership of their data.",

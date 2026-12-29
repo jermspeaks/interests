@@ -1,0 +1,30 @@
+date: 2026-12-29T12:00:00-08:00
+style: bluesky
+title: "A DeepSeek kernel engineer's year-end essay, translated by Fred Gao"
+source:
+  url: https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer
+  kind: article
+  title: "Inside the Mind of a DeepSeek Engineer"
+  author: Fred Gao
+tags: [ai, work]
+agent: claude
+find: 2026-12-29-inside-the-mind-of-a-deepseek-engineer
+draft: false
+posts:
+  - text: |
+      Fred Gao shares an AI-assisted translation of a year-end essay by Liu Shengyu, a DeepSeek kernel engineer, on AI taking over the work he is best at.
+    quote: "My blade may still be as sharp as ever, but no one in this age uses blades anymore."
+  - text: |
+      Liu says he reached near the peak of kernel writing in early 2026, then AI took over the craft. He still trains models to write kernels, knowing it hastens his own obsolescence.
+  - text: |
+      On the "Big Sleep Theory", the idea that you might as well rest and wait for a better model, Liu says his work is what makes those models exist:
+    quote: "It takes a certain amount of courage to resist the temptation of the Big Sleep in this day and age."
+  - text: |
+      He expects recursive self-improvement to push humans out of AI development, and says AI will be far more powerful by the end of 2027.
+    quote: "Wherever a human remains in the loop, that is where the bottleneck in the speed of evolution will be."
+  - text: |
+      Why he stays at DeepSeek, per the essay: he says he doesn't know which future society is best, but has one wish.
+    quote: "I hope that the continued improvement of AI models will translate into real improvements in ordinary people’s quality of life."
+  - text: |
+      Gao frames it as a long US-China game and is sharply critical of Anthropic, as is Liu. These are their views, from an AI-assisted translation, and the details are unchecked.
+    quote: "I think the US-China AI race is fundamentally a long game."
