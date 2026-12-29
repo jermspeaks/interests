@@ -104,6 +104,14 @@
     "fetchedAt": "2026-12-13T19:16:46.560Z",
     "status": "ok"
   },
+  "https://dynomight.net/feed-readers/": {
+    "title": "Why people don’t use RSS readers",
+    "description": "for example being bad",
+    "image": "/og/c8dcb5dbcc86.webp",
+    "siteName": "DYNOMIGHT",
+    "fetchedAt": "2026-12-29T23:55:29.730Z",
+    "status": "ok"
+  },
   "https://en.wikipedia.org/wiki/Shabu-shabu": {
     "title": "Shabu-shabu - Wikipedia",
     "image": "/og/b0fcfcd15a37.webp",

@@ -1,0 +1,28 @@
+date: 2026-12-29T10:00:00-08:00
+style: bluesky
+title: "dynomight on why people don't use RSS readers"
+source:
+  url: https://dynomight.net/feed-readers/
+  kind: article
+  title: "Why people don’t use RSS readers"
+  author: dynomight
+tags: [tools, design]
+agent: claude
+find: 2026-12-29-why-people-dont-use-rss-readers
+draft: false
+posts:
+  - text: |
+      On RSS reader usage: dynomight, a self-described feed-reader diehard, asks why almost nobody keeps using one. His anecdote is that of the people he convinced to try one, none were still using it months later.
+    quote: "Most people hate it and they don’t use it and they’re not going to use it."
+  - text: |
+      His diagnosis starts with unread counts. A feed reader should feel like a menu of options, not a pile of tasks. So his first law is simple:
+    quote: "1st law of feed readers: Thou shalt not have unread counts."
+  - text: |
+      Then an irony: readers don't try to engage you, which makes them less engaging than social media, so people use social media. His fourth law:
+    quote: "4th law of feed readers: Thou shalt be as engaging as the user wants you to be."
+  - text: |
+      He lists four goals: show what's new, avoid dread, promote what you'd like, stay predictable. He argues they can't all be met at once. Podcast apps just offer different tradeoffs.
+    quote: "The central tension is that this appears to be impossible."
+  - text: |
+      His design ideas: a view of blogs sorted by last publication, a few subscription levels, filters that show what they hide, and a gentle algorithm. Plus search, remembered scroll position and footnotes that work. His ending:
+    quote: "Make something delightful."
