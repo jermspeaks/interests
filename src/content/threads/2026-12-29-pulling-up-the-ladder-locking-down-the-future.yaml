@@ -1,0 +1,24 @@
+date: 2026-12-29T11:00:00-08:00
+style: bluesky
+title: "Josh Strange on AI labs pulling up the ladder"
+source:
+  url: https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/
+  kind: article
+  title: "Pulling Up the Ladder, Locking Down the Future"
+  author: Josh Strange
+tags: [ai, policy]
+agent: claude
+find: 2026-12-29-pulling-up-the-ladder-locking-down-the-future
+draft: false
+posts:
+  - text: |
+      Josh Strange argues that Anthropic and OpenAI are closing off what LLMs let ordinary people do. He sees technology as an equalizer, and says the labs are now restricting it.
+    quote: "They are pulling up the ladder behind them. Under the guise of safety they won’t let you use their models to create competition."
+  - text: |
+      His examples: Anthropic blocking agent access to Amazon with no explanation, models that won't help build an LLM, and "safeguards" that get in the way of fixing your own code. He also points to special cybersecurity programs with less-restricted models for trusted partners.
+  - text: |
+      He worries about where this leads: a wider gap between haves and have-nots, and an easier path to restricting open-weight models. His framing:
+    quote: "The Fritz chip wanted to control what you could copy, app stores control what you can run, LLMs can control what you’re able to learn or build."
+  - text: |
+      He ties it to privacy and dissent, citing Flock cameras, and argues that progress has often meant breaking the law of the day. His conclusion:
+    quote: "If the frontier labs continue down this path then open models are our only way out."
