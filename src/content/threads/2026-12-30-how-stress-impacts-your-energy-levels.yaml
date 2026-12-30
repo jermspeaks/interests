@@ -1,0 +1,26 @@
+date: 2026-12-30T10:00:00-08:00
+style: bluesky
+title: "Scott Young on how stress affects your energy"
+source:
+  url: https://www.scotthyoung.com/blog/2026/01/27/stress-impacts-energy/
+  kind: article
+  title: "How Stress Impacts Your Energy Levels"
+  author: Scott H. Young
+tags: [mindset, health]
+agent: claude
+find: 2026-12-30-how-stress-impacts-your-energy-levels
+draft: false
+posts:
+  - text: |
+      Scott Young on stress and energy: stress is paradoxical. A short burst mobilizes energy fast, but too much or too long drains it. His aim is to optimize stress, not eliminate it.
+    quote: "The optimal stress for productivity is mild-to-moderate in intensity and persists only as long as is needed to energize the work."
+  - text: |
+      The Yerkes-Dodson law is an inverted U. Higher stress helps simple tasks like running from a lion, but complicated work like an exam, programming or art usually does better with less.
+  - text: |
+      Chronic stress is the other problem. The stress response diverts resources from long-term repair and ends up suppressing immunity.
+    quote: "Keep activating the stress response, through stressors real or imagined, and the result isn’t a consistently energized state, but burnout, depression and exhaustion."
+  - text: |
+      His example of ideal stress: Norwegian paratroopers whose stress, after practice, rose only during the jump itself. Calm before and after, focused during.
+  - text: |
+      He groups remedies into health, support, mindset and eliminating stressors. On the last, he cites Christina Maslach's view that burnout points at the workplace, not the worker:
+    quote: "the proper treatment is clean air, not more resilient workers who manage to get by while breathing noxious fumes."
