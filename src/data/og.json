@@ -477,6 +477,13 @@
     "fetchedAt": "2026-12-10T15:53:37.944Z",
     "status": "ok"
   },
+  "https://www.coryzue.com/writing/the-end-of-an-era/": {
+    "title": "The end of an era",
+    "description": "Ten years of indie hacking, killed by AI (and what comes next).",
+    "image": "/og/35669035ca53.webp",
+    "fetchedAt": "2026-12-29T23:59:55.061Z",
+    "status": "ok"
+  },
   "https://www.eleanorkonik.com/p/on-the-value-of-dashboards-and-databases": {
     "title": "🌲 On the Value of Dashboards & Databases",
     "description": "Why I built two custom dashboards instead of using normal analytics and activity tabs, the difference between data you look at and data you use, plus a skill file to train your coding agent with.",

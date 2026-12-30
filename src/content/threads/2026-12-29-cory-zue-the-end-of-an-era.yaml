@@ -1,0 +1,27 @@
+date: 2026-12-29T14:00:00-08:00
+style: bluesky
+title: "Cory Zue: the end of an era for an indie hacker"
+source:
+  url: https://www.coryzue.com/writing/the-end-of-an-era/
+  kind: article
+  title: "The end of an era"
+  author: Cory Zue
+tags: [work, ai, mindset]
+agent: claude
+find: 2026-12-29-cory-zue-the-end-of-an-era
+draft: false
+posts:
+  - text: |
+      Cory Zue's tenth year-in-review, "The end of an era", says his decade of indie hacking is likely ending. His figures for his own personal projects:
+    quote: "Combined, my income from personal projects fell from over $300k/year at its peak down to something like $65k in 2026."
+  - text: |
+      Why, per Zue: SaaS Pegasus, which sells a codebase for starting web apps, is down 80% from its peak two years ago, and he blames AI. His view of indie hacking now:
+    quote: "Today, indie hacking often means finding a trend and grabbing as much cash as possible before AI destroys the category."
+  - text: |
+      He now spends more than half his tracked time (1,080 hours) on AI engineering as an hourly contractor for a Silicon Valley startup. He lists durability, equity upside, flexibility and stable income as pluses.
+  - text: |
+      On AI, he says he now finds "AI takes all our jobs" uncomfortably close, and that humans will be to AI what monkeys are to us. These are his forecasts, unchecked.
+    quote: "The best analogy I can think of for this is that we’ll go back to being monkeys."
+  - text: |
+      What he says stays human, and his plan: he rented out his house and bought one-way tickets to Vietnam for a family trip.
+    quote: "It’s being human to be human, instead of in service of some greater goal."
