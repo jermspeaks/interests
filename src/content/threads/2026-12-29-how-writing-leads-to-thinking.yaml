@@ -1,0 +1,27 @@
+date: 2026-12-29T16:00:00-08:00
+style: bluesky
+title: "How writing leads to thinking: a historian's rules for the blank page"
+source:
+  url: https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/
+  kind: article
+  title: "How Writing Leads to Thinking (and Not the Other Way Around)"
+tags: [writing, learning]
+agent: claude
+find: 2026-12-29-how-writing-leads-to-thinking
+draft: false
+posts:
+  - text: |
+      A 2010 essay in the AHA's Perspectives on History argues that writing leads to thinking, not the reverse. Its author, a historian, says writing isn't transcribing what you already think.
+    quote: "Writing is a magical and mysterious process that makes it possible to think differently."
+  - text: |
+      The first rule for the blank page: don't look at your notes. The author says rereading them feels productive but isn't.
+    quote: "Reorganizing your notes is a form of house cleaning; it might make you feel good about yourself as a tidy person, but it will not produce a chapter—or even a page."
+  - text: |
+      The second is the "radish rule", named for the author's grandmother, who phoned daily with her radish count. Momentum means pages grow steadily, with revision alongside, not waiting for inspiration.
+    quote: "You want the number of your pages to increase steadily over time, culminating in the completion of a first draft."
+  - text: |
+      The author's account of why it works, with a neuroscience claim they cite and a mechanism they call a guess:
+    quote: "writing crystallizes previously half-formulated or unformulated thoughts, gives them form, and extends chains of thoughts in new directions."
+  - text: |
+      The close: writing is learned, and the author says history programs mostly don't teach it. Advice they credit to poet Donald Hall is to write authentically and to study books that grab you.
+    quote: "In short, one is not born a writer but rather becomes one."

@@ -506,6 +506,12 @@
     "fetchedAt": "2026-12-29T23:57:31.621Z",
     "status": "ok"
   },
+  "https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/": {
+    "fetchedAt": "2026-12-30T00:41:56.773Z",
+    "status": "error",
+    "error": "HTTP 403",
+    "image": null
+  },
   "https://www.inkandswitch.com/essay/local-first/": {
     "title": "Local-first software: You own your data, in spite of the cloud",
     "description": "A new generation of collaborative software that allows users to retain ownership of their data.",
