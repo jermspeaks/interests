@@ -1,0 +1,25 @@
+date: 2026-12-30T11:00:00-08:00
+style: bluesky
+title: "Scott Young on why school reform is hard"
+source:
+  url: https://www.scotthyoung.com/blog/2026/05/27/revolutionize-schooling/
+  kind: article
+  title: "Why I’m Skeptical About Efforts to Revolutionize Schooling"
+  author: Scott H. Young
+tags: [learning, mindset]
+agent: claude
+find: 2026-12-30-skeptical-about-revolutionizing-schooling
+draft: false
+posts:
+  - text: |
+      Scott Young, author of Ultralearning, is skeptical of dramatic school reform. He says the popular fixes (less memorizing, more projects and real-life work) have been tried, and the research doesn't back them.
+    quote: "whenever we have high-quality evidence that rigorously compares two teaching methods, the research invariably favors strong, direct instruction plus practice."
+  - text: |
+      His evidence: Project Follow Through, where Direct Instruction did best, and a meta-analysis showing problem-based learning doing worse in medical school. Phonics drills beat "inspiring a love of reading", and practice testing beats mnemonics.
+  - text: |
+      Why it's hard to improve: expertise is a huge library of small facts and procedures, and there's no shortcut around it. So a better school probably looks like the old-fashioned stereotype: clear objectives, broken-down skills and lots of practice.
+  - text: |
+      On ed tech, he's doubtful in practice. His son ignored the learning content in iPad games to chase the reward.
+    quote: "Gamified learning is a bit like wrapping medicine in candy."
+  - text: |
+      He doesn't think this rules out Ultralearning. That book assumes a highly motivated learner, for whom classroom structures can become obstacles. That optimism doesn't carry over to low-motivation settings.
